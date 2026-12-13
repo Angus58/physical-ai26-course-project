@@ -239,6 +239,7 @@ class SingleArmFrankaTaskEnvCfg(ManagerBasedRLEnvCfg):
         - gravity disabled on the robot links;
         - joint damping ``FRANKA_JOINT_DAMPING`` (10) on every arm and gripper joint, set in the actuator
           configs (stiffness stays at the asset's 80 for the arm), so no control loop has to write it;
+        - a re-render after every reset, so the first observation never shows the previous episode;
         - per-step gripper effort limit update (when ``dynamic_reset_gripper_effort_limit`` is set).
         """
         self.actions.arm_action = mdp.JointPositionActionCfg(
@@ -255,6 +256,8 @@ class SingleArmFrankaTaskEnvCfg(ManagerBasedRLEnvCfg):
         )
         self.scene.robot.spawn.rigid_props.disable_gravity = True
         set_franka_joint_damping(self.scene.robot, FRANKA_JOINT_DAMPING)
+        # Without this the first frame after a reset still shows the previous episode's lighting and object poses.
+        self.num_rerenders_on_reset = 5
         if self.dynamic_reset_gripper_effort_limit:
             # Runs inside env.step(), so every script gets the same gripper behavior without calling it by hand.
             self.events.gripper_effort_limit = EventTerm(

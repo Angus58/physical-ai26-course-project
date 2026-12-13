@@ -54,7 +54,7 @@ def test_set_franka_joint_damping_covers_every_actuator_and_does_not_mutate_the_
     assert shared["arm"].damping == 4.0 and shared["hand"].damping == 100.0
 
 
-def test_template_applies_damping_in_use_joint_position_actions() -> None:
+def test_template_applies_damping_and_rerender_in_use_joint_position_actions() -> None:
     tree = ast.parse(TEMPLATE.read_text())
     func = next(
         node
@@ -63,6 +63,7 @@ def test_template_applies_damping_in_use_joint_position_actions() -> None:
     )
     body = ast.unparse(func)
     assert "set_franka_joint_damping(self.scene.robot" in body
+    assert "self.num_rerenders_on_reset" in body
 
 
 def test_no_runtime_gain_writes_outside_the_config() -> None:

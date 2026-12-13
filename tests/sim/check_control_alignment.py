@@ -8,6 +8,7 @@ Checks, with the real Isaac Lab configs and a real PhysX articulation:
   1. ``use_joint_position_actions()`` does not modify the shared ``FRANKA_PANDA_CFG`` (nor a fresh task cfg);
   2. the damping in PhysX is ``FRANKA_JOINT_DAMPING`` on all 9 joints after reset, after stepping,
      and after an auto-reset (episode timeout);
+  3. ``num_rerenders_on_reset`` is set.
 Exit code 0 = all passed.
 """
 
@@ -52,6 +53,7 @@ cfg = parse_env_cfg(task, device=args.device, num_envs=args.num_envs)
 cfg.use_joint_position_actions()
 check(default_damping() == before, f"shared FRANKA_PANDA_CFG untouched {before}")
 check(all(a.damping == FRANKA_JOINT_DAMPING for a in cfg.scene.robot.actuators.values()), "task cfg actuators damping")
+check(cfg.num_rerenders_on_reset > 0, f"num_rerenders_on_reset = {cfg.num_rerenders_on_reset}")
 
 cfg.recorders = None
 cfg.episode_length_s = 0.25  # forces an auto-reset within a few steps
