@@ -201,14 +201,14 @@ class CutleryArrangementEnvCfg(SingleArmFrankaTaskEnvCfg):
                 # 8 cm apart so random placement does not create an overlap.
                 # [team v1] Cover the eval ranges (knife x 6.90-7.00 / y 3.10-3.20, fork x 7.00-7.10 /
                 # y 3.00-3.10) plus ~1 cm margin for the private test configuration:
-                #   knife x 6.89-7.01, y 3.09-3.21;  fork x 6.99-7.11, y 3.00-3.11.
-                # The fork's y is not widened toward the plate (y 2.90), and the knife's far y edge is
-                # kept near the Franka's reach limit (base at y 2.40).
+                #   knife x 6.89-7.01, y 3.09-3.20;  fork x 6.99-7.11, y 3.00-3.11.
+                # The fork's y is not widened toward the plate (y 2.90). The knife's far y edge stays at
+                # the eval edge: in a 32-episode test the state machine failed every knife beyond y 3.20.
                 randomize_objects_apart(
                     pose_ranges={
                         "knife": {
                             "x": (-0.06, 0.06),
-                            "y": (-0.06, 0.06),
+                            "y": (-0.06, 0.05),
                             "z": (0.0, 0.0),
                         },
                         "fork": {

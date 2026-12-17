@@ -176,6 +176,7 @@ class CutleryArrangementStateMachine(StateMachineBase):
         self._initial_ee_pos_w: torch.Tensor | None = None
         self._gripper_down_yaw_w: torch.Tensor | None = None
         self._gripper_down_yaw_offset_w: torch.Tensor | None = None
+        self._lift_anchor_w: torch.Tensor | None = None
         self._current_object_idx: int = 0
         self._event: int = 0
         self._events_dt: list[int] = list(_PHASE_DURATIONS_PER_OBJECT) * len(_PICK_ORDER)
@@ -317,7 +318,14 @@ class CutleryArrangementStateMachine(StateMachineBase):
         return target, _constant_gripper(num_envs, device, _GRIPPER_CLOSE)
 
     def _phase_lift(self, obj_pos_w, num_envs, device):
-        target = obj_pos_w.clone()
+        # [team v1] Latch the object position at the start of the lift. The target used to be the
+        # *current* object position + _LIFT_Z_OFFSET; the grasped object rises with the hand, so the
+        # target kept moving up and the arm climbed until it ran out of reach. For far knives
+        # (y >= ~3.15, half the eval range) this straightened the elbow (panda_joint4 at its limit),
+        # the IK flipped the gripper during transport, and the knife was dropped.
+        if self._step_count == 0 or self._lift_anchor_w is None:
+            self._lift_anchor_w = obj_pos_w.clone()
+        target = self._lift_anchor_w.clone()
         target[:, 2] += _LIFT_Z_OFFSET
         return target, _constant_gripper(num_envs, device, _GRIPPER_CLOSE)
 
@@ -361,6 +369,7 @@ class CutleryArrangementStateMachine(StateMachineBase):
             self._initial_ee_pos_w = None
             self._gripper_down_yaw_w = None
             self._gripper_down_yaw_offset_w = None
+        self._lift_anchor_w = None
 
     def reset(self) -> None:
         self._step_count = 0
@@ -370,6 +379,7 @@ class CutleryArrangementStateMachine(StateMachineBase):
         self._initial_ee_pos_w = None
         self._gripper_down_yaw_w = None
         self._gripper_down_yaw_offset_w = None
+        self._lift_anchor_w = None
 
     # ------------------------------------------------------------------
     # IK / control helpers (same as CupStackingStateMachine)
