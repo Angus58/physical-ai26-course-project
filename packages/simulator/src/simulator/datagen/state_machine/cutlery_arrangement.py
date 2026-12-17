@@ -62,7 +62,13 @@ _GRASP_RETREAT_PER_OBJECT: dict[str, float] = {
 
 _PLACE_OFFSET = 0.10
 
-_SUCCESS_MAX_DIST_XY = 0.15
+_SUCCESS_MAX_DIST_XY = 0.15  # [team v1] no longer used by success_mask (kept for reference)
+
+# [team v1] Success = the evaluation's rule (eval/cutlery_arrangement_eval.py): fork inside a
+# 10 x 10 cm square centred 0.12 m on the -x side of the plate, knife inside the same square on +x.
+# The default rule (both within 15 cm, on opposite sides) also kept demos the evaluation scores as failures.
+_SUCCESS_SIDE_OFFSET = 0.12
+_SUCCESS_HALF_SIZE = 0.05
 
 _FRANKA_REST_JOINT_POS = {
     "panda_joint1": 0.0,
@@ -215,17 +221,14 @@ class CutleryArrangementStateMachine(StateMachineBase):
         fork_pos = env.scene[_FORK_NAME].data.root_pos_w - env.scene.env_origins
         knife_pos = env.scene[_KNIFE_NAME].data.root_pos_w - env.scene.env_origins
 
-        done = torch.ones(env.num_envs, dtype=torch.bool, device=env.device)
+        fork_offset = fork_pos[:, :2] - plate_pos[:, :2]
+        knife_offset = knife_pos[:, :2] - plate_pos[:, :2]
+        fork_target = torch.tensor([-_SUCCESS_SIDE_OFFSET, 0.0], device=env.device)  # fork left (-x)
+        knife_target = torch.tensor([_SUCCESS_SIDE_OFFSET, 0.0], device=env.device)  # knife right (+x)
+        fork_in = torch.all(torch.abs(fork_offset - fork_target) <= _SUCCESS_HALF_SIZE, dim=1)
+        knife_in = torch.all(torch.abs(knife_offset - knife_target) <= _SUCCESS_HALF_SIZE, dim=1)
 
-        fork_dist_xy = torch.norm(fork_pos[:, :2] - plate_pos[:, :2], dim=1)
-        knife_dist_xy = torch.norm(knife_pos[:, :2] - plate_pos[:, :2], dim=1)
-
-        done = torch.logical_and(done, fork_dist_xy <= _SUCCESS_MAX_DIST_XY)
-        done = torch.logical_and(done, knife_dist_xy <= _SUCCESS_MAX_DIST_XY)
-        done = torch.logical_and(done, fork_pos[:, 0] < plate_pos[:, 0]) # fork left
-        done = torch.logical_and(done, knife_pos[:, 0] > plate_pos[:, 0]) # knife right
-
-        return done
+        return torch.logical_and(fork_in, knife_in)
 
     def check_success(self, env) -> bool:
         """True when every env completed the task."""

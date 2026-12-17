@@ -83,7 +83,8 @@ class CutleryArrangementSceneCfg(SingleArmFrankaTaskSceneCfg):
             usd_path=str(DINING_OBJECTS_ROOT / "Knife" / "knife.usd"),
             mass_props=MassPropertiesCfg(mass=0.1),
         ),
-        init_state=RigidObjectCfg.InitialStateCfg(pos=(6.8, 3.05, 0.75), rot=(0.0, 0.0, 0.0, 1.0)),
+        # [team v1] centred on the eval init pos (6.95, 3.15); default was (6.8, 3.05), outside the eval range.
+        init_state=RigidObjectCfg.InitialStateCfg(pos=(6.95, 3.15, 0.75), rot=(0.0, 0.0, 0.0, 1.0)),
     )
 
     fork: RigidObjectCfg = RigidObjectCfg(
@@ -92,7 +93,8 @@ class CutleryArrangementSceneCfg(SingleArmFrankaTaskSceneCfg):
             usd_path=str(DINING_OBJECTS_ROOT / "Fork" / "fork.usd"),
             mass_props=MassPropertiesCfg(mass=0.1),
         ),
-        init_state=RigidObjectCfg.InitialStateCfg(pos=(7.1, 3.0, 0.75), rot=(1.0, 0.0, 0.0, 0.0)),
+        # [team v1] centred on the eval init pos (7.05, 3.05); default was (7.1, 3.0), outside the eval range.
+        init_state=RigidObjectCfg.InitialStateCfg(pos=(7.05, 3.05, 0.75), rot=(1.0, 0.0, 0.0, 0.0)),
     )
 
 
@@ -154,7 +156,8 @@ class CutleryArrangementEnvCfg(SingleArmFrankaTaskEnvCfg):
         "fork": {"name": "fork", "color": "pink object"},
         "knife": {"name": "knife", "color": "orange object"},
     }
-    reference_weights: dict[str, float] = {"name": 0.99, "color": 0.01}
+    # [team v1] match the evaluation (50/50); default was 0.99/0.01. ACT does not read the text.
+    reference_weights: dict[str, float] = {"name": 0.5, "color": 0.5}
     task_description_template: str = "place the {fork} on the left and the {knife} on the right of the plate."
 
     def __post_init__(self) -> None:
@@ -196,29 +199,34 @@ class CutleryArrangementEnvCfg(SingleArmFrankaTaskEnvCfg):
             random_options=[
                 # The utensils start about 14 cm apart; keep their roots at least
                 # 8 cm apart so random placement does not create an overlap.
+                # [team v1] Cover the eval ranges (knife x 6.90-7.00 / y 3.10-3.20, fork x 7.00-7.10 /
+                # y 3.00-3.10) plus ~1 cm margin for the private test configuration:
+                #   knife x 6.89-7.01, y 3.09-3.21;  fork x 6.99-7.11, y 3.00-3.11.
+                # The fork's y is not widened toward the plate (y 2.90), and the knife's far y edge is
+                # kept near the Franka's reach limit (base at y 2.40).
                 randomize_objects_apart(
                     pose_ranges={
                         "knife": {
-                            "x": (-0.05, 0.05),
-                            "y": (-0.05, 0.05),
+                            "x": (-0.06, 0.06),
+                            "y": (-0.06, 0.06),
                             "z": (0.0, 0.0),
                         },
                         "fork": {
-                            "x": (0.02, 0.05),
-                            "y": (0.02, 0.05),
+                            "x": (-0.06, 0.06),
+                            "y": (-0.05, 0.06),
                             "z": (0.0, 0.0),
                         },
                     },
                     min_distance=0.08,
                 ),
-                # The scene's RectLight, the light the evaluation files randomize. Choose the ranges your data
-                # should cover; the evaluation files use intensity 2500-8000 and 3000-6500 K.
+                # [team v1] The evaluation uses intensity 2500-8000 and 3000-6500 K; cover it with a
+                # small margin (default was 4500-5500 and 5300-5900 K).
                 randomize_light_conditions(
                     "rect_light",
-                    intensity_range=(4500.0, 5500.0),
+                    intensity_range=(2000.0, 8500.0),
                     color_variation=0.0,
                     textures=[],
-                    color_temperature_range=(5300.0, 5900.0),
+                    color_temperature_range=(2800.0, 6800.0),
                 ),
                 choose_object_reference_forms(self.reference_weights),
             ],
