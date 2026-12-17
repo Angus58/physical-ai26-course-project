@@ -17,7 +17,7 @@
 | 收資料設定檔 | `packages/simulator/src/simulator/tasks/cutlery_arrangement/cutlery_arrangement_env_cfg.py` |
 | State machine | `packages/simulator/src/simulator/datagen/state_machine/cutlery_arrangement.py` |
 | `HF_USER` | `AIphysicalteam4`（HF 組織，顯示名稱 NTUST） |
-| Dataset repo（HF） | `AIphysicalteam4/Cutlery_Arrangement`：**只有這一個 repo**，各版本放在不同 branch（`v0-default`、`v1`、`v2`），`main` 永遠放最新版 |
+| Dataset repo（HF） | `AIphysicalteam4/Cutlery_Arrangement`：**只有這一個 repo**，各版本放在不同 branch（`v0-default`、`v1`、`v2`），`main` 放「目前要看的最新版」，給 LeRobot dataset visualizer 用（它只讀 `main`） |
 | W&B project / team | `<W&B team>` |
 | 主力 policy | ACT |
 | 實驗紀錄表位置 | `<分享文件或試算表連結>` |
@@ -95,13 +95,14 @@ HF 上只有 `AIphysicalteam4/Cutlery_Arrangement` 一個 dataset repo，**版�
 
 | 版本 | 內容 | HF branch | 本機資料夾 |
 |---|---|---|---|
-| v0 | 預設設定收約 30 筆，只做 verify、不訓練（「修正前」的證據） | `v0-default` | `Cutlery_Arrangement_v0` |
+| v0 | 預設設定收約 30 筆，只做 verify、不訓練（「修正前」的證據） | `v0-default`（目前也在 `main`） | `Cutlery_Arrangement_v0` |
 | v1 | 設定修正後的第一輪資料 | `v1`（同時推到 `main`） | `Cutlery_Arrangement_v1` |
 | v2 | v1 + 依覆蓋率缺口補收的資料 | `v2`（同時推到 `main`） | `Cutlery_Arrangement_v2` |
 
 - **為什麼本機要分資料夾**：同一個資料夾不能重錄（會 `FileExistsError`）；分開也讓 `stores/` 自動分成 v0、v1、v2 三個，C 才能做前後比較。
-- **上傳**一律指定 branch，例如 v1：`hf upload AIphysicalteam4/Cutlery_Arrangement datasets/AIphysicalteam4/Cutlery_Arrangement_v1 --repo-type dataset --revision v1`。v0 只推 `v0-default`，不推 `main`。
+- **上傳**一律指定 branch，例如 v1：`hf upload AIphysicalteam4/Cutlery_Arrangement datasets/AIphysicalteam4/Cutlery_Arrangement_v1 --repo-type dataset --revision v1`。每個版本確定要用之後，再不指定 `--revision` 推一次到 `main`，visualizer 才看得到。
 - **下載**一律指定 branch（`--revision v1`），不要直接抓 `main`，`main` 會隨新版本改變。
+- **LeRobot dataset visualizer 只讀 `main`**（網址寫死 `resolve/main`，無法選 branch）。要看哪一版，就把那一版推到 `main`；連結是 `https://lerobot-visualize-dataset.hf.space/AIphysicalteam4/Cutlery_Arrangement/episode_0（改最後的數字換 episode）`。舊版本仍保留在各自的 branch。
 - **v2 的做法**：先把本機 `Cutlery_Arrangement_v1` 整個複製成 `Cutlery_Arrangement_v2`，再用 `--lerobot_dataset_repo_id AIphysicalteam4/Cutlery_Arrangement_v2 --resume` 往後接。
 - **權限**：repo 在 HF 組織 `AIphysicalteam4` 底下，**組員各自用自己的 HF 帳號和 token 上傳**，不要共用 token。要上傳的人（B 傳 dataset、D 傳 checkpoint）必須是組織成員，而且角色至少是 **write**；C 和 E 只需要下載，repo 是公開的，不登入也能下載。每個人在自己使用的機器上執行 `hf auth login`，貼上自己的 token（建議用 fine-grained token，只開組織 repo 的寫入權限）。
 - **公開設定**：LeRobot dataset visualizer 只讀得到公開的 dataset，報告第 7 節也要求公開連結。最晚繳交前要把 dataset 和最佳 checkpoint 設成 public。
