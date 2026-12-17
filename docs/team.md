@@ -18,7 +18,9 @@
 | State machine | `packages/simulator/src/simulator/datagen/state_machine/cutlery_arrangement.py` |
 | `HF_USER` | `AIphysicalteam4`（HF 組織，顯示名稱 NTUST） |
 | Dataset repo（HF） | `AIphysicalteam4/Cutlery_Arrangement`：**只有這一個 repo**，各版本放在不同 branch（`v0-default`、`v1`、`v2`），`main` 放「目前要看的最新版」，給 LeRobot dataset visualizer 用（它只讀 `main`） |
-| W&B project / team | `<W&B team>` |
+| W&B entity / project | `chen930714-twa-national-taiwan-university-of-science-an` / `lerobot` |
+| W&B run：v0 smoke test（確認學校伺服器訓練流程能跑通，不是正式結果） | [pq8t12zx](https://wandb.ai/chen930714-twa-national-taiwan-university-of-science-an/lerobot/runs/pq8t12zx) |
+| W&B run：v1 / v2 正式訓練 | `<開跑後補上>` |
 | 主力 policy | ACT |
 | 實驗紀錄表位置 | `<分享文件或試算表連結>` |
 
@@ -57,15 +59,16 @@ repo 預設的收資料設定，和評估檔 `eval/cutlery_arrangement_eval.py` 
 
 | 機器 | 用途 | 主要使用者 | 規則 |
 |---|---|---|---|
-| GlowsAI #1（L40S 46GB，主力） | 所有模擬：收資料、rollout | B、E | 單 GPU，不需 `CUDA_VISIBLE_DEVICES`；白天 E、晚上 B，依第 6 節排程表登記 |
-| 3090 主機 GPU 0 | 主力訓練（ACT v1 → v2） | D | 指令前加 `CUDA_VISIBLE_DEVICES=0` |
-| 3090 主機 GPU 1 | 比較實驗（Diffusion 或另一組 ACT 超參數） | D | 指令前加 `CUDA_VISIBLE_DEVICES=1` |
-| GlowsAI #2（4090，可選） | B 和 E 撞期時才開，給 B 收資料 | B | 用完即 Release |
+| GlowsAI #1（L40S 46GB） | 收資料（Isaac Sim） | B | 單 GPU，不需 `CUDA_VISIBLE_DEVICES`；依第 6 節排程表登記 |
+| 學校伺服器（Quadro RTX 8000 48GB） | 訓練：主力 ACT v1 → v2，以及比較實驗（Diffusion 或另一組 ACT 超參數） | D | 共用機器，開跑前先 `nvidia-smi` 確認 GPU 沒被別人占用 |
+| 3090 主機 | Rollout 評估（Isaac Sim） | E | 有多張卡時，指令前加 `CUDA_VISIBLE_DEVICES=<n>` 固定用同一張 |
+| GlowsAI #2（4090，可選） | #1 不夠用時才開，給 B 收資料 | B | 用完即 Release |
 | 組員筆電 | 資料驗證（只讀檔，不需 GPU）、寫報告 | C、全員 | — |
 
-- **3090 裝不了 Isaac Sim，只做訓練**：它只需要一般環境（`make install-gen`），不需要 `make install-sim`。
-- **機器之間一律經 Hugging Face 傳檔**：GlowsAI 收完 dataset → `hf upload` → 3090 `hf download` 後訓練 → checkpoint `hf upload` → GlowsAI `hf download` 後 rollout（指令見第 4 節）。
-- **正式評分用的 rollout（v1、v2 各 50 輪）一律在 GlowsAI #1 上跑**，確保前後比較的硬體一致。若 #1 被 Release 後重開，也要選 L40S。
+- **訓練不再用 3090，改在學校伺服器的 Quadro RTX 8000 上跑**。學校伺服器只做訓練，只需要一般環境（`make install-gen`），不需要 `make install-sim`。
+- **3090 主機改成跑 rollout**，需要模擬環境（`make install-sim`）。
+- **機器之間一律經 Hugging Face 傳檔**：GlowsAI 收完 dataset → `hf upload` → 學校伺服器 `hf download` 後訓練 → checkpoint `hf upload` → 3090 `hf download` 後 rollout（指令見第 4 節）。
+- **正式評分用的 rollout（v1、v2 各 50 輪）一律在 3090 主機上跑，而且用同一張卡**，確保前後比較的硬體一致。
 - 環境分兩個，不要混用：
   - **模擬環境** `.venv-sim`：`make launch-sim`，提示字元 `(simulator)`。收資料、rollout 在這裡。
   - **一般環境** `.venv`：`make launch-gen`，提示字元 `(general)`。訓練、驗證、`hf` 上傳在這裡。
@@ -184,18 +187,18 @@ uv run python scripts/store.py explore --store stores/Cutlery_Arrangement_v1
 - `stores/` 不進 Git。**每一輪的 `stores/<repo>/figures/` 都要另外備份**（報告要用），因為下一次 `verify` 會刪掉舊的 compare 結果與圖。
 - `my_specs/*.ttl` 要 commit 到 fork。
 
-### 4.3 訓練（D；一般環境，3090）
+### 4.3 訓練（D；一般環境，學校伺服器 Quadro RTX 8000）
 
-先把 dataset 從 HF 下載到 3090：
+先把 dataset 從 HF 下載到學校伺服器：
 
 ```bash
 hf download ${HF_USER}/Cutlery_Arrangement --repo-type dataset --revision v1 --local-dir datasets/${HF_USER}/Cutlery_Arrangement_v1
 ```
 
-主力訓練跑在 GPU 0；比較實驗改成 `CUDA_VISIBLE_DEVICES=1` 並換一個 `output_dir` / `job_name`：
+比較實驗用同一個指令，換一個 `output_dir` / `job_name` / `policy.repo_id`。RTX 8000 有 48 GB，ACT 的記憶體用量不大，兩個 job 可以同時跑在同一張卡上，但會互相拖慢；趕時間時以主力訓練優先。
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 lerobot-train \
+lerobot-train \
   --dataset.repo_id=${HF_USER}/Cutlery_Arrangement \
   --dataset.root=datasets/${HF_USER}/Cutlery_Arrangement_v1 \
   --policy.type=act \
@@ -210,11 +213,12 @@ CUDA_VISIBLE_DEVICES=0 lerobot-train \
   --policy.repo_id=${HF_USER}/act_cutlery_v1_<steps>
 ```
 
-- 預設 `--steps=100000`、`--save_freq=20000`、`--batch_size=8`。3090 較慢，v1 的 steps 以「8–12 小時內跑完」為準；`--save_freq` 設小一點，讓 E 能先測中間 checkpoint。
+- 預設 `--steps=100000`、`--save_freq=20000`、`--batch_size=8`。v1 的 steps 以「8–12 小時內跑完」為準；`--save_freq` 設小一點，讓 E 能先測中間 checkpoint。
+- RTX 8000（Turing 世代）的 FP32 算力比 3090 低，但記憶體有 48 GB，可以加大 `--batch_size`。**要改就在 v1 一開始決定**，v2 不能再動。
 - **v1 與 v2 的超參數必須完全相同**，前後差異才只反映資料。
 - OOM 就降 `--batch_size`。影片解碼錯誤代表沒裝 ffmpeg。
-- 第一次訓練前要 `wandb login`（只在自己的 SSH 終端輸入 token）。
-- 訓練跑完會自動 push 最後的 checkpoint 到 `--policy.repo_id`。**中間的 checkpoint 要手動上傳**，E 才能在 GlowsAI 先測（`<step>` 是 `checkpoints/` 底下的資料夾名稱，例如 `020000`）：
+- 第一次訓練前要在學校伺服器上 `wandb login`（只在自己的 SSH 終端輸入 token）。訓練曲線記在 W&B project `lerobot`（連結見第 0 節）。
+- 訓練跑完會自動 push 最後的 checkpoint 到 `--policy.repo_id`。**中間的 checkpoint 要手動上傳**，E 才能在 3090 先測（`<step>` 是 `checkpoints/` 底下的資料夾名稱，例如 `020000`）：
 
 ```bash
 hf upload ${HF_USER}/act_cutlery_v1_<steps> \
@@ -222,9 +226,9 @@ hf upload ${HF_USER}/act_cutlery_v1_<steps> \
   --repo-type model --revision step-<step>
 ```
 
-### 4.4 Rollout 評估（E；模擬環境，GlowsAI #1）
+### 4.4 Rollout 評估（E；模擬環境，3090 主機）
 
-先把 checkpoint 從 HF 下載到 GlowsAI（中間版本加 `--revision step-<step>`）：
+先把 checkpoint 從 HF 下載到 3090（中間版本加 `--revision step-<step>`）：
 
 ```bash
 hf download ${HF_USER}/act_cutlery_v1_<steps> --repo-type model \
@@ -278,17 +282,16 @@ hf upload ${HF_USER}/<policy_name> outputs/train/<job_name>/checkpoints/last/pre
 
 ## 6. GlowsAI #1 使用排程表
 
-原則是白天給 E 跑 rollout、晚上給 B 收資料（headless，不需要人看）。用之前在這裡登記；真的撞期再開 GlowsAI #2 給 B。
+Rollout 已移到 3090 主機，GlowsAI #1 現在只給 B 收資料（headless，不需要人看），不必再分白天晚上。其他人要用之前仍在這裡登記；不夠用再開 GlowsAI #2。
 
 | 日期 | 時段 | 使用者 | 工作 | tmux session |
 |---|---|---|---|---|
 | D1 | 白天 | A | 安裝與驗收 | `setup` |
 | D1 | 下午–傍晚 | B | 收 v1 → 上傳 HF |  |
-| D2 | 白天 | E | v1 中間 ckpt 試跑 → v1 rollout 50 輪 |  |
 | D2 | 晚上 | B | 收 v2 |  |
 | D3 | 早上 | B | v2 收尾 → 上傳 HF |  |
-| D3 | 白天 | E | action horizon / checkpoint 比較 |  |
-| D4 | 白天 | E | v2 rollout 50 輪 |  |
+
+E 的 rollout 時程（都在 3090 主機）：D2 v1 中間 ckpt 試跑 → v1 rollout 50 輪；D3 action horizon / checkpoint 比較；D4 v2 rollout 50 輪。
 
 ---
 
