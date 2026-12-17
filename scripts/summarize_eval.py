@@ -7,6 +7,8 @@ Runs in the general environment. Each run is a folder written by ``scripts/run_e
 With several runs, each one is also compared with the first, episode by episode. That is valid because rollout gives
 episode k the same start (positions, light, task text) for the same eval file and seed; this is checked first.
 
+A run that ``meta.json`` does not mark as complete is shown as INCOMPLETE: its success rate is not a result.
+
 Failure types are labelled by hand, because the rollout log has no cause: every failed episode simply ran out of
 time. Create the sheet once, fill in the ``label`` column while watching the episodes, and run the summary again:
 
@@ -17,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import math
 import sys
 from collections import Counter
@@ -49,6 +52,9 @@ class Run:
     log: RolloutLog
     labels: dict[int, str] = field(default_factory=dict)
     """Episode -> failure label; only for labelled failures."""
+    complete: bool | None = None
+    """Whether every planned episode finished; None if there is no meta.json to tell."""
+    planned: int | None = None
 
     @property
     def failed(self) -> list[RolloutRun]:
@@ -61,6 +67,12 @@ def load_run(path: Path) -> Run:
     if not log.finished:
         raise SummaryError(f"{log_path}: no finished episode")
     run = Run(path.name if path.is_dir() else path.stem, log)
+    if path.is_dir() and (path / "meta.json").is_file():
+        try:
+            meta = json.loads((path / "meta.json").read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            raise SummaryError(f"{path / 'meta.json'}: not valid JSON: {exc}") from None
+        run.complete, run.planned = meta.get("complete") is True, meta.get("rounds")
     if path.is_dir() and (path / LABEL_FILE).is_file():
         run.labels = read_labels(path / LABEL_FILE, {r.index for r in run.failed})
     return run
@@ -147,10 +159,18 @@ def summarize(runs: list[Run]) -> str:
     for run in runs:
         low, high = wilson(run.log.successes, run.log.finished)
         rows.append([
-            run.name, run.log.header.get("seed"), f"{run.log.successes}/{run.log.finished}",
+            run.name + (" (INCOMPLETE)" if run.complete is False else ""), run.log.header.get("seed"), f"{run.log.successes}/{run.log.finished}",
             f"{run.log.successes / run.log.finished:.0%}", f"{low:.0%} to {high:.0%}",
         ])
     lines += table(["Run", "Seed", "Successes", "Success rate", "95% CI (Wilson)"], rows)
+    for run in runs:
+        if run.complete is False:
+            lines.append(
+                f"\n**{run.name} is INCOMPLETE: only {run.log.finished} of {run.planned} episodes finished."
+                " Do not report it as a result.**"
+            )
+        elif run.complete is None:
+            lines.append(f"\n{run.name}: no meta.json, so it is unknown whether every planned episode finished.")
     lines += [f"\n{run.name}: {run.log.aborted} aborted episode(s) left out." for run in runs if run.log.aborted]
 
     lines += ["", "## Failure types", ""]

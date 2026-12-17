@@ -13,7 +13,9 @@ Written to ``outputs/eval/<name>/``:
 
 * ``rollout.jsonl``: the per-episode log, for ``scripts/store.py compare --rollout-log`` and ``scripts/summarize_eval.py``;
 * ``console.log``: everything rollout printed;
-* ``meta.json``: what is needed to repeat the run (git commit, checkpoint hash, GPU, driver, command).
+* ``meta.json``: what is needed to repeat the run (git commit, checkpoint hash, GPU, driver, command), and whether
+  it is ``complete``. It is written before rollout starts, so a killed run is still marked as incomplete; its
+  episodes are then in ``source_log``.
 
 Only the standard library is used, because the simulator environment does not have the verification packages.
 """
@@ -129,8 +131,18 @@ def sha256(path: Path) -> str:
 
 
 def git(*args: str) -> str | None:
-    result = subprocess.run(["git", "-C", str(ROOT), *args], check=False, capture_output=True, text=True)
+    """The output of a git command, or None if git failed or is not installed."""
+    try:
+        result = subprocess.run(["git", "-C", str(ROOT), *args], check=False, capture_output=True, text=True)
+    except OSError:
+        return None
     return result.stdout.strip() if result.returncode == 0 else None
+
+
+def git_state() -> dict[str, object]:
+    changes = git("status", "--porcelain", "--untracked-files=no")
+    # None means unknown: a failed git must not look like a clean checkout.
+    return {"git_commit": git("rev-parse", "HEAD"), "git_dirty": None if changes is None else bool(changes)}
 
 
 def finished_episodes(log: Path) -> tuple[int, int]:
@@ -139,10 +151,13 @@ def finished_episodes(log: Path) -> tuple[int, int]:
     return sum(s in ("succeeded", "failed") for s in statuses), statuses.count("succeeded")
 
 
-def run(command: list[str], console: Path) -> tuple[int, Path | None]:
-    """Run rollout, copy its output to the terminal and ``console``; return the exit code and the log it named."""
-    log = None
-    with console.open("w", encoding="utf-8") as file:
+def write_meta(out: Path, meta: dict) -> None:
+    (out / "meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+
+
+def run(command: list[str], out: Path, meta: dict) -> None:
+    """Run rollout, copy its output to the terminal and ``console.log``; put its log and exit code in ``meta``."""
+    with (out / "console.log").open("w", encoding="utf-8", buffering=1) as file:
         process = subprocess.Popen(
             command, cwd=ROOT, env=child_env(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             text=True, encoding="utf-8", errors="replace", bufsize=1,
@@ -158,8 +173,23 @@ def run(command: list[str], console: Path) -> tuple[int, Path | None]:
             sys.stdout.write(line)
             file.write(line)
             if match := LOG_LINE.search(line):
-                log = ROOT / match.group(1)
-        return process.wait(), log
+                meta["source_log"] = str(ROOT / match.group(1))
+                write_meta(out, meta)  # if run_eval is killed, this is how to find the episodes
+        try:
+            meta["exit_code"] = process.wait()
+        except KeyboardInterrupt:  # The output has ended, so rollout is only hanging in its shutdown.
+            process.kill()
+            meta["exit_code"] = process.wait()
+
+
+def save_results(out: Path, meta: dict) -> None:
+    """Copy the episode log into ``out`` and complete ``meta.json``."""
+    if meta["source_log"] and Path(meta["source_log"]).is_file():
+        shutil.copyfile(meta["source_log"], out / "rollout.jsonl")
+        meta["finished"], meta["succeeded"] = finished_episodes(out / "rollout.jsonl")
+    meta["complete"] = meta["finished"] == meta["rounds"]
+    meta["ended"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    write_meta(out, meta)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -177,28 +207,25 @@ def main(argv: list[str] | None = None) -> int:
         if args.dry_run:
             return 0
 
-        out.mkdir(parents=True)
         meta = {
             "name": args.name, "task": args.task, "policy": args.policy, "seed": args.seed, "rounds": args.rounds,
             "horizon": args.horizon, "checkpoint": str(args.checkpoint),
             "checkpoint_sha256": sha256(args.checkpoint / "model.safetensors"),
-            "git_commit": git("rev-parse", "HEAD"), "git_dirty": bool(git("status", "--porcelain", "--untracked-files=no")),
+            **git_state(),
             "gpu": gpu["name"], "driver": gpu["driver_version"], "command": command,
-            "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+            "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "ended": None, "exit_code": None, "source_log": None,
+            "finished": 0, "succeeded": 0, "complete": False,
         }
-        exit_code, log = run(command, out / "console.log")
-        finished = succeeded = 0
-        if log is not None and log.is_file():
-            shutil.copyfile(log, out / "rollout.jsonl")
-            finished, succeeded = finished_episodes(out / "rollout.jsonl")
-        meta |= {
-            "ended": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "exit_code": exit_code, "source_log": str(log) if log else None,
-            "finished": finished, "succeeded": succeeded, "complete": finished == args.rounds,
-        }
-        (out / "meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+        out.mkdir(parents=True)
+        write_meta(out, meta)
+        try:
+            run(command, out, meta)
+        finally:
+            save_results(out, meta)
+        finished, succeeded = meta["finished"], meta["succeeded"]
         if not meta["complete"]:
             raise EvalError(
-                f"Only {finished} of {args.rounds} episodes finished (rollout exit code {exit_code}); do not report this"
+                f"Only {finished} of {args.rounds} episodes finished (rollout exit code {meta['exit_code']}); do not report this"
                 f" run as a result. See {out / 'console.log'}."
             )
     except EvalError as exc:

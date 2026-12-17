@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -19,7 +20,8 @@ GPUS = [
 ]
 # Writes a log like scripts/rollout.py: --eval_rounds episodes, or FAKE_EPISODES if it stops early.
 FAKE_ROLLOUT = """
-import json, os, sys
+import glob, json, os, sys
+print("meta at start:", [json.load(open(p))["complete"] for p in glob.glob("outputs/eval/*/meta.json")])
 rounds = int(next(a.split("=")[1] for a in sys.argv if a.startswith("--eval_rounds=")))
 os.makedirs("outputs/rollout", exist_ok=True)
 path = "outputs/rollout/20261217-000000.jsonl"
@@ -100,6 +102,58 @@ def test_an_incomplete_run_fails_but_keeps_its_episodes(repo: Path, monkeypatch:
     assert (meta["finished"], meta["complete"]) == (3, False)
 
 
+def test_metadata_is_there_before_rollout_starts(repo: Path) -> None:
+    assert evaluate(repo, "act_v1", "--rounds", "2") == 0
+    console = (repo / "outputs" / "eval" / "act_v1" / "console.log").read_text()
+    assert "meta at start: [False]" in console, "a killed run must leave a meta.json that says it is incomplete"
+
+
+def test_a_crash_after_the_log_is_named_still_saves_the_episodes(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def crash(command: list[str], out: Path, meta: dict) -> None:
+        meta["source_log"] = str(write_log(repo / "outputs" / "rollout" / "x.jsonl", "SF"))
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(run_eval, "run", crash)
+    with pytest.raises(KeyboardInterrupt):
+        evaluate(repo, "act_v1", "--rounds", "5")
+    out = repo / "outputs" / "eval" / "act_v1"
+    meta = json.loads((out / "meta.json").read_text())
+    assert (meta["finished"], meta["succeeded"], meta["complete"]) == (2, 1, False)
+    assert (out / "rollout.jsonl").is_file() and meta["ended"]
+
+
+def test_ctrl_c_while_rollout_shuts_down_keeps_the_result(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    class Interrupted(subprocess.Popen):
+        interrupted = False
+
+        def wait(self, timeout: float | None = None) -> int:
+            if str(run_eval.ROLLOUT) in self.args and not self.interrupted:
+                self.interrupted = True
+                raise KeyboardInterrupt
+            return super().wait(timeout)
+
+    monkeypatch.setattr(subprocess, "Popen", Interrupted)
+    assert evaluate(repo, "act_v1", "--rounds", "4") == 0
+    meta = json.loads((repo / "outputs" / "eval" / "act_v1" / "meta.json").read_text())
+    assert (meta["finished"], meta["complete"]) == (4, True) and meta["exit_code"] is not None
+
+
+def test_unknown_git_state_is_not_recorded_as_clean(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def no_git(*args: object, **kwargs: object) -> None:
+        raise FileNotFoundError("git")
+
+    monkeypatch.setenv("GIT_DIR", str(repo / "missing"))  # git runs, but fails
+    assert run_eval.git_state() == {"git_commit": None, "git_dirty": None}
+    monkeypatch.setattr(subprocess, "run", no_git)  # git is not installed
+    assert run_eval.git_state() == {"git_commit": None, "git_dirty": None}
+
+
+@pytest.mark.parametrize(("changes", "dirty"), [("", False), (" M scripts/rollout.py", True)])
+def test_known_git_state(monkeypatch: pytest.MonkeyPatch, changes: str, dirty: bool) -> None:
+    monkeypatch.setattr(run_eval, "git", lambda *args: changes if args[0] == "status" else "abc123")
+    assert run_eval.git_state() == {"git_commit": "abc123", "git_dirty": dirty}
+
+
 @pytest.mark.parametrize(
     ("extra", "message"),
     [(["--gpu", "2"], "no GPU 2"), (["--policy", "diffusion"], "pass --policy act")],
@@ -142,6 +196,21 @@ def test_different_trials_are_not_paired(tmp_path: Path, change: dict, reason: s
 def test_aborted_episodes_do_not_count(tmp_path: Path) -> None:
     text = summarize_eval.summarize([summarize_eval.load_run(write_log(tmp_path / "v1.jsonl", "SFA"))])
     assert "| v1 | 42 | 1/2 | 50% |" in text and "1 aborted" in text
+
+
+def test_an_incomplete_run_is_marked_in_the_summary(tmp_path: Path) -> None:
+    for name, outcomes, meta in (
+        ("done", "SF", {"rounds": 2, "complete": True}),
+        ("partial", "SFS", {"rounds": 50, "complete": False}),
+        ("unknown", "SF", None),
+    ):
+        write_log(tmp_path / name / "rollout.jsonl", outcomes)
+        if meta is not None:
+            (tmp_path / name / "meta.json").write_text(json.dumps(meta))
+    text = summarize_eval.summarize([summarize_eval.load_run(tmp_path / n) for n in ("done", "partial", "unknown")])
+    assert "| done | 42 | 1/2 |" in text and "done is INCOMPLETE" not in text
+    assert "| partial (INCOMPLETE) | 42 | 2/3 |" in text and "only 3 of 50 episodes finished" in text
+    assert "unknown: no meta.json" in text
 
 
 def test_labels_are_created_filled_and_counted(tmp_path: Path) -> None:
