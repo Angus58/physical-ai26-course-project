@@ -1,0 +1,7 @@
+stacked_at_spawn     0/32  []
+co_lift              1/32  [0]
+knocked              0/32  []
+detour               0/32  []
+near_miss            0/32  []
+eval_fail            0/32  []
+no flag             31/32

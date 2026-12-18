@@ -1,0 +1,56 @@
+% Data Quality Analysis 的附錄圖表，放在報告附錄；由 data_quality.tex 引用。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.32\linewidth]{figures/dq/v1/object_pose__fork.png}\hfill
+\includegraphics[width=0.32\linewidth]{figures/dq/v1/object_pose__knife.png}\hfill
+\includegraphics[width=0.32\linewidth]{figures/dq/v1/image_augmentation__rect_light.png}
+\caption{\texttt{verify} 產生的 v1 覆蓋率圖。粉紅格少於 5 筆：位置每個物體 3 格，光照 0 格。}
+\label{fig:dq-heat}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{v1 未達標的位置格子（\texttt{queries/uncovered\_cells.rq}），以及 \SI{8}{cm} 間距規則下的期望筆數。}
+\label{tab:dq-gaps}
+\begin{tabular}{lcccccc}
+\toprule
+Object & Cell $(i,j)$ & $x$ (m) & $y$ (m) & Episodes & Expected & Needed \\
+\midrule
+fork & (0, 3) & 7.000--7.025 & 3.075--3.100 & 3 & 6.3 & +2 \\
+fork & (0, 0) & 7.000--7.025 & 3.000--3.025 & 4 & 9.7 & +1 \\
+fork & (3, 1) & 7.075--7.100 & 3.025--3.050 & 4 & 9.7 & +1 \\
+knife & (3, 0) & 6.975--7.000 & 3.100--3.125 & 3 & 6.3 & +2 \\
+knife & (2, 1) & 6.950--6.975 & 3.125--3.150 & 4 & 8.6 & +1 \\
+knife & (2, 3) & 6.950--6.975 & 3.175--3.200 & 4 & 9.7 & +1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/dv/dv_anatomy.png}
+\caption{一筆正常的 demonstration（v1 episode 0）。上：前方相機放大圖，圈出刀叉，藍線為夾爪 TCP 軌跡。下左：刀叉高度與夾爪狀態；下右：俯視軌跡（$+x$ 在左，與前方相機一致），虛線為評估成功方框，點線為評估起始區域。}
+\label{fig:dv-anatomy}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/dv/dv_ep101.png}
+\caption{Episode 101：夾刀後手臂偏離路徑 \SI{38}{cm}，把叉子撞開，叉子隨後從被撞開的位置夾起。}
+\label{fig:dv-ep101}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/dv/dv_margin.png}
+\caption{末幀刀叉相對評估方框中心的 $x$ 偏移。紅線為方框邊緣，虛線為 state machine 的放置目標（\SI{0.10}{m}）。}
+\label{fig:dv-margin}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/dv/dv_plate_light.png}
+\caption{影像追蹤。左：episode 43 的盤子位移，叉子掉落時（\SI{10}{s}）跳到 $-\SI{6}{cm}$；灰色為 10 筆正常 episode 的範圍。中：所有 episode 末幀的盤子偏移，只有 episode 43 超出雜訊範圍。右：盤子在影像中的色彩對比隨光照強度下降。}
+\label{fig:dv-plate}
+\end{figure}

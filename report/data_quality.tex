@@ -4,8 +4,9 @@
 \label{sec:data-quality}
 
 預設收資料設定產生的 v0 完全落在評估分布之外。修正後的 v1 涵蓋了全部光照條件與兩種語言指稱；物體位置的 32 個格子中有 26 格達標，其餘 6 格各差 1--2 筆。
-本節依序說明選軸與 spec 要求、驗證結果、覆蓋率圖、rollout 在覆蓋範圍內外的成功率，以及 v2 的補收決策。
-所有數字來自 \texttt{scripts/store.py verify}；v0、v1、v2 使用同一組 spec 檔，前後結果可以直接比較。
+覆蓋率只看每筆 episode 的第一幀，因此我們另外逐幀檢查了 186 筆 v1 的影片與軌跡：134 筆沒有任何異常，37 筆出現刀叉互相帶起，12 筆建議移除或人工複查，1 筆因盤子被推動而不符評估規則。
+本節依序說明選軸與 spec 要求、驗證結果、覆蓋率圖、demonstration 品質檢查、rollout 在覆蓋範圍內外的成功率，以及 v2 的補收決策。
+覆蓋率的數字來自 \texttt{scripts/store.py verify}，v0、v1、v2 使用同一組 spec 檔；品質檢查的程式在 \texttt{report/dv/}。
 
 \paragraph{選軸與 spec 要求。}
 我們檢查 STAR-Gen~\cite{gao2025stargen} 定義的三個軸（Table~\ref{tab:dq-spec}）。
@@ -25,7 +26,7 @@ Object Poses 與 Image Augmentations 的要求範圍等於公開評估檔 \textt
 \end{itemize}
 v1 的收資料範圍刻意比評估範圍寬約 \SI{1}{cm}，作為 private test configuration 的餘裕；這些 episode 在報告中列為 \texttt{WARNING}（區域外），不計入覆蓋。
 
-\begin{table}[t]
+\begin{table}[!tbp]
 \centering\small
 \caption{Spec 值（v0、v1、v2 共用）。區域與範圍等於公開評估的隨機化範圍。}
 \label{tab:dq-spec}
@@ -50,7 +51,7 @@ coverage 工具只看第一幀，我們另外用評估的成功規則檢查每�
 這筆 demonstration 會教 policy 推動盤子，v2 將它移除。
 所有 episode 長度都是 1445 幀（60 fps 下 \SI{24.1}{s}）。
 
-\begin{table}[t]
+\begin{table}[!tbp]
 \centering\small
 \caption{v0（預設設定）與 v1（修正後設定）的驗證結果。粗體表示該軸達標。}
 \label{tab:dq-verify}
@@ -72,13 +73,13 @@ Last frame meets eval success rule & 32/32 & 185/186 \\
 
 \paragraph{覆蓋率圖。}
 Fig.~\ref{fig:dq-scatter} 顯示 v0 的刀叉起點與光照全部落在評估範圍外，v1 則填滿了兩個區域與光照範圍。
-Fig.~\ref{fig:dq-heat} 是 v1 的格子計數；未達標的 6 格列在 Table~\ref{tab:dq-gaps}。
+附錄 Fig.~\ref{fig:dq-heat} 是 v1 的格子計數；未達標的 6 格列在附錄 Table~\ref{tab:dq-gaps}。
 其中缺最多的兩格有共同的結構性成因：叉子 $(0,3)$ 與刀子 $(3,0)$ 都緊鄰兩個區域的交界點 $(7.00, 3.10)$，而 reset 時只要刀叉起點距離小於 \SI{8}{cm}，兩者就一起重新抽樣。
 我們以 Monte Carlo 模擬這條規則（\texttt{report/spacing\_density\_mc.py}，$2\times10^6$ 次抽樣）：186 筆 v1 資料在這兩個角落格的期望值只有 6.3 筆，其他格為 9.7 筆。
 公開評估使用同一條規則，起點落在這兩格的機率也只有 4.5\,\%（平均 6.6\,\%）。
 其餘 4 個缺格的期望值為 8.6--9.7 筆，屬於抽樣誤差。
 
-\begin{figure}[t]
+\begin{figure}[!tbp]
 \centering
 \includegraphics[width=0.62\linewidth]{figures/dq/initial_positions_v0_v1.png}\hfill
 \includegraphics[width=0.36\linewidth]{figures/dq/lighting_v0_v1.png}
@@ -86,32 +87,89 @@ Fig.~\ref{fig:dq-heat} 是 v1 的格子計數；未達標的 6 格列在 Table~\
 \label{fig:dq-scatter}
 \end{figure}
 
-\begin{figure}[t]
+\paragraph{Demonstration 品質檢查：方法。}
+我們對每筆 episode 使用三種訊號。
+(1) 軌跡：dataset 每幀記錄刀叉的位置；夾爪 TCP 位置由 9 維 joint state 經 Franka 的 forward kinematics 算出（ready pose 的 TCP 誤差 $<\SI{1}{mm}$）。
+(2) 影像標註：用前方相機的內外參（焦距 \SI{55}{mm}、水平 aperture \SI{38.11}{mm}，位姿取自 task config）把 3D 位置投影回影片，在畫面上圈出物體與夾爪軌跡。
+(3) 盤子追蹤：dataset 沒有記錄盤子位置，我們在前方影像分割綠色盤子，把質心反投影到桌面。手臂遮擋會讓質心偏移最多約 \SI{4}{cm}，而同一幀的手臂姿態在各 episode 幾乎相同，因此每筆都與「同一幀所有 episode 的中位數」比較；這個方法的雜訊上限為 \SI{1.5}{cm}（95 百分位）。
+附錄 Fig.~\ref{fig:dv-anatomy} 是一筆正常的 demonstration：state machine 以固定時長依序夾刀、放刀、夾叉、放叉，每個物體 725 幀，最後一次放開後再錄 50 幀，因此每筆都是 1445 幀。
+
+\paragraph{Demonstration 品質檢查：結果。}
+Table~\ref{tab:dv-defects} 列出六種異常的判定規則與數量，Fig.~\ref{fig:dv-overview} 在俯視圖上標出它們的軌跡。
+v0 的 32 筆只有 1 筆異常；它的問題在於抬升高度（平均 \SI{27}{cm}，即修正前的 runaway lift），v1 降到 9--\SI{10}{cm}。
+v1 的異常集中在四類：
+
+\begin{table}[!tbp]
+\centering\small
+\caption{逐幀品質檢查的判定規則與異常數量（\texttt{report/dv/scan\_episodes.py}）。}
+\label{tab:dv-defects}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccl}
+\toprule
+Defect & Rule & v0 & v1 & v1 episodes \\
+\midrule
+Stacked at spawn & a utensil starts $>\SI{0.8}{cm}$ above the table & 0 & 6 & 43, 118, 144, 163, 170, 179 \\
+Co-lift & the other utensil rises $>\SI{1}{cm}$ during a pick & 1 & 37 & 5, 17, 18, \dots \\
+Knocked & a resting utensil moves $>\SI{2}{cm}$ before its pick & 0 & 9 & 43, 45, 54, 90, 97, 101, 118, 163, 170 \\
+Carry detour & gripper leaves the pick-place line by $>\SI{5}{cm}$ & 0 & 7 & 90, 97, 101, 118, 139, 144, 179 \\
+Near miss & last frame $<\SI{1}{cm}$ inside a success square & 0 & 7 & 15, 67, 102, 114, 151, 162, 164 \\
+Eval fail & last frame outside a success square & 0 & 1 & 43 \\
+\midrule
+Plate pushed (vision) & last-frame plate offset $>\SI{2.5}{cm}$ & -- & 1 & 43 (\SI{10.3}{cm}) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!tbp]
 \centering
-\includegraphics[width=0.32\linewidth]{figures/dq/v1/object_pose__fork.png}\hfill
-\includegraphics[width=0.32\linewidth]{figures/dq/v1/object_pose__knife.png}\hfill
-\includegraphics[width=0.32\linewidth]{figures/dq/v1/image_augmentation__rect_light.png}
-\caption{\texttt{verify} 產生的 v1 覆蓋率圖。粉紅格少於 5 筆：位置每個物體 3 格，光照 0 格。}
-\label{fig:dq-heat}
+\includegraphics[width=\linewidth]{figures/dv/dv_overview.png}
+\caption{v1 全部 186 筆的刀叉軌跡（灰），異常 episode 以顏色標出；右為各類異常的數量。}
+\label{fig:dv-overview}
 \end{figure}
 
-\begin{table}[t]
-\centering\small
-\caption{v1 未達標的位置格子（\texttt{queries/uncovered\_cells.rq}），以及 \SI{8}{cm} 間距規則下的期望筆數。}
-\label{tab:dq-gaps}
-\begin{tabular}{lcccccc}
-\toprule
-Object & Cell $(i,j)$ & $x$ (m) & $y$ (m) & Episodes & Expected & Needed \\
-\midrule
-fork & (0, 3) & 7.000--7.025 & 3.075--3.100 & 3 & 6.3 & +2 \\
-fork & (0, 0) & 7.000--7.025 & 3.000--3.025 & 4 & 9.7 & +1 \\
-fork & (3, 1) & 7.075--7.100 & 3.025--3.050 & 4 & 9.7 & +1 \\
-knife & (3, 0) & 6.975--7.000 & 3.100--3.125 & 3 & 6.3 & +2 \\
-knife & (2, 1) & 6.950--6.975 & 3.125--3.150 & 4 & 8.6 & +1 \\
-knife & (2, 3) & 6.950--6.975 & 3.175--3.200 & 4 & 9.7 & +1 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\emph{刀叉互相帶起（37 筆）。}
+夾叉子時把已經放好的刀子一起帶起 2--\SI{7}{cm}，或夾刀子時帶起疊在上面的叉子。
+Fig.~\ref{fig:dv-colift} 顯示成因是幾何：叉子起點與已放好的刀子 $x$ 座標相差不到 \SI{2}{cm} 時，34/34 筆都會帶起刀子；相差超過 \SI{4}{cm} 時 0/113 筆。
+刀叉的長軸沿 $y$ 方向，\SI{8}{cm} 的最小間距只限制兩者的 root 點，長條形的本體仍會重疊。
+評估使用同一條重置規則，叉子的評估起始區域（$x$ 7.00--7.10）也與刀子的目標方框（$x$ 7.07--7.17）重疊，所以 rollout 同樣會遇到這個情況。
+除 episode 43 外，這些 demonstration 最後都成功，它們示範了這種情況下的正確行為，我們予以保留。
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/dv/dv_colift.png}
+\caption{刀叉互相帶起的成因。左：叉子起點與已放好刀子的 $x$ 差 vs 刀子被帶起的高度，只在 $|\Delta x|<\SI{2}{cm}$ 時發生。中：episode 5 夾叉時刀子上升 \SI{4.5}{cm}。右：同一時刻的前方相機放大圖與手腕相機。}
+\label{fig:dv-colift}
+\end{figure}
+
+\emph{盤子被推動（episode 43）。}
+Fig.~\ref{fig:dv-ep43} 還原了整個過程：叉子生成時疊在刀子上；夾刀時叉子被一起抬起，在 \SI{10}{s} 落在盤子旁；盤子追蹤顯示盤子在同一時刻位移 \SI{6}{cm}，最後偏移 \SI{10.3}{cm}（Fig.~\ref{fig:dv-plate}）。
+state machine 以盤子的即時位置計算放置目標，於是刀叉相對被推開的盤子擺放正確，相對評估時的盤子位置則落在方框外。
+其餘 185 筆的盤子偏移都在 \SI{2.5}{cm} 以內，只有這一筆發生推動。這筆 demonstration 會教 policy 推動盤子，v2 將它移除。
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/dv/dv_ep43.png}
+\caption{Episode 43：生成時疊放 $\rightarrow$ 兩支一起被抬起 $\rightarrow$ 叉子掉落並推動盤子 $\rightarrow$ 刀叉都偏離評估方框。「plate (nominal)」標出盤子的原始位置，第三格中實際的綠色盤子已經偏到一旁。}
+\label{fig:dv-ep43}
+\end{figure}
+
+\emph{搬運路徑偏離與碰撞（12 筆）。}
+7 筆在夾到刀子後，夾爪偏離直線路徑 12--\SI{38}{cm}，其中 episode 101 把刀子甩到 $x=7.44$，途中把叉子撞開 \SI{28}{cm}（Fig.~\ref{fig:dv-ep101}）；另有 5 筆在夾刀時把叉子推動 2--\SI{6}{cm}。
+這 7 筆中有 5 筆的 joint target 在單一幀內跳動超過 \SI{0.33}{rad}，正常 episode 為 0.08--\SI{0.15}{rad}。
+每筆 episode 最大的單幀跳動都發生在第 484 幀，也就是 state machine 從「抬起」切換到「移向目標」的瞬間；25 筆超過 \SI{0.2}{rad}。
+dataset 沒有記錄刀叉的姿態角，偏離的確切原因（例如夾取 yaw 或 IK 的解切換）無法從錄製的訊號確定。
+這 12 筆最後都成功，但軌跡含有不平滑的大跳動，ACT 會直接模仿 action chunk 中的跳動，我們建議 v2 移除或人工複查。
+
+\emph{放置偏向盤子。}
+state machine 把刀叉放在距盤子中心 \SI{0.10}{m} 處，評估方框的中心則在 \SI{0.12}{m}。
+結果所有 demonstration 都偏向盤子一側（叉子平均 $+\SI{1.3}{cm}$、刀子 $-\SI{1.5}{cm}$），最差的叉子只剩 \SI{0.4}{cm} 的餘裕，7 筆不到 \SI{1}{cm}（Fig.~\ref{fig:dv-margin}）。
+policy 若在盤子方向多偏 \SI{3}{cm} 就會失敗，往外則有 \SI{7}{cm} 的餘裕，這個不對稱來自資料本身。
+
+\emph{影像本身。}
+前方相機距離桌面約 \SI{1.9}{m}，刀叉在畫面中只有約 20 像素，夾取時又常被夾爪擋住；刀叉的細節主要來自手腕相機。
+兩支相機以 \SI{30}{Hz} 更新而 dataset 以 60\,fps 錄製，相鄰兩幀的影像有一半相同；rollout 使用同一設定，兩者一致。
+光照在 v1 中沒有造成過曝（沒有任何像素飽和），但強光會降低盤子的色彩對比（$r=-0.49$，Fig.~\ref{fig:dv-plate} 右）。
+另有兩個渲染現象：v1 有 113/186 筆在開頭約 \SI{1}{s} 內背景亮度逐漸變化（10 幀內中位數 4.7、最大 12.9 灰階），v0 只有 1/32 筆；錄製的光照值在整筆 episode 內固定，這個變化與上一筆的光照差只有弱相關（$r\leq0.31$），機制無法從資料確定。episode 2 從第 1080 幀起盤子在兩支相機中都變成半透明輪廓，是 186 筆中唯一的盤子渲染異常。
 
 \paragraph{覆蓋範圍內外的 rollout 成功率。}
 \texttt{compare} 把每個 rollout run 的起始條件放進各軸的格子；一個 run 在所有軸都被覆蓋時，才算 in distribution。
@@ -131,7 +189,9 @@ v2 & 50 & -- & -- & -- \\
 
 \paragraph{資料是否足夠與 v2 的修改。}
 光照與語言指稱的覆蓋已經足夠，v2 沿用相同設定。
-物體位置還差 6 格共 8 筆。v2 做三項修改：
+物體位置還差 6 格共 8 筆，demonstration 品質則有四項可以修正。v2 做以下修改：
 (1) 定點補收：每個缺格把該物體的 \texttt{pose\_ranges} 縮到該格（$\pm\SI{0.5}{cm}$），各收約 5 筆成功 episode，共約 30 筆。照原設定隨機補收需要再多約 100 筆成功，每個角落格才有約 85\,\% 的機率補滿。
-(2) 移除 episode 43。
-(3) v1 \texttt{compare} 之後，優先補收失敗 run 起點所在的格子。
+(2) 移除 episode 43；另外 11 筆路徑偏離或撞到餐具的 episode（45, 54, 90, 97, 101, 118, 139, 144, 163, 170, 179）先用 LeRobot dataset visualizer 人工複查，再決定是否移除。
+(3) 把 state machine 的 \texttt{\_PLACE\_OFFSET} 從 0.10 改為 0.12，讓放置位置對準評估方框中心，兩側各有 \SI{5}{cm} 餘裕。
+(4) 保留刀叉互相帶起的 episode：評估同樣會出現這種起始條件。
+(5) v1 \texttt{compare} 之後，優先補收失敗 run 起點所在的格子。
