@@ -1,43 +1,58 @@
-% Section 4, Data Quality Analysis. Needs booktabs, graphicx, siunitx; figure paths are relative to report/
+% 第 4 節 Experimental Results 的 Data Quality Analysis。中文需 XeLaTeX + xeCJK（見 data_quality_preview.tex）。
+% 需要 booktabs、graphicx、siunitx、amsmath；圖片路徑相對於 report/。
 \subsection{Data Quality Analysis}
 \label{sec:data-quality}
 
-The default collection config starts both utensils outside the public evaluation area, and its lighting covers 1 of the 9 lighting cells the evaluation draws from.
-The corrected config (v1) covers all lighting cells and both color references.
-It covers 13/16 position cells per object; the 6 remaining cells are each 1--2 episodes short.
-All numbers come from \texttt{scripts/store.py verify}, run on the same three spec files for every dataset version.
+預設收資料設定產生的 v0 完全落在評估分布之外。修正後的 v1 涵蓋了全部光照條件與兩種語言指稱；物體位置的 32 個格子中有 26 格達標，其餘 6 格各差 1--2 筆。
+本節依序說明選軸與 spec 要求、驗證結果、覆蓋率圖、rollout 在覆蓋範圍內外的成功率，以及 v2 的補收決策。
+所有數字來自 \texttt{scripts/store.py verify}；v0、v1、v2 使用同一組 spec 檔，前後結果可以直接比較。
 
-\paragraph{Axes and requirements.}
-Table~\ref{tab:dq-spec} lists the requirements.
-The position area and the lighting range equal the public evaluation ranges (nominal position $\pm$ randomization range in the evaluation file).
-A \SI{2.5}{cm} cell is roughly the offset at which the grasp point on a thin utensil changes.
-The minimum of $4\cdot4\cdot5=80$ episodes per object is about half of our in-area budget, so a thin cell indicates a real local gap and is not a matter of total size.
-A lighting bin (${\sim}1830$ intensity $\times$ ${\sim}\SI{1170}{K}$) produces a visible change in the front-camera image.
-ACT ignores the task text, so the Object Properties axis cannot affect our policy; we check it because it costs one spec file and documents that the dataset matches the evaluation's 50/50 name/color wording.
-The v1 collection range is deliberately ${\sim}\SI{1}{cm}$ wider than the evaluation range as a margin for the private test configuration; those episodes are reported as outside the area and do not count toward coverage.
+\paragraph{選軸與 spec 要求。}
+我們檢查 STAR-Gen~\cite{gao2025stargen} 定義的三個軸（Table~\ref{tab:dq-spec}）。
+Object Poses 與 Image Augmentations 的要求範圍等於公開評估檔 \texttt{eval/cutlery\_arrangement\_eval.py} 的隨機化範圍（nominal position $\pm$ randomization range）。
+以 Object Poses 為例，物體 $o$ 的區域 $A_o$ 切成 $4\times4$ 個格子，格子 $c$ 的要求為
+\begin{equation}
+  n_c = \bigl|\{\, e \in \mathcal{D} : \mathbf{p}^{e}_{o,0} \in c \,\}\bigr| \;\geq\; m ,
+  \label{eq:cell-coverage}
+\end{equation}
+其中 $\mathbf{p}^{e}_{o,0}$ 是 episode $e$ 第一幀的物體 $xy$ 位置，$m$ 是每格最少 episode 數。
+各值的理由如下：
+\begin{itemize}
+  \item \textbf{格子 \SI{2.5}{cm}。} 細長的刀叉起點偏移約 \SI{2.5}{cm} 時，夾爪的抓取點就要跟著改變；更細的格子只會增加收資料成本。
+  \item \textbf{$m=5$。} 每個物體至少需要 $4\cdot4\cdot5=80$ 筆，約為 v1 落在評估範圍內筆數的一半。某格不足時，問題出在局部分布，與資料總量無關。
+  \item \textbf{光照 $3\times3$、每格 $\geq5$。} 每格寬約 1830 intensity、高約 \SI{1170}{K}，前方相機畫面在這個尺度出現可辨識的亮度與色偏差異。
+  \item \textbf{Object Properties 每種指稱 $\geq20$。} ACT 不讀 task text，這一軸不影響本組 policy。我們仍檢查它：成本只有一個 spec 檔，並能確認資料的 name/color 比例與評估一致（各 50\,\%）。
+\end{itemize}
+v1 的收資料範圍刻意比評估範圍寬約 \SI{1}{cm}，作為 private test configuration 的餘裕；這些 episode 在報告中列為 \texttt{WARNING}（區域外），不計入覆蓋。
 
 \begin{table}[t]
 \centering\small
-\caption{Spec values (identical for v0, v1, v2).}
+\caption{Spec 值（v0、v1、v2 共用）。區域與範圍等於公開評估的隨機化範圍。}
 \label{tab:dq-spec}
 \begin{tabular}{lll}
 \toprule
 Axis (STAR-Gen) & Requirement & Grid / minimum \\
 \midrule
-Object Poses (VB-POSE) & fork $x\,7.00$--$7.10$, $y\,3.00$--$3.10$ & $4\times4$ (\SI{2.5}{cm}), $\geq5$ \\
- & knife $x\,6.90$--$7.00$, $y\,3.10$--$3.20$ & $4\times4$ (\SI{2.5}{cm}), $\geq5$ \\
-Image Aug.\ (V-AUG) & intensity 2500--8000, \SIrange{3000}{6500}{K} & $3\times3$, $\geq5$ \\
-Object Prop.\ (S-PROP) & name and color reference per object & $\geq20$ each \\
+Object Poses (VB-POSE) & fork $x\,7.00$--$7.10$, $y\,3.00$--$3.10$ m & $4\times4$ (\SI{2.5}{cm}), $\geq5$ / cell \\
+ & knife $x\,6.90$--$7.00$, $y\,3.10$--$3.20$ m & $4\times4$ (\SI{2.5}{cm}), $\geq5$ / cell \\
+Image Augmentations (V-AUG) & intensity 2500--8000, \SIrange{3000}{6500}{K} & $3\times3$, $\geq5$ / cell \\
+Object Properties (S-PROP) & name and color reference, per object & $\geq20$ / reference \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Verification results.}
-Table~\ref{tab:dq-verify} compares the default-config dataset (v0) with v1; Fig.~\ref{fig:dq-scatter} shows where each episode started.
+\paragraph{驗證結果。}
+Table~\ref{tab:dq-verify} 對照 v0 與 v1。
+v0 三軸都未達標：刀叉起點 0/32 落在評估範圍內，光照 31/32 集中在同一格，color reference 0 筆。
+v1 的 Image Augmentations 9/9 格與 Object Properties 4/4 種指稱達標；Object Poses 的叉子、刀子各 13/16 格達標，因此該軸判定未達標。
+coverage 工具只看第一幀，我們另外用評估的成功規則檢查每個 episode 的最後一幀（\texttt{scripts/dq\_final\_frame.py}）：v0 32/32、v1 185/186 符合。
+唯一的例外 episode 43 中，刀叉相對盤子原位都偏了約同一個向量（$x$ 約 \SI{-5}{cm}、$y$ 約 $-5$ 到 \SI{-7}{cm}），相對被推開後的盤子則擺放正確。dataset 沒有記錄盤子位置，這個推論來自兩支餐具一致的偏移量。
+這筆 demonstration 會教 policy 推動盤子，v2 將它移除。
+所有 episode 長度都是 1445 幀（60 fps 下 \SI{24.1}{s}）。
 
 \begin{table}[t]
 \centering\small
-\caption{Verification of v0 (default config) and v1 (corrected config).}
+\caption{v0（預設設定）與 v1（修正後設定）的驗證結果。粗體表示該軸達標。}
 \label{tab:dq-verify}
 \begin{tabular}{lcc}
 \toprule
@@ -48,18 +63,26 @@ Episodes / frames & 32 / 46{,}240 & 186 / 268{,}770 \\
 Fork / knife / both start in eval area & 0 / 0 / 0 & 146 / 148 / 117 \\
 Fork cells met ($\geq5$) & 0/16 & 13/16 \\
 Knife cells met ($\geq5$) & 0/16 & 13/16 \\
-Lighting cells met ($\geq5$) & 1/9 & 9/9 (min 7) \\
-Color references seen ($\geq20$) & 2/4 & 4/4 \\
-Last frame inside eval success squares & 32/32 & 185/186 \\
+Lighting cells met ($\geq5$) & 1/9 & \textbf{9/9} (min 7) \\
+References seen ($\geq20$) & 2/4 & \textbf{4/4} \\
+Last frame meets eval success rule & 32/32 & 185/186 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{覆蓋率圖。}
+Fig.~\ref{fig:dq-scatter} 顯示 v0 的刀叉起點與光照全部落在評估範圍外，v1 則填滿了兩個區域與光照範圍。
+Fig.~\ref{fig:dq-heat} 是 v1 的格子計數；未達標的 6 格列在 Table~\ref{tab:dq-gaps}。
+其中缺最多的兩格有共同的結構性成因：叉子 $(0,3)$ 與刀子 $(3,0)$ 都緊鄰兩個區域的交界點 $(7.00, 3.10)$，而 reset 時只要刀叉起點距離小於 \SI{8}{cm}，兩者就一起重新抽樣。
+我們以 Monte Carlo 模擬這條規則（\texttt{report/spacing\_density\_mc.py}，$2\times10^6$ 次抽樣）：186 筆 v1 資料在這兩個角落格的期望值只有 6.3 筆，其他格為 9.7 筆。
+公開評估使用同一條規則，起點落在這兩格的機率也只有 4.5\,\%（平均 6.6\,\%）。
+其餘 4 個缺格的期望值為 8.6--9.7 筆，屬於抽樣誤差。
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.62\linewidth]{figures/dq/initial_positions_v0_v1.png}\hfill
 \includegraphics[width=0.36\linewidth]{figures/dq/lighting_v0_v1.png}
-\caption{Left: initial utensil positions against the public evaluation areas (dashed). Right: lighting per episode against the evaluation range and the $3\times3$ spec cells. v0 (red) lies entirely outside both position areas and in one lighting cell.}
+\caption{v0 完全落在評估分布外，v1 填滿評估分布。左：刀叉起點與公開評估區域（虛線）。右：每個 episode 的光照與評估範圍及 $3\times3$ spec 格子。}
 \label{fig:dq-scatter}
 \end{figure}
 
@@ -68,29 +91,37 @@ Last frame inside eval success squares & 32/32 & 185/186 \\
 \includegraphics[width=0.32\linewidth]{figures/dq/v1/object_pose__fork.png}\hfill
 \includegraphics[width=0.32\linewidth]{figures/dq/v1/object_pose__knife.png}\hfill
 \includegraphics[width=0.32\linewidth]{figures/dq/v1/image_augmentation__rect_light.png}
-\caption{v1 coverage heatmaps from \texttt{verify} (pink: fewer than 5 episodes).}
+\caption{\texttt{verify} 產生的 v1 覆蓋率圖。粉紅格少於 5 筆：位置每個物體 3 格，光照 0 格。}
 \label{fig:dq-heat}
 \end{figure}
 
-\paragraph{Gaps in v1.}
-Six position cells miss the minimum (Fig.~\ref{fig:dq-heat}): fork $(0,3)$ with 3 episodes, $(0,0)$ and $(3,1)$ with 4; knife $(3,0)$ with 3, $(2,1)$ and $(2,3)$ with 4.
-The two largest gaps share a structural cause.
-Fork $(0,3)$ and knife $(3,0)$ touch the point $(7.00, 3.10)$ where the two areas meet, and the reset event resamples both objects whenever they start less than \SI{8}{cm} apart.
-A Monte-Carlo simulation of this rule predicts 6.3 episodes in each corner cell for 186 v1 episodes, against 9.7 in an unaffected cell; the public evaluation uses the same rule and starts there 4.5\,\% of the time instead of 6.6\,\%.
-The other four gaps lie in cells with an expected count of 8.6--9.7 and are sampling noise.
+\begin{table}[t]
+\centering\small
+\caption{v1 未達標的位置格子（\texttt{queries/uncovered\_cells.rq}），以及 \SI{8}{cm} 間距規則下的期望筆數。}
+\label{tab:dq-gaps}
+\begin{tabular}{lcccccc}
+\toprule
+Object & Cell $(i,j)$ & $x$ (m) & $y$ (m) & Episodes & Expected & Needed \\
+\midrule
+fork & (0, 3) & 7.000--7.025 & 3.075--3.100 & 3 & 6.3 & +2 \\
+fork & (0, 0) & 7.000--7.025 & 3.000--3.025 & 4 & 9.7 & +1 \\
+fork & (3, 1) & 7.075--7.100 & 3.025--3.050 & 4 & 9.7 & +1 \\
+knife & (3, 0) & 6.975--7.000 & 3.100--3.125 & 3 & 6.3 & +2 \\
+knife & (2, 1) & 6.950--6.975 & 3.125--3.150 & 4 & 8.6 & +1 \\
+knife & (2, 3) & 6.950--6.975 & 3.175--3.200 & 4 & 9.7 & +1 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-Episode 43 is the only demonstration whose last frame fails the evaluation rule measured against the plate's nominal position.
-Both utensils end 0.2--\SI{2}{cm} outside their squares, and both sit about the same vector (${\approx}{-}\SI{5}{cm}$ in $x$, ${-}5$ to ${-}\SI{7}{cm}$ in $y$) from their square centres.
-They are correctly arranged relative to a plate pushed by that vector; the dataset does not record the plate position, so this inference rests on the matching offsets.
-Every episode has exactly 1445 frames (\SI{24.1}{s} at \SI{60}{fps}).
-
-\paragraph{Rollout coverage.}
-% TODO(compare): fill from store.py compare on the v1 and v2 rollout logs.
-Simulating the evaluation reset puts 68\,\% of runs in distribution (both objects in covered cells), so about 16 of 50 runs fall outside.
+\paragraph{覆蓋範圍內外的 rollout 成功率。}
+\texttt{compare} 把每個 rollout run 的起始條件放進各軸的格子；一個 run 在所有軸都被覆蓋時，才算 in distribution。
+v1 的光照與語言指稱已全部覆蓋，因此 in distribution 由 Object Poses 決定：刀叉兩者的起點都要落在達標的格子。
+依評估的 reset 規則模擬，預期 68\,\% 的 run 在分布內，50 輪中約 16 輪在分布外，數量足以比較兩邊的成功率。
+% TODO(compare)：以 v1、v2 的 rollout log 執行 store.py compare 後填入。
 \begin{center}\small
 \begin{tabular}{lcccc}
 \toprule
-Rollout & Runs & In distribution & Success in & Success out \\
+Rollout & Runs & In distribution & Success (in) & Success (out) \\
 \midrule
 v1 (\texttt{act\_cutlery\_v1\_100k}) & 50 & -- & -- & -- \\
 v2 & 50 & -- & -- & -- \\
@@ -98,8 +129,9 @@ v2 & 50 & -- & -- & -- \\
 \end{tabular}
 \end{center}
 
-\paragraph{Sufficiency and changes for v2.}
-Lighting and language coverage are sufficient and stay unchanged.
-Position coverage misses the requirement by 8 episodes in 6 cells.
-For v2 we collect ${\sim}5$ targeted successes per thin cell by pinning that object's \texttt{pose\_ranges} to the cell; uniform re-collection would need ${\sim}100$ more successes to fill each corner cell with ${\sim}85\,\%$ probability.
-We drop episode 43, and we prioritise the cells where failed v1 rollout runs started.
+\paragraph{資料是否足夠與 v2 的修改。}
+光照與語言指稱的覆蓋已經足夠，v2 沿用相同設定。
+物體位置還差 6 格共 8 筆。v2 做三項修改：
+(1) 定點補收：每個缺格把該物體的 \texttt{pose\_ranges} 縮到該格（$\pm\SI{0.5}{cm}$），各收約 5 筆成功 episode，共約 30 筆。照原設定隨機補收需要再多約 100 筆成功，每個角落格才有約 85\,\% 的機率補滿。
+(2) 移除 episode 43。
+(3) v1 \texttt{compare} 之後，優先補收失敗 run 起點所在的格子。

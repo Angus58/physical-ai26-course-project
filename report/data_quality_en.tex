@@ -1,0 +1,105 @@
+% Section 4, Data Quality Analysis. Needs booktabs, graphicx, siunitx; figure paths are relative to report/
+\subsection{Data Quality Analysis}
+\label{sec:data-quality}
+
+The default collection config starts both utensils outside the public evaluation area, and its lighting covers 1 of the 9 lighting cells the evaluation draws from.
+The corrected config (v1) covers all lighting cells and both color references.
+It covers 13/16 position cells per object; the 6 remaining cells are each 1--2 episodes short.
+All numbers come from \texttt{scripts/store.py verify}, run on the same three spec files for every dataset version.
+
+\paragraph{Axes and requirements.}
+Table~\ref{tab:dq-spec} lists the requirements.
+The position area and the lighting range equal the public evaluation ranges (nominal position $\pm$ randomization range in the evaluation file).
+A \SI{2.5}{cm} cell is roughly the offset at which the grasp point on a thin utensil changes.
+The minimum of $4\cdot4\cdot5=80$ episodes per object is about half of our in-area budget, so a thin cell indicates a real local gap and is not a matter of total size.
+A lighting bin (${\sim}1830$ intensity $\times$ ${\sim}\SI{1170}{K}$) produces a visible change in the front-camera image.
+ACT ignores the task text, so the Object Properties axis cannot affect our policy; we check it because it costs one spec file and documents that the dataset matches the evaluation's 50/50 name/color wording.
+The v1 collection range is deliberately ${\sim}\SI{1}{cm}$ wider than the evaluation range as a margin for the private test configuration; those episodes are reported as outside the area and do not count toward coverage.
+
+\begin{table}[t]
+\centering\small
+\caption{Spec values (identical for v0, v1, v2).}
+\label{tab:dq-spec}
+\begin{tabular}{lll}
+\toprule
+Axis (STAR-Gen) & Requirement & Grid / minimum \\
+\midrule
+Object Poses (VB-POSE) & fork $x\,7.00$--$7.10$, $y\,3.00$--$3.10$ & $4\times4$ (\SI{2.5}{cm}), $\geq5$ \\
+ & knife $x\,6.90$--$7.00$, $y\,3.10$--$3.20$ & $4\times4$ (\SI{2.5}{cm}), $\geq5$ \\
+Image Aug.\ (V-AUG) & intensity 2500--8000, \SIrange{3000}{6500}{K} & $3\times3$, $\geq5$ \\
+Object Prop.\ (S-PROP) & name and color reference per object & $\geq20$ each \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Verification results.}
+Table~\ref{tab:dq-verify} compares the default-config dataset (v0) with v1; Fig.~\ref{fig:dq-scatter} shows where each episode started.
+
+\begin{table}[t]
+\centering\small
+\caption{Verification of v0 (default config) and v1 (corrected config).}
+\label{tab:dq-verify}
+\begin{tabular}{lcc}
+\toprule
+ & v0 & v1 \\
+\midrule
+HF revision & \texttt{v0-default}@\texttt{fb39018} & \texttt{v1}@\texttt{a49f448} \\
+Episodes / frames & 32 / 46{,}240 & 186 / 268{,}770 \\
+Fork / knife / both start in eval area & 0 / 0 / 0 & 146 / 148 / 117 \\
+Fork cells met ($\geq5$) & 0/16 & 13/16 \\
+Knife cells met ($\geq5$) & 0/16 & 13/16 \\
+Lighting cells met ($\geq5$) & 1/9 & 9/9 (min 7) \\
+Color references seen ($\geq20$) & 2/4 & 4/4 \\
+Last frame inside eval success squares & 32/32 & 185/186 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/dq/initial_positions_v0_v1.png}\hfill
+\includegraphics[width=0.36\linewidth]{figures/dq/lighting_v0_v1.png}
+\caption{Left: initial utensil positions against the public evaluation areas (dashed). Right: lighting per episode against the evaluation range and the $3\times3$ spec cells. v0 (red) lies entirely outside both position areas and in one lighting cell.}
+\label{fig:dq-scatter}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.32\linewidth]{figures/dq/v1/object_pose__fork.png}\hfill
+\includegraphics[width=0.32\linewidth]{figures/dq/v1/object_pose__knife.png}\hfill
+\includegraphics[width=0.32\linewidth]{figures/dq/v1/image_augmentation__rect_light.png}
+\caption{v1 coverage heatmaps from \texttt{verify} (pink: fewer than 5 episodes).}
+\label{fig:dq-heat}
+\end{figure}
+
+\paragraph{Gaps in v1.}
+Six position cells miss the minimum (Fig.~\ref{fig:dq-heat}): fork $(0,3)$ with 3 episodes, $(0,0)$ and $(3,1)$ with 4; knife $(3,0)$ with 3, $(2,1)$ and $(2,3)$ with 4.
+The two largest gaps share a structural cause.
+Fork $(0,3)$ and knife $(3,0)$ touch the point $(7.00, 3.10)$ where the two areas meet, and the reset event resamples both objects whenever they start less than \SI{8}{cm} apart.
+A Monte-Carlo simulation of this rule predicts 6.3 episodes in each corner cell for 186 v1 episodes, against 9.7 in an unaffected cell; the public evaluation uses the same rule and starts there 4.5\,\% of the time instead of 6.6\,\%.
+The other four gaps lie in cells with an expected count of 8.6--9.7 and are sampling noise.
+
+Episode 43 is the only demonstration whose last frame fails the evaluation rule measured against the plate's nominal position.
+Both utensils end 0.2--\SI{2}{cm} outside their squares, and both sit about the same vector (${\approx}{-}\SI{5}{cm}$ in $x$, ${-}5$ to ${-}\SI{7}{cm}$ in $y$) from their square centres.
+They are correctly arranged relative to a plate pushed by that vector; the dataset does not record the plate position, so this inference rests on the matching offsets.
+Every episode has exactly 1445 frames (\SI{24.1}{s} at \SI{60}{fps}).
+
+\paragraph{Rollout coverage.}
+% TODO(compare): fill from store.py compare on the v1 and v2 rollout logs.
+Simulating the evaluation reset puts 68\,\% of runs in distribution (both objects in covered cells), so about 16 of 50 runs fall outside.
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+Rollout & Runs & In distribution & Success in & Success out \\
+\midrule
+v1 (\texttt{act\_cutlery\_v1\_100k}) & 50 & -- & -- & -- \\
+v2 & 50 & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Sufficiency and changes for v2.}
+Lighting and language coverage are sufficient and stay unchanged.
+Position coverage misses the requirement by 8 episodes in 6 cells.
+For v2 we collect ${\sim}5$ targeted successes per thin cell by pinning that object's \texttt{pose\_ranges} to the cell; uniform re-collection would need ${\sim}100$ more successes to fill each corner cell with ${\sim}85\,\%$ probability.
+We drop episode 43, and we prioritise the cells where failed v1 rollout runs started.

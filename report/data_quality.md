@@ -1,70 +1,78 @@
 # 4.1 Data Quality Analysis
 
-The default collection config starts both utensils outside the public evaluation area, and its lighting covers 1 of the 9 lighting cells the evaluation draws from. The corrected config (v1) covers all lighting cells and both color references. It covers 13/16 position cells per object; the 6 remaining cells are each 1–2 episodes short. All numbers below come from `scripts/store.py verify`, run on the same three spec files for every dataset version.
+預設收資料設定產生的 v0 完全落在評估分布之外。修正後的 v1 涵蓋了全部光照條件與兩種語言指稱；物體位置的 32 個格子中有 26 格達標，其餘 6 格各差 1–2 筆。本節依序說明選軸與 spec 要求、驗證結果、覆蓋率圖、rollout 在覆蓋範圍內外的成功率，以及 v2 的補收決策。所有數字來自 `scripts/store.py verify`；v0、v1、v2 使用同一組 spec 檔，前後結果可以直接比較。
 
-## Selected axes and requirements
+LaTeX 版本：`data_quality.tex`（預覽：`tectonic data_quality_preview.tex`）。
 
-| Axis (STAR-Gen) | Spec file | Requirement | Rationale |
+## 選軸與 spec 要求
+
+我們檢查 STAR-Gen（Gao et al., arXiv:2503.01238）定義的三個軸。Object Poses 與 Image Augmentations 的要求範圍等於公開評估檔 `eval/cutlery_arrangement_eval.py` 的隨機化範圍（nominal position ± randomization range）。以 Object Poses 為例，物體 o 的區域切成 4×4 個格子，每格的要求為：第一幀物體位置落在該格的 episode 數 ≥ m。
+
+| Axis (STAR-Gen) | Spec file | Requirement | Grid / minimum |
 |---|---|---|---|
-| Object Poses (VB-POSE) | `my_specs/object_pose.ttl` | fork: x 7.00–7.10, y 3.00–3.10; knife: x 6.90–7.00, y 3.10–3.20; 4×4 grid (2.5 cm cells); ≥5 episodes per cell | The area equals the public evaluation range (`init_state.pos` ± `pose_range` in `eval/cutlery_arrangement_eval.py`). 2.5 cm is roughly the offset at which the grasp point on a thin utensil changes. Minimum dataset size is 4·4·5 = 80 episodes per object, about half of our in-area budget, so a thin cell indicates a real local gap and is not a matter of total size. |
-| Image Augmentations (V-AUG) | `my_specs/image_augmentation.ttl` | `rect_light` intensity 2500–8000, color temperature 3000–6500 K; 3×3 bins; ≥5 episodes per cell | Equal to the evaluation range. A bin of ~1830 intensity × ~1170 K produces a visible change in the front-camera image. |
-| Object Properties (S-PROP) | `my_specs/object_property.ttl` | for fork and knife, name and color reference each ≥20 episodes | The evaluation uses the name and color forms 50/50. ACT ignores the task text, so this axis cannot affect our policy; we check it because it costs one spec file and documents that the dataset matches the evaluation's language distribution. |
+| Object Poses (VB-POSE) | `my_specs/object_pose.ttl` | fork x 7.00–7.10, y 3.00–3.10 m; knife x 6.90–7.00, y 3.10–3.20 m | 4×4 (2.5 cm), ≥5 / cell |
+| Image Augmentations (V-AUG) | `my_specs/image_augmentation.ttl` | `rect_light` intensity 2500–8000, 3000–6500 K | 3×3, ≥5 / cell |
+| Object Properties (S-PROP) | `my_specs/object_property.ttl` | name and color reference, per object | ≥20 / reference |
 
-The evaluation range is a lower bound for the private test configuration. The v1 collection range is deliberately ~1 cm wider in x (and in y away from the plate). Episodes in that margin appear as `WARNING` (outside the required area) and do not count toward coverage.
+各值的理由：
 
-## Verification results
+- **格子 2.5 cm**：細長的刀叉起點偏移約 2.5 cm 時，夾爪的抓取點就要跟著改變；更細的格子只會增加收資料成本。
+- **m = 5**：每個物體至少需要 4·4·5 = 80 筆，約為 v1 落在評估範圍內筆數的一半。某格不足時，問題出在局部分布，與資料總量無關。
+- **光照 3×3、每格 ≥5**：每格寬約 1830 intensity、高約 1170 K，前方相機畫面在這個尺度出現可辨識的亮度與色偏差異。
+- **Object Properties 每種指稱 ≥20**：ACT 不讀 task text，這一軸不影響本組 policy。我們仍檢查它：成本只有一個 spec 檔，並能確認資料的 name/color 比例與評估一致（各 50%）。
+
+v1 的收資料範圍刻意比評估範圍寬約 1 cm，作為 private test configuration 的餘裕；這些 episode 在報告中列為 `WARNING`（區域外），不計入覆蓋。
+
+## 驗證結果
 
 | | v0 (default config) | v1 (corrected config) |
 |---|---|---|
 | HF revision | `v0-default` @ `fb39018` | `v1` @ `a49f448` |
 | Episodes / frames | 32 / 46,240 | 186 / 268,770 |
-| Fork start inside eval area | 0/32 | 146/186 |
-| Knife start inside eval area | 0/32 | 148/186 |
-| Both inside | 0/32 | 117/186 |
-| Fork cells met (≥5) | 0/16 | **13/16** |
-| Knife cells met (≥5) | 0/16 | **13/16** |
-| Lighting cells met (≥5) | 1/9 | **9/9** (min 7, max 20) |
-| Color references seen (≥20) | 2/4 (color form: 0 episodes) | **4/4** (name 97, color 89) |
-| Last frame inside eval success squares | 32/32 | 185/186 |
-| Spec result | NOT met on all three axes | lighting, object property met; object pose NOT met |
+| Fork / knife / both start in eval area | 0 / 0 / 0 | 146 / 148 / 117 |
+| Fork cells met (≥5) | 0/16 | 13/16 |
+| Knife cells met (≥5) | 0/16 | 13/16 |
+| Lighting cells met (≥5) | 1/9 | **9/9** (min 7) |
+| References seen (≥20) | 2/4 | **4/4** |
+| Last frame meets eval success rule | 32/32 | 185/186 |
 
-![Initial positions](figures/dq/initial_positions_v0_v1.png)
-![Lighting](figures/dq/lighting_v0_v1.png)
+v0 三軸都未達標：刀叉起點 0/32 落在評估範圍內，光照 31/32 集中在同一格，color reference 0 筆。v1 的 Image Augmentations 9/9 格與 Object Properties 4/4 種指稱達標；Object Poses 的叉子、刀子各 13/16 格達標，因此該軸判定未達標。
 
-Per-cell heatmaps from `verify`: `figures/dq/v1/object_pose__fork.png`, `object_pose__knife.png`, `image_augmentation__rect_light.png` (v0 in `figures/dq/v0/`).
+coverage 工具只看第一幀，我們另外用評估的成功規則檢查每個 episode 的最後一幀（`scripts/dq_final_frame.py`）：v0 32/32、v1 185/186 符合。唯一的例外 episode 43 中，刀叉相對盤子原位都偏了約同一個向量（x 約 −5 cm、y 約 −5 到 −7 cm），相對被推開後的盤子則擺放正確。dataset 沒有記錄盤子位置，這個推論來自兩支餐具一致的偏移量。這筆 demonstration 會教 policy 推動盤子，v2 將它移除。所有 episode 長度都是 1445 幀（60 fps 下 24.1 s）。
 
-**v1 gaps** (`queries/uncovered_cells.rq`):
+## 覆蓋率圖
 
-| Object | Cell (i, j) | x | y | Episodes | Needed |
-|---|---|---|---|---|---|
-| fork | (0, 3) | 7.000–7.025 | 3.075–3.100 | 3 | +2 |
-| fork | (0, 0) | 7.000–7.025 | 3.000–3.025 | 4 | +1 |
-| fork | (3, 1) | 7.075–7.100 | 3.025–3.050 | 4 | +1 |
-| knife | (3, 0) | 6.975–7.000 | 3.100–3.125 | 3 | +2 |
-| knife | (2, 1) | 6.950–6.975 | 3.125–3.150 | 4 | +1 |
-| knife | (2, 3) | 6.950–6.975 | 3.175–3.200 | 4 | +1 |
+![v0 完全落在評估分布外，v1 填滿評估分布（刀叉起點）](figures/dq/initial_positions_v0_v1.png)
+![每個 episode 的光照與評估範圍及 3×3 spec 格子](figures/dq/lighting_v0_v1.png)
 
-The two largest gaps share a structural cause. Fork cell (0, 3) and knife cell (3, 0) touch the point (7.00, 3.10), where the two areas meet. The reset event (`randomize_objects_apart`) resamples both objects whenever they start less than 8 cm apart. A Monte-Carlo simulation of that rule (`report/spacing_density_mc.py`) predicts 6.3 episodes in each of these corner cells for 186 v1 episodes, against 9.7 in an unaffected cell. The public evaluation uses the same rule, so it also starts there less often (4.5% of runs per corner cell vs. 6.6% on average). The other four gaps lie in cells with an expected count of 8.6–9.7 and are sampling noise.
+`verify` 產生的 v1 格子計數圖：`figures/dq/v1/object_pose__fork.png`、`object_pose__knife.png`、`image_augmentation__rect_light.png`（v0 在 `figures/dq/v0/`）。未達標的 6 格（`queries/uncovered_cells.rq`）：
 
-**Episode 43.** Measured against the plate's nominal position (7.00, 2.90), both utensils end 0.2–2 cm outside their squares, and both sit about the same vector (≈ −5 cm in x, −5 to −7 cm in y) away from their square centres. The utensils are correctly arranged relative to a plate pushed by that vector. The dataset does not record the plate position, so this inference rests on the matching offsets. The demonstration therefore teaches a plate push. It is 1 of 186 episodes, and we recommend dropping it from v2.
+| Object | Cell (i, j) | x (m) | y (m) | Episodes | Expected | Needed |
+|---|---|---|---|---|---|---|
+| fork | (0, 3) | 7.000–7.025 | 3.075–3.100 | 3 | 6.3 | +2 |
+| fork | (0, 0) | 7.000–7.025 | 3.000–3.025 | 4 | 9.7 | +1 |
+| fork | (3, 1) | 7.075–7.100 | 3.025–3.050 | 4 | 9.7 | +1 |
+| knife | (3, 0) | 6.975–7.000 | 3.100–3.125 | 3 | 6.3 | +2 |
+| knife | (2, 1) | 6.950–6.975 | 3.125–3.150 | 4 | 8.6 | +1 |
+| knife | (2, 3) | 6.950–6.975 | 3.175–3.200 | 4 | 9.7 | +1 |
 
-**Episode length.** Every episode in v0 and v1 has exactly 1445 frames (24.1 s at 60 fps).
+缺最多的兩格有共同的結構性成因：叉子 (0, 3) 與刀子 (3, 0) 都緊鄰兩個區域的交界點 (7.00, 3.10)，而 reset 時只要刀叉起點距離小於 8 cm，兩者就一起重新抽樣。我們以 Monte Carlo 模擬這條規則（`report/spacing_density_mc.py`，2×10⁶ 次抽樣）：186 筆 v1 資料在這兩個角落格的期望值只有 6.3 筆，其他格為 9.7 筆。公開評估使用同一條規則，起點落在這兩格的機率也只有 4.5%（平均 6.6%）。其餘 4 個缺格的期望值為 8.6–9.7 筆，屬於抽樣誤差。
 
-## Rollout coverage (in- vs. out-of-distribution success)
+## 覆蓋範圍內外的 rollout 成功率
 
-*Pending: v1 rollout log (50 rounds, seed 42) from the evaluation owner.*
+`compare` 把每個 rollout run 的起始條件放進各軸的格子；一個 run 在所有軸都被覆蓋時，才算 in distribution。v1 的光照與語言指稱已全部覆蓋，因此 in distribution 由 Object Poses 決定：刀叉兩者的起點都要落在達標的格子。依評估的 reset 規則模擬，預期 68% 的 run 在分布內，50 輪中約 16 輪在分布外，數量足以比較兩邊的成功率。
 
-`compare` places every run into the spec grid of each axis. A run is in distribution when every axis covers it. Since v1 lighting and references are fully covered, the object pose axis decides coverage. The 6 thin cells hold only 22/294 = 7.5% of the in-area dataset episodes, but they receive 17–18% of the evaluation starts per object. Simulating the evaluation reset gives 68% of runs in distribution (both objects in covered cells), so about 16 of 50 runs will fall outside. That is enough runs to compare success inside and outside.
+*待補：v1、v2 rollout log 跑完 `compare` 後填入。*
 
-| Rollout | Runs | In distribution | Success in | Success out |
+| Rollout | Runs | In distribution | Success (in) | Success (out) |
 |---|---|---|---|---|
 | v1 (`act_cutlery_v1_100k`) | 50 | TBD | TBD | TBD |
 | v2 | 50 | TBD | TBD | TBD |
 
-## Is the data sufficient, and what changes for v2
+## 資料是否足夠與 v2 的修改
 
-Lighting and language coverage are sufficient; v2 keeps those settings unchanged. Object position coverage misses the requirement by 8 episodes in 6 cells. For v2:
+光照與語言指稱的覆蓋已經足夠，v2 沿用相同設定。物體位置還差 6 格共 8 筆。v2 做三項修改：
 
-1. Collect targeted episodes for the 6 cells: pin the object's `pose_ranges` to the cell (±0.5 cm) for a small batch, ~5 successes per cell (~30 episodes). Uniform re-collection would need ~100 more successful episodes to fill the corner cells with ~85% probability each, because the spacing rule thins them.
-2. Drop episode 43.
-3. Re-run `ingest` and `verify` on v2 with the same spec files, and re-weight the targeted cells by the `compare` result: cells where failed rollout runs started go first.
+1. 定點補收：每個缺格把該物體的 `pose_ranges` 縮到該格（±0.5 cm），各收約 5 筆成功 episode，共約 30 筆。照原設定隨機補收需要再多約 100 筆成功，每個角落格才有約 85% 的機率補滿。
+2. 移除 episode 43。
+3. v1 `compare` 之後，優先補收失敗 run 起點所在的格子。
