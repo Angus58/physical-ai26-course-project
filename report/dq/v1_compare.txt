@@ -1,0 +1,92 @@
+Store   : stores/Cutlery_Arrangement_v1
+Spec    : object_pose
+Rollout : rollout_local  (eval/cutlery_arrangement_eval.py, seed 42)
+Runs    : 50 finished, 37 succeeded
+
+[fork] your area x=7.000..7.100 y=3.000..3.100, cell 0.025 x 0.025, 4x4 cells, >= 5 episodes each
+  covered: 13/16 sampled cells, 41/50 runs (82%)
+  success: 31/41 covered vs 6/9 not covered
+
+[knife] your area x=6.900..7.000 y=3.100..3.200, cell 0.025 x 0.025, 4x4 cells, >= 5 episodes each
+  covered: 13/16 sampled cells, 42/50 runs (84%)
+  success: 33/42 covered vs 4/8 not covered
+
+In distribution (covered on every axis: object_pose): 35/50 runs (70%)
+  success 27/35 in distribution vs 10/15 outside
+
+Record more episodes here (8 more at least; cells with failed rollout runs first):
+  knife cell (i=2, j=3) x=[6.950, 6.975] y=[3.175, 3.200] centre (6.963, 3.188): has 4, needs 1 more; 5 rollout run(s) started here, 4 failed
+  fork cell (i=3, j=1) x=[7.075, 7.100] y=[3.025, 3.050] centre (7.088, 3.037): has 4, needs 1 more; 2 rollout run(s) started here, 2 failed
+  fork cell (i=0, j=0) x=[7.000, 7.025] y=[3.000, 3.025] centre (7.013, 3.013): has 4, needs 1 more; 6 rollout run(s) started here, 1 failed
+  fork cell (i=0, j=3) x=[7.000, 7.025] y=[3.075, 3.100] centre (7.013, 3.088): has 3, needs 2 more; 1 rollout run(s) started here, 0 failed
+  knife cell (i=3, j=0) x=[6.975, 7.000] y=[3.100, 3.125] centre (6.987, 3.112): has 3, needs 2 more; 2 rollout run(s) started here, 0 failed
+  knife cell (i=2, j=1) x=[6.950, 6.975] y=[3.125, 3.150] centre (6.963, 3.138): has 4, needs 1 more; 1 rollout run(s) started here, 0 failed
+
+WARNING   The rollout's checkpoint was trained on 'AIphysicalteam4/Cutlery_Arrangement', not on datasets/AIphysicalteam4/Cutlery_Arrangement_v1; the comparison describes a dataset the policy did not learn from  [checkpoints/act_cutlery_v1_100k]
+WARNING   'fork': 3 of 16 sampled cell(s) are not covered by the dataset (9 run(s), 3 failed)  [fork/cell/(0, 0), fork/cell/(3, 1), fork/cell/(0, 3)]
+WARNING   'knife': 3 of 16 sampled cell(s) are not covered by the dataset (8 run(s), 4 failed)  [knife/cell/(3, 0), knife/cell/(2, 1), knife/cell/(2, 3)]
+
+RESULT: the dataset does NOT cover every rollout run; see above
+
+================================================================================
+
+Store   : stores/Cutlery_Arrangement_v1
+Spec    : image_augmentation
+Rollout : rollout_local  (eval/cutlery_arrangement_eval.py, seed 42)
+Runs    : 50 finished, 37 succeeded
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K, 3x3 cells, >= 5 episodes each
+  covered: 50/50 runs (100%)
+  success: 37/50 covered vs 0/0 not covered
+
+In distribution (covered on every axis: image_augmentation): 50/50 runs (100%)
+  success 37/50 in distribution vs 0/0 outside
+
+WARNING   The rollout's checkpoint was trained on 'AIphysicalteam4/Cutlery_Arrangement', not on datasets/AIphysicalteam4/Cutlery_Arrangement_v1; the comparison describes a dataset the policy did not learn from  [checkpoints/act_cutlery_v1_100k]
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+Store   : stores/Cutlery_Arrangement_v1
+Spec    : object_property
+Rollout : rollout_local  (eval/cutlery_arrangement_eval.py, seed 42)
+Runs    : 50 finished, 37 succeeded
+
+[fork] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "fork" (name)                   97 / 20   seen    18/24
+  "pink object" (color)           89 / 20   seen    19/26
+  (unrecognized)                            -       0/0
+  covered: 50/50 runs (100%)
+  success: 37/50 seen vs 0/0 unseen or unrecognized references
+
+[knife] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "knife" (name)                  97 / 20   seen    18/24
+  "orange object" (color)         89 / 20   seen    19/26
+  (unrecognized)                            -       0/0
+  covered: 50/50 runs (100%)
+  success: 37/50 seen vs 0/0 unseen or unrecognized references
+
+In distribution (covered on every axis: object_property): 50/50 runs (100%)
+  success 37/50 in distribution vs 0/0 outside
+
+WARNING   The rollout's checkpoint was trained on 'AIphysicalteam4/Cutlery_Arrangement', not on datasets/AIphysicalteam4/Cutlery_Arrangement_v1; the comparison describes a dataset the policy did not learn from  [checkpoints/act_cutlery_v1_100k]
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+COMBINED (all spec files together)
+Rollout : rollout_local
+Specs   : object_pose, image_augmentation, object_property
+
+In distribution on every axis (object_pose, image_augmentation, object_property): 35/50 runs (70%)
+  success 27/35 in distribution vs 10/15 outside
+
+RESULT: the dataset does NOT cover every rollout run on every axis
+
+Findings written to stores/Cutlery_Arrangement_v1/findings/
+Figures written to stores/Cutlery_Arrangement_v1/figures/compare/ (3):
+  stores/Cutlery_Arrangement_v1/figures/compare/object_pose__rollout_local__fork.png
+  stores/Cutlery_Arrangement_v1/figures/compare/object_pose__rollout_local__knife.png
+  stores/Cutlery_Arrangement_v1/figures/compare/image_augmentation__rollout_local__rect_light.png

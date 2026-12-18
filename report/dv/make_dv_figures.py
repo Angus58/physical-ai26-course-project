@@ -135,7 +135,7 @@ def fig_overview(ds, scan, out):
     counts = [(f, int(scan[f].sum())) for f in FLAG_COL]
     labels = {"stacked_at_spawn": "stacked at spawn", "co_lift": "other utensil co-lifted",
               "knocked": "utensil knocked (>2 cm)", "detour": "carry detour (>5 cm)",
-              "near_miss": "near miss (<1 cm margin)", "eval_fail": "fails eval rule"}
+              "near_miss": "near miss (<1 cm margin)", "eval_fail": "plate pushed (ep 43)"}
     bx.barh([labels[f] for f, _ in counts][::-1], [c for _, c in counts][::-1], color=[FLAG_COL[f] for f, _ in counts][::-1])
     for i, (_, c) in enumerate(counts[::-1]):
         bx.text(c + 1, i, str(c), va="center")
@@ -282,7 +282,7 @@ def main():
              [[("fork", "fork on knife"), ("knife", "knife")], [("fork", "fork"), ("knife", "knife")],
               [("fork", "fork dropped"), (PLATE_XY, "plate (nominal)")], [("fork", "fork"), ("knife", "knife")]],
              [(330, "knife grasp"), (590, "fork falls"), (1050, "fork grasp")],
-             "Episode 43: a stacked spawn leads to a pushed plate and a failed demonstration",
+             "Episode 43: a stacked spawn, a dropped fork and a pushed plate; still a success",
              out, "dv_ep43.png", (7.2, 6.75), (2.65, 3.25))
     fig_case(ds, 101, [(300, "before grasp"), (340, "swing to x = 7.44"), (420, "fork knocked"), (1444, "end")],
              [[("knife", "knife"), ("fork", "fork")], [("knife", "knife"), ("fork", "fork")],

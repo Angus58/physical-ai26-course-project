@@ -1,0 +1,19 @@
+failure cause x start zone (E first-pass labels)
+  co-lift (knife pick)   3  episodes [11, 21, 36]  zones ['B', 'B', 'B']
+  co-lift (fork pick)    3  episodes [14, 20, 49]  zones ['A', 'A', 'A']
+  grasp miss             5  episodes [0, 44, 45, 46, 47]  zones ['A', '-', '-', '-', '-']
+  plate pushed           1  episodes [13]  zones ['-']
+  knife dropped          1  episodes [34]  zones ['-']
+
+nearest v1 demonstration (4-D fork xy + knife xy), median 1.7 cm
+  nearer than median: 20/25 (61-91%)
+  farther than median: 17/25 (48-83%)
+  mean distance: succeeded 1.8 cm, failed 1.7 cm
+
+lighting (eval range split in thirds)
+  intensity      2500-4333  11/14 (52-92%)
+  intensity      4333-6167  14/22 (43-80%)
+  intensity      6167-8000  12/14 (60-96%)
+  temperature K  3000-4167  16/23 (49-84%)
+  temperature K  4167-5333  11/14 (52-92%)
+  temperature K  5333-6500  10/13 (50-92%)
