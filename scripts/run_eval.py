@@ -8,6 +8,7 @@ from the repository root, inside tmux:
         --checkpoint outputs/train/act_v1/checkpoints/030000/pretrained_model
 
 Smoke test: add ``--rounds 5``. Action-horizon experiment: add ``--horizon 20``. Print the command only: ``--dry-run``.
+Save a video of every episode: ``--record`` (the episodes themselves stay the same, see ``scripts/record_rollout.py``).
 
 Written to ``outputs/eval/<name>/``:
 
@@ -15,9 +16,12 @@ Written to ``outputs/eval/<name>/``:
 * ``console.log``: everything rollout printed;
 * ``meta.json``: what is needed to repeat the run (git commit, checkpoint hash, GPU, driver, command), and whether
   it is ``complete``. It is written before rollout starts, so a killed run is still marked as incomplete; its
-  episodes are then in ``source_log``.
+  episodes are then in ``source_log``;
+* ``videos/episode_007_failed.mp4`` and so on, only with ``--record``: front camera left, wrist camera right, with the
+  episode number and status of ``rollout.jsonl``. ``scripts/video_frames.py`` takes still images out of them.
 
-Only the standard library is used, because the simulator environment does not have the verification packages.
+Only the standard library is used (and PyAV, for ``--record``), because the simulator environment does not have the
+verification packages.
 """
 
 from __future__ import annotations
@@ -36,6 +40,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ROLLOUT = ROOT / "scripts" / "rollout.py"
+RECORDER = ROOT / "scripts" / "record_rollout.py"
 EVAL_DIR = ROOT / "outputs" / "eval"
 TASKS = ("cup_stacking", "cutlery_arrangement", "toy_blocks_collection")
 SEED = 42
@@ -57,6 +62,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--rounds", type=int, default=ROUNDS, help=f"Episodes (default: {ROUNDS}, the graded number).")
     parser.add_argument("--seed", type=int, default=SEED, help=f"Seed (default: {SEED}; keep it to compare checkpoints).")
     parser.add_argument("--horizon", type=int, default=None, help="Actions executed per inference (default: the checkpoint's).")
+    parser.add_argument("--record", action="store_true", help="Save a video of every episode (front and wrist camera).")
     parser.add_argument("--gui", action="store_true", help="Open the Isaac Sim window, to watch episodes.")
     parser.add_argument("--dry-run", action="store_true", help="Check the inputs and print the command without running it.")
     args = parser.parse_args(argv)
@@ -74,6 +80,20 @@ def check_checkpoint(path: Path, policy: str) -> None:
     trained = json.loads((path / "config.json").read_text(encoding="utf-8")).get("type")
     if trained != policy:
         raise EvalError(f"The checkpoint is a '{trained}' policy, not '{policy}': pass --policy {trained}.")
+
+
+def check_encoder() -> None:
+    """Find out now, not after the first episode, that videos cannot be written."""
+    try:
+        from av.codec import Codec
+
+        Codec("libx264", "w")
+    except (ImportError, ValueError) as exc:
+        raise EvalError(f"--record needs PyAV with the libx264 encoder in {sys.executable}: {exc}") from None
+
+
+def video_folder(name: str) -> Path:
+    return EVAL_DIR / name / "videos"
 
 
 def query_gpus() -> list[dict[str, str]]:
@@ -98,8 +118,9 @@ def pick_gpu(gpus: list[dict[str, str]], index: int) -> dict[str, str]:
 def build_command(args: argparse.Namespace) -> list[str]:
     # The GPU is chosen with --device=cuda:N, not CUDA_VISIBLE_DEVICES: Isaac Lab's AppLauncher also takes the
     # rendering GPU from this number, so "--device=cuda" always asks the renderer for GPU 0, whichever GPU CUDA uses.
+    script = [str(RECORDER), str(video_folder(args.name))] if args.record else [str(ROLLOUT)]
     command = [
-        sys.executable, str(ROLLOUT),
+        sys.executable, *script,
         f"--task=eval/{args.task}_eval.py",
         f"--policy_type=lerobot-{args.policy}",
         f"--policy_checkpoint_path={args.checkpoint}",
@@ -188,6 +209,8 @@ def save_results(out: Path, meta: dict) -> None:
         shutil.copyfile(meta["source_log"], out / "rollout.jsonl")
         meta["finished"], meta["succeeded"] = finished_episodes(out / "rollout.jsonl")
     meta["complete"] = meta["finished"] == meta["rounds"]
+    if "videos" in meta:
+        meta["videos"] = len(list(video_folder(out.name).glob("*.mp4")))
     meta["ended"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     write_meta(out, meta)
 
@@ -196,6 +219,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     try:
         check_checkpoint(args.checkpoint, args.policy)
+        if args.record:
+            check_encoder()
         args.checkpoint = args.checkpoint.resolve()
         command = build_command(args)
         out = EVAL_DIR / args.name
@@ -216,6 +241,8 @@ def main(argv: list[str] | None = None) -> int:
             "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "ended": None, "exit_code": None, "source_log": None,
             "finished": 0, "succeeded": 0, "complete": False,
         }
+        if args.record:
+            meta["videos"] = 0
         out.mkdir(parents=True)
         write_meta(out, meta)
         try:
@@ -223,6 +250,8 @@ def main(argv: list[str] | None = None) -> int:
         finally:
             save_results(out, meta)
         finished, succeeded = meta["finished"], meta["succeeded"]
+        if args.record and meta["videos"] < finished:
+            print(f"[run_eval] WARNING: only {meta['videos']} videos of {finished} episodes; search console.log for [record].")
         if not meta["complete"]:
             raise EvalError(
                 f"Only {finished} of {args.rounds} episodes finished (rollout exit code {meta['exit_code']}); do not report this"

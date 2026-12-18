@@ -227,6 +227,53 @@ def test_labels_are_created_filled_and_counted(tmp_path: Path) -> None:
     assert "| Grasped, then dropped | 2 |" in text and "| Not labelled yet | 1 |" in text
 
 
+def write_cutlery_log(run: Path, outcomes: str) -> None:
+    write_log(run / "rollout.jsonl", outcomes)
+    text = (run / "rollout.jsonl").read_text()
+    (run / "rollout.jsonl").write_text(text.replace('"blue_cup": [', '"fork": [7.05, 3.05, 0.75], "knife": ['))
+
+
+def test_the_sheet_names_the_video_of_each_failure(tmp_path: Path) -> None:
+    run = tmp_path / "v1"
+    write_cutlery_log(run, "SFF")
+    (run / "videos").mkdir()
+    (run / "videos" / "episode_001_failed.mp4").touch()
+    assert summarize_eval.main([str(run), "--init-labels"]) == 0
+    rows = list(csv.DictReader((run / "failures.csv").open(newline="")))
+    assert [r["video"] for r in rows] == ["videos/episode_001_failed.mp4", ""], "episode 2 was not recorded"
+    assert {"label", "object", "note"} <= rows[0].keys()
+
+
+def test_failures_are_counted_per_object(tmp_path: Path) -> None:
+    for name, sheet in (
+        ("v1", "episode,video,label,object,note,start_positions\n1,,dropped,fork,,\n2,,dropped,knife,,\n3,,not_grasped,both,,\n4,,dropped,fork,,\n"),
+        ("v2", "episode,label,note\n1,dropped,made before the object column\n"),
+    ):
+        write_cutlery_log(tmp_path / name, "SFFFF" if name == "v1" else "SFSSS")
+        (tmp_path / name / "failures.csv").write_text(sheet)
+    text = summarize_eval.summarize([summarize_eval.load_run(tmp_path / n) for n in ("v1", "v2")])
+    assert "| Grasped, then dropped | 3 | 1 |" in text, "the counts per type do not depend on the object"
+    by_object = text.split("## Failure types by object")[1].split("##")[0]
+    assert "| Failure type | Object | v1 | v2 |" in by_object
+    for row in ("dropped | fork | 2 | 0", "dropped | knife | 1 | 0", "dropped | not given | 0 | 1", "the object | both | 1 | 0"):
+        assert f"{row} |" in by_object
+
+
+def test_sheets_without_objects_give_the_same_summary_as_before(tmp_path: Path) -> None:
+    run = tmp_path / "v1"
+    write_cutlery_log(run, "SF")
+    (run / "failures.csv").write_text("episode,label,note,start_positions\n1,dropped,,\n")
+    assert "by object" not in summarize_eval.summarize([summarize_eval.load_run(run)])
+
+
+def test_an_unknown_object_is_refused(tmp_path: Path) -> None:
+    run = tmp_path / "v1"
+    write_cutlery_log(run, "SF")
+    (run / "failures.csv").write_text("episode,label,object\n1,dropped,spoon\n")
+    with pytest.raises(summarize_eval.SummaryError, match="unknown object 'spoon' \\(use fork, knife, both\\)"):
+        summarize_eval.load_run(run)
+
+
 @pytest.mark.parametrize(("row", "message"), [("1,fell,", "unknown label"), ("0,dropped,", "did not fail")])
 def test_wrong_labels_are_refused(tmp_path: Path, row: str, message: str) -> None:
     run = tmp_path / "v1"
