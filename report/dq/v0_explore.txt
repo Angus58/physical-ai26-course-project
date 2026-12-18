@@ -1,0 +1,21 @@
+Store   : stores/Cutlery_Arrangement_v0
+Dataset : datasets/AIphysicalteam4/Cutlery_Arrangement_v0  (ingested 2026-12-18T06:52:09+00:00)
+          32 episode(s); objects fork, knife
+          lights rect_light; object colors fork, knife
+          task: HCIS-CutleryArrangement-SingleArm-v0
+          task text: place the fork on the left and the knife on the right of the plate.
+          robot: franka_panda
+          fps: 60
+
+Specs
+  image_augmentation: my_specs/image_augmentation.ttl; axes image_augmentation_axis (cp:ImageAugmentationAxis); 1 requirement(s)
+    verified 2026-12-18T06:53:00+00:00: NOT passed; 8 Violation
+  object_pose: my_specs/object_pose.ttl; axes object_pose_axis (cp:ObjectPoseAxis); 2 requirement(s)
+    verified 2026-12-18T06:53:00+00:00: NOT passed; 32 Violation, 64 Warning
+  object_property: my_specs/object_property.ttl; axes object_property_axis (cp:ObjectPropertyAxis); 2 requirement(s)
+    verified 2026-12-18T06:53:01+00:00: NOT passed; 2 Violation
+
+Comparisons
+  (none; run compare --rollout-log ...)
+
+Query it: query --store stores/Cutlery_Arrangement_v0 --query-text 'SELECT ...'  (examples in queries/)

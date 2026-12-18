@@ -1,0 +1,7 @@
+spec,object,i,j,xMin,xMax,yMin,yMax,episodes,needed
+object_pose,fork,0,3,7.00,7.025,3.075,3.10,3,2
+object_pose,fork,0,0,7.00,7.025,3.00,3.025,4,1
+object_pose,fork,3,1,7.075,7.10,3.025,3.05,4,1
+object_pose,knife,3,0,6.975,7.00,3.10,3.125,3,2
+object_pose,knife,2,1,6.95,6.975,3.125,3.15,4,1
+object_pose,knife,2,3,6.95,6.975,3.175,3.20,4,1

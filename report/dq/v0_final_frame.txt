@@ -1,0 +1,7 @@
+episodes: 32; frame counts: [1445]
+start inside eval area: fork 0/32, knife 0/32, both 0/32
+last frame meets eval success: 32/32 (fork 32, knife 32)
+lighting cells (rows: temperature low->high, cols: intensity low->high), 0 outside:
+    0   0   0
+    0   1   0
+    0  31   0

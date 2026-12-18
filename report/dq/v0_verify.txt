@@ -1,0 +1,76 @@
+Store   : stores/Cutlery_Arrangement_v0
+Spec    : object_pose  (my_specs/object_pose.ttl)
+Episodes: 32
+
+[fork] x=7.000..7.100  y=3.000..3.100  covered 0/16 cells (>= 5 each)
+
+[knife] x=6.900..7.000  y=3.100..3.200  covered 0/16 cells (>= 5 each)
+
+VIOLATION 'fork' cell (i=0, j=0) x=[7, 7.025] y=[3, 3.025] has 0 episode(s); needs at least 5  [spec/object_pose/fork_grid/cell/0]
+VIOLATION 'fork' cell (i=0, j=1) x=[7, 7.025] y=[3.025, 3.05] has 0 episode(s); needs at least 5  [spec/object_pose/fork_grid/cell/4]
+VIOLATION 'fork' cell (i=0, j=2) x=[7, 7.025] y=[3.05, 3.075] has 0 episode(s); needs at least 5  [spec/object_pose/fork_grid/cell/8]
+VIOLATION 'fork' cell (i=0, j=3) x=[7, 7.025] y=[3.075, 3.1] has 0 episode(s); needs at least 5  [spec/object_pose/fork_grid/cell/12]
+VIOLATION 'fork' cell (i=1, j=0) x=[7.025, 7.05] y=[3, 3.025] has 0 episode(s); needs at least 5  [spec/object_pose/fork_grid/cell/1]
+VIOLATION 'fork' cell (i=1, j=1) x=[7.025, 7.05] y=[3.025, 3.05] has 0 episode(s); needs at least 5  [spec/object_pose/fork_grid/cell/5]
+VIOLATION 'fork' cell (i=1, j=2) x=[7.025, 7.05] y=[3.05, 3.075] has 0 episode(s); needs at least 5  [spec/object_pose/fork_grid/cell/9]
+VIOLATION 'fork' cell (i=1, j=3) x=[7.025, 7.05] y=[3.075, 3.1] has 0 episode(s); needs at least 5  [spec/object_pose/fork_grid/cell/13]
+VIOLATION 'fork' cell (i=2, j=0) x=[7.05, 7.075] y=[3, 3.025] has 0 episode(s); needs at least 5  [spec/object_pose/fork_grid/cell/2]
+VIOLATION 'fork' cell (i=2, j=1) x=[7.05, 7.075] y=[3.025, 3.05] has 0 episode(s); needs at least 5  [spec/object_pose/fork_grid/cell/6]
+          ... and 22 more VIOLATION lines (all of them are in findings/*.ttl in the store)
+WARNING   Episode 0: initial position of 'fork' at (7.129798, 3.049899) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v0]
+WARNING   Episode 0: initial position of 'knife' at (6.8113, 3.000992) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v0]
+WARNING   Episode 10: initial position of 'fork' at (7.124056, 3.044966) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v0]
+WARNING   Episode 10: initial position of 'knife' at (6.841492, 3.074055) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v0]
+WARNING   Episode 11: initial position of 'fork' at (7.140907, 3.025194) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v0]
+WARNING   Episode 11: initial position of 'knife' at (6.779497, 3.053337) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v0]
+WARNING   Episode 12: initial position of 'fork' at (7.137333, 3.028606) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v0]
+WARNING   Episode 12: initial position of 'knife' at (6.802098, 3.022714) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v0]
+WARNING   Episode 13: initial position of 'fork' at (7.135758, 3.041286) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v0]
+WARNING   Episode 13: initial position of 'knife' at (6.794604, 3.056863) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v0]
+          ... and 54 more WARNING lines (all of them are in findings/*.ttl in the store)
+
+RESULT: coverage spec NOT met
+
+================================================================================
+
+Store   : stores/Cutlery_Arrangement_v0
+Spec    : image_augmentation  (my_specs/image_augmentation.ttl)
+Episodes: 32
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K  covered 1/9 cells (>= 5 each)
+
+VIOLATION 'rect_light' cell (i=0, j=0) intensity=[2500, 4333.33] temperature=[3000, 4166.67] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/0]
+VIOLATION 'rect_light' cell (i=1, j=0) intensity=[4333.33, 6166.67] temperature=[3000, 4166.67] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/1]
+VIOLATION 'rect_light' cell (i=2, j=0) intensity=[6166.67, 8000] temperature=[3000, 4166.67] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/2]
+VIOLATION 'rect_light' cell (i=0, j=1) intensity=[2500, 4333.33] temperature=[4166.67, 5333.33] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/3]
+VIOLATION 'rect_light' cell (i=1, j=1) intensity=[4333.33, 6166.67] temperature=[4166.67, 5333.33] K has 1 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/4]
+VIOLATION 'rect_light' cell (i=2, j=1) intensity=[6166.67, 8000] temperature=[4166.67, 5333.33] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/5]
+VIOLATION 'rect_light' cell (i=0, j=2) intensity=[2500, 4333.33] temperature=[5333.33, 6500] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/6]
+VIOLATION 'rect_light' cell (i=2, j=2) intensity=[6166.67, 8000] temperature=[5333.33, 6500] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/8]
+
+RESULT: coverage spec NOT met
+
+================================================================================
+
+Store   : stores/Cutlery_Arrangement_v0
+Spec    : object_property  (my_specs/object_property.ttl)
+Episodes: 32
+
+[fork] 1/2 references seen (episodes >= needed); color (1.87, 0.4, 1.88)
+  "fork" (name)                   32 / 20  
+  "pink object" (color)            0 / 20    unseen
+
+[knife] 1/2 references seen (episodes >= needed); color (2, 0.4, 0)
+  "knife" (name)                  32 / 20  
+  "orange object" (color)          0 / 20    unseen
+
+VIOLATION 'fork' reference "pink object" (color) is used by 0 episode(s); needs at least 20  [spec/object_property/fork_by_color]
+VIOLATION 'knife' reference "orange object" (color) is used by 0 episode(s); needs at least 20  [spec/object_property/knife_by_color]
+
+RESULT: coverage spec NOT met
+
+Findings written to stores/Cutlery_Arrangement_v0/findings/
+Figures written to stores/Cutlery_Arrangement_v0/figures/ (3):
+  stores/Cutlery_Arrangement_v0/figures/object_pose__fork.png
+  stores/Cutlery_Arrangement_v0/figures/object_pose__knife.png
+  stores/Cutlery_Arrangement_v0/figures/image_augmentation__rect_light.png
