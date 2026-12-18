@@ -10,9 +10,13 @@ episode k the same start (positions, light, task text) for the same eval file an
 A run that ``meta.json`` does not mark as complete is shown as INCOMPLETE: its success rate is not a result.
 
 Failure types are labelled by hand, because the rollout log has no cause: every failed episode simply ran out of
-time. Create the sheet once, fill in the ``label`` column while watching the episodes, and run the summary again:
+time. Create the sheet once, fill in the ``label`` and ``object`` columns while watching the episodes, and run the
+summary again. ``docs/failure_labels.md`` says how to choose them:
 
     uv run python scripts/summarize_eval.py outputs/eval/act_v1_30k --init-labels
+
+``object`` is the object it went wrong with (``fork``, ``knife`` or ``both``). ``video`` is the episode's recording, if the
+run was made with ``run_eval.py --record``. Sheets without these two columns can still be read.
 """
 
 from __future__ import annotations
@@ -37,6 +41,7 @@ LABELS = {
     "other": "Other (see note)",
 }
 LABEL_FILE = "failures.csv"
+BOTH = "both"
 # Starts of the same episode are equal up to simulator noise.
 POSITION_TOLERANCE_M = 1e-3
 LIGHT_TOLERANCE = 1.0  # intensity units and kelvin
@@ -52,6 +57,8 @@ class Run:
     log: RolloutLog
     labels: dict[int, str] = field(default_factory=dict)
     """Episode -> failure label; only for labelled failures."""
+    objects: dict[int, str] = field(default_factory=dict)
+    """Episode -> the object it went wrong with, or ``both``; only for labelled failures where it was filled in."""
     complete: bool | None = None
     """Whether every planned episode finished; None if there is no meta.json to tell."""
     planned: int | None = None
@@ -74,12 +81,19 @@ def load_run(path: Path) -> Run:
             raise SummaryError(f"{path / 'meta.json'}: not valid JSON: {exc}") from None
         run.complete, run.planned = meta.get("complete") is True, meta.get("rounds")
     if path.is_dir() and (path / LABEL_FILE).is_file():
-        run.labels = read_labels(path / LABEL_FILE, {r.index for r in run.failed})
+        run.labels, run.objects = read_labels(path / LABEL_FILE, run.failed)
     return run
 
 
-def read_labels(path: Path, failed: set[int]) -> dict[int, str]:
-    labels = {}
+def object_choices(run: RolloutRun) -> list[str]:
+    names = list(run.object_positions)
+    return [*names, BOTH] if len(names) > 1 else names
+
+
+def read_labels(path: Path, failed: list[RolloutRun]) -> tuple[dict[int, str], dict[int, str]]:
+    """(episode -> label, episode -> object) of the rows with a label."""
+    choices = {run.index: object_choices(run) for run in failed}
+    labels, objects = {}, {}
     with path.open(newline="", encoding="utf-8-sig") as file:  # Excel adds a BOM
         for row in csv.DictReader(file):
             label = (row.get("label") or "").strip()
@@ -88,10 +102,14 @@ def read_labels(path: Path, failed: set[int]) -> dict[int, str]:
             episode = int(row["episode"])
             if label not in LABELS:
                 raise SummaryError(f"{path}: episode {episode}: unknown label '{label}' (use {', '.join(LABELS)})")
-            if episode not in failed:
+            if episode not in choices:
                 raise SummaryError(f"{path}: episode {episode} is labelled, but it did not fail in the log")
             labels[episode] = label
-    return labels
+            if name := (row.get("object") or "").strip():
+                if name not in choices[episode]:
+                    raise SummaryError(f"{path}: episode {episode}: unknown object '{name}' (use {', '.join(choices[episode])})")
+                objects[episode] = name
+    return labels, objects
 
 
 def init_labels(path: Path) -> Path:
@@ -102,10 +120,11 @@ def init_labels(path: Path) -> Path:
         raise SummaryError(f"{target} already exists; it is not overwritten")
     with target.open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
-        writer.writerow(["episode", "label", "note", "start_positions"])
+        writer.writerow(["episode", "video", "label", "object", "note", "start_positions"])
         for run in load_run(path).failed:
+            video = f"videos/episode_{run.index:03d}_{run.status}.mp4"  # as named by scripts/record_rollout.py
             starts = "; ".join(f"{name} ({p[0]:.3f}, {p[1]:.3f})" for name, p in run.object_positions.items())
-            writer.writerow([run.index, "", "", starts])
+            writer.writerow([run.index, video if (path / video).is_file() else "", "", "", "", starts])
     return target
 
 
@@ -153,6 +172,16 @@ def table(header: list[str], rows: list[list[object]]) -> list[str]:
     return ["| " + " | ".join(str(c) for c in line) + " |" for line in lines]
 
 
+def failures_by_object(runs: list[Run]) -> list[str]:
+    counts = [Counter((label, run.objects.get(episode, "")) for episode, label in run.labels.items()) for run in runs]
+    names = [*dict.fromkeys(name for run in runs for r in run.failed for name in object_choices(r) if name != BOTH), BOTH, ""]
+    rows = [
+        [text, name or "not given", *(c[label, name] for c in counts)]
+        for label, text in LABELS.items() for name in names if any(c[label, name] for c in counts)
+    ]
+    return table(["Failure type", "Object", *(run.name for run in runs)], rows)
+
+
 def summarize(runs: list[Run]) -> str:
     lines = ["## Success rate", ""]
     rows = []
@@ -180,6 +209,8 @@ def summarize(runs: list[Run]) -> str:
         rows.append(["Not labelled yet", *(c[""] for c in counts)])
     rows.append(["**All failures**", *(len(run.failed) for run in runs)])
     lines += table(["Failure type", *(run.name for run in runs)], rows)
+    if any(run.objects for run in runs):
+        lines += ["", "## Failure types by object", "", *failures_by_object(runs)]
 
     for run in runs[1:]:
         base = runs[0]
@@ -214,7 +245,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.init_labels:
             for path in args.runs:
-                print(f"Wrote {init_labels(path)}. Labels: {', '.join(LABELS)}")
+                print(f"Wrote {init_labels(path)}. Labels: {', '.join(LABELS)}. How to choose: docs/failure_labels.md")
             return 0
         text = summarize([load_run(path) for path in args.runs])
     except (SummaryError, RolloutLogError) as exc:

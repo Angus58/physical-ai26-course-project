@@ -16,7 +16,8 @@ import run_eval
 import summarize_eval
 
 GPUS = [
-    {"index": str(i), "name": "Test GPU", "driver_version": "1.0", "memory.used": "0 MiB", "memory.total": "1 MiB"} for i in (0, 1)
+    {"index": str(i), "name": "Test GPU", "uuid": f"GPU-test-{i}", "driver_version": "1.0", "memory.used": "0 MiB", "memory.total": "1 MiB"}
+    for i in (0, 1)
 ]
 # Writes a log like scripts/rollout.py: --eval_rounds episodes, or FAKE_EPISODES if it stops early.
 FAKE_ROLLOUT = """
@@ -83,6 +84,7 @@ def test_run_is_filed_with_its_log_and_metadata(repo: Path, monkeypatch: pytest.
     assert (meta["finished"], meta["succeeded"], meta["complete"]) == (4, 2, True)
     assert "--device=cuda:1" in meta["command"]
     assert len(meta["checkpoint_sha256"]) == 64 and meta["gpu"] == "Test GPU"
+    assert meta["gpu_uuid"] == "GPU-test-1", "the UUID tells apart two cards of the same model"
     assert len((out / "rollout.jsonl").read_text().splitlines()) == 5
     assert "env: None" in (out / "console.log").read_text(), "CUDA_VISIBLE_DEVICES would renumber --device=cuda:N"
 
@@ -152,6 +154,22 @@ def test_unknown_git_state_is_not_recorded_as_clean(repo: Path, monkeypatch: pyt
 def test_known_git_state(monkeypatch: pytest.MonkeyPatch, changes: str, dirty: bool) -> None:
     monkeypatch.setattr(run_eval, "git", lambda *args: changes if args[0] == "status" else "abc123")
     assert run_eval.git_state() == {"git_commit": "abc123", "git_dirty": dirty}
+
+
+def test_gpus_are_read_with_their_uuid(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = []
+
+    def nvidia_smi(command: list[str], **kwargs: object) -> subprocess.CompletedProcess:
+        calls.append(command)
+        out = "0, NVIDIA GeForce RTX 3090, GPU-aaaa-1111, 550.144.03, 2578 MiB, 24576 MiB\n"
+        return subprocess.CompletedProcess(command, 0, stdout=out)
+
+    monkeypatch.setattr(subprocess, "run", nvidia_smi)
+    assert run_eval.query_gpus() == [
+        {"index": "0", "name": "NVIDIA GeForce RTX 3090", "uuid": "GPU-aaaa-1111", "driver_version": "550.144.03",
+         "memory.used": "2578 MiB", "memory.total": "24576 MiB"}
+    ]
+    assert "--query-gpu=index,name,uuid,driver_version,memory.used,memory.total" in calls[0]
 
 
 @pytest.mark.parametrize(
@@ -225,6 +243,53 @@ def test_labels_are_created_filled_and_counted(tmp_path: Path) -> None:
     sheet.write_text("episode,label,note\n1,dropped,\n2,dropped,slipped\n3,,\n")
     text = summarize_eval.summarize([summarize_eval.load_run(run)])
     assert "| Grasped, then dropped | 2 |" in text and "| Not labelled yet | 1 |" in text
+
+
+def write_cutlery_log(run: Path, outcomes: str) -> None:
+    write_log(run / "rollout.jsonl", outcomes)
+    text = (run / "rollout.jsonl").read_text()
+    (run / "rollout.jsonl").write_text(text.replace('"blue_cup": [', '"fork": [7.05, 3.05, 0.75], "knife": ['))
+
+
+def test_the_sheet_names_the_video_of_each_failure(tmp_path: Path) -> None:
+    run = tmp_path / "v1"
+    write_cutlery_log(run, "SFF")
+    (run / "videos").mkdir()
+    (run / "videos" / "episode_001_failed.mp4").touch()
+    assert summarize_eval.main([str(run), "--init-labels"]) == 0
+    rows = list(csv.DictReader((run / "failures.csv").open(newline="")))
+    assert [r["video"] for r in rows] == ["videos/episode_001_failed.mp4", ""], "episode 2 was not recorded"
+    assert {"label", "object", "note"} <= rows[0].keys()
+
+
+def test_failures_are_counted_per_object(tmp_path: Path) -> None:
+    for name, sheet in (
+        ("v1", "episode,video,label,object,note,start_positions\n1,,dropped,fork,,\n2,,dropped,knife,,\n3,,not_grasped,both,,\n4,,dropped,fork,,\n"),
+        ("v2", "episode,label,note\n1,dropped,made before the object column\n"),
+    ):
+        write_cutlery_log(tmp_path / name, "SFFFF" if name == "v1" else "SFSSS")
+        (tmp_path / name / "failures.csv").write_text(sheet)
+    text = summarize_eval.summarize([summarize_eval.load_run(tmp_path / n) for n in ("v1", "v2")])
+    assert "| Grasped, then dropped | 3 | 1 |" in text, "the counts per type do not depend on the object"
+    by_object = text.split("## Failure types by object")[1].split("##")[0]
+    assert "| Failure type | Object | v1 | v2 |" in by_object
+    for row in ("dropped | fork | 2 | 0", "dropped | knife | 1 | 0", "dropped | not given | 0 | 1", "the object | both | 1 | 0"):
+        assert f"{row} |" in by_object
+
+
+def test_sheets_without_objects_give_the_same_summary_as_before(tmp_path: Path) -> None:
+    run = tmp_path / "v1"
+    write_cutlery_log(run, "SF")
+    (run / "failures.csv").write_text("episode,label,note,start_positions\n1,dropped,,\n")
+    assert "by object" not in summarize_eval.summarize([summarize_eval.load_run(run)])
+
+
+def test_an_unknown_object_is_refused(tmp_path: Path) -> None:
+    run = tmp_path / "v1"
+    write_cutlery_log(run, "SF")
+    (run / "failures.csv").write_text("episode,label,object\n1,dropped,spoon\n")
+    with pytest.raises(summarize_eval.SummaryError, match="unknown object 'spoon' \\(use fork, knife, both\\)"):
+        summarize_eval.load_run(run)
 
 
 @pytest.mark.parametrize(("row", "message"), [("1,fell,", "unknown label"), ("0,dropped,", "did not fail")])
