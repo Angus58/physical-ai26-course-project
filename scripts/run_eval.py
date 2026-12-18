@@ -14,9 +14,10 @@ Written to ``outputs/eval/<name>/``:
 
 * ``rollout.jsonl``: the per-episode log, for ``scripts/store.py compare --rollout-log`` and ``scripts/summarize_eval.py``;
 * ``console.log``: everything rollout printed;
-* ``meta.json``: what is needed to repeat the run (git commit, checkpoint hash, GPU, driver, command), and whether
-  it is ``complete``. It is written before rollout starts, so a killed run is still marked as incomplete; its
-  episodes are then in ``source_log``;
+* ``meta.json``: what is needed to repeat the run (git commit, checkpoint hash, GPU and its UUID, driver, command), and
+  whether it is ``complete``. The UUID tells apart cards of the same model, so two runs can show they used one card.
+  It is written before rollout starts, so a killed run is still marked as incomplete; its episodes are then in
+  ``source_log``;
 * ``videos/episode_007_failed.mp4`` and so on, only with ``--record``: front camera left, wrist camera right, with the
   episode number and status of ``rollout.jsonl``. ``scripts/video_frames.py`` takes still images out of them.
 
@@ -97,7 +98,7 @@ def video_folder(name: str) -> Path:
 
 
 def query_gpus() -> list[dict[str, str]]:
-    fields = ("index", "name", "driver_version", "memory.used", "memory.total")
+    fields = ("index", "name", "uuid", "driver_version", "memory.used", "memory.total")
     try:
         out = subprocess.run(
             ["nvidia-smi", f"--query-gpu={','.join(fields)}", "--format=csv,noheader"],
@@ -227,7 +228,10 @@ def main(argv: list[str] | None = None) -> int:
         if out.exists():
             raise EvalError(f"{out} already exists: choose another name, so no earlier result is lost.")
         gpu = pick_gpu(query_gpus(), args.gpu)
-        print(f"[run_eval] GPU {args.gpu}: {gpu['name']}, {gpu['memory.used']} of {gpu['memory.total']} in use")
+        print(
+            f"[run_eval] GPU {args.gpu}: {gpu['name']} ({gpu['uuid']}), driver {gpu['driver_version']},"
+            f" {gpu['memory.used']} of {gpu['memory.total']} in use"
+        )
         print(f"[run_eval] {shlex.join(command)}", flush=True)
         if args.dry_run:
             return 0
@@ -237,7 +241,7 @@ def main(argv: list[str] | None = None) -> int:
             "horizon": args.horizon, "checkpoint": str(args.checkpoint),
             "checkpoint_sha256": sha256(args.checkpoint / "model.safetensors"),
             **git_state(),
-            "gpu": gpu["name"], "driver": gpu["driver_version"], "command": command,
+            "gpu": gpu["name"], "gpu_uuid": gpu["uuid"], "driver": gpu["driver_version"], "command": command,
             "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "ended": None, "exit_code": None, "source_log": None,
             "finished": 0, "succeeded": 0, "complete": False,
         }

@@ -16,7 +16,8 @@ import run_eval
 import summarize_eval
 
 GPUS = [
-    {"index": str(i), "name": "Test GPU", "driver_version": "1.0", "memory.used": "0 MiB", "memory.total": "1 MiB"} for i in (0, 1)
+    {"index": str(i), "name": "Test GPU", "uuid": f"GPU-test-{i}", "driver_version": "1.0", "memory.used": "0 MiB", "memory.total": "1 MiB"}
+    for i in (0, 1)
 ]
 # Writes a log like scripts/rollout.py: --eval_rounds episodes, or FAKE_EPISODES if it stops early.
 FAKE_ROLLOUT = """
@@ -83,6 +84,7 @@ def test_run_is_filed_with_its_log_and_metadata(repo: Path, monkeypatch: pytest.
     assert (meta["finished"], meta["succeeded"], meta["complete"]) == (4, 2, True)
     assert "--device=cuda:1" in meta["command"]
     assert len(meta["checkpoint_sha256"]) == 64 and meta["gpu"] == "Test GPU"
+    assert meta["gpu_uuid"] == "GPU-test-1", "the UUID tells apart two cards of the same model"
     assert len((out / "rollout.jsonl").read_text().splitlines()) == 5
     assert "env: None" in (out / "console.log").read_text(), "CUDA_VISIBLE_DEVICES would renumber --device=cuda:N"
 
@@ -152,6 +154,22 @@ def test_unknown_git_state_is_not_recorded_as_clean(repo: Path, monkeypatch: pyt
 def test_known_git_state(monkeypatch: pytest.MonkeyPatch, changes: str, dirty: bool) -> None:
     monkeypatch.setattr(run_eval, "git", lambda *args: changes if args[0] == "status" else "abc123")
     assert run_eval.git_state() == {"git_commit": "abc123", "git_dirty": dirty}
+
+
+def test_gpus_are_read_with_their_uuid(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = []
+
+    def nvidia_smi(command: list[str], **kwargs: object) -> subprocess.CompletedProcess:
+        calls.append(command)
+        out = "0, NVIDIA GeForce RTX 3090, GPU-aaaa-1111, 550.144.03, 2578 MiB, 24576 MiB\n"
+        return subprocess.CompletedProcess(command, 0, stdout=out)
+
+    monkeypatch.setattr(subprocess, "run", nvidia_smi)
+    assert run_eval.query_gpus() == [
+        {"index": "0", "name": "NVIDIA GeForce RTX 3090", "uuid": "GPU-aaaa-1111", "driver_version": "550.144.03",
+         "memory.used": "2578 MiB", "memory.total": "24576 MiB"}
+    ]
+    assert "--query-gpu=index,name,uuid,driver_version,memory.used,memory.total" in calls[0]
 
 
 @pytest.mark.parametrize(

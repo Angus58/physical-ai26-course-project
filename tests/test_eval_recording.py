@@ -106,7 +106,7 @@ def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.setattr(run_eval, "ROLLOUT", tmp_path / "rollout.py")
     monkeypatch.setattr(run_eval, "RECORDER", tmp_path / "record_rollout.py")
     monkeypatch.setattr(run_eval, "EVAL_DIR", tmp_path / "outputs" / "eval")
-    gpu = {"index": "0", "name": "Test GPU", "driver_version": "1.0", "memory.used": "0 MiB", "memory.total": "1 MiB"}
+    gpu = {"index": "0", "name": "Test GPU", "uuid": "GPU-test-0", "driver_version": "1.0", "memory.used": "0 MiB", "memory.total": "1 MiB"}
     monkeypatch.setattr(run_eval, "query_gpus", lambda: [gpu])
     checkpoint = tmp_path / "ckpt"
     checkpoint.mkdir()
