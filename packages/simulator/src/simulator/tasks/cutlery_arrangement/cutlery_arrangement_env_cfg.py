@@ -1,4 +1,5 @@
 import math
+import os
 
 import isaaclab.sim as sim_utils
 import torch
@@ -35,6 +36,45 @@ DININGTABLE_USD = str(
     ASSETS_ROOT / "scenes" / "dining_table_0000" / "dining_table.usd"
 )
 DININGTABLE_WORLD_POS: tuple[float, float, float] = (7.0, 3.5, 0.354)
+
+# [team v2] Start-pose presets for data collection, chosen with the environment variable
+# CUTLERY_POSE_PRESET (default "v1", so nothing changes unless it is set). Values are (low, high)
+# offsets in metres from the init_state.pos of each utensil: knife (6.95, 3.15), fork (7.05, 3.05).
+# An object a preset does not list keeps the v1 range. See docs/experiment_log_role_b.md.
+_V1_POSE_RANGES: dict[str, dict[str, tuple[float, float]]] = {
+    # knife x 6.89-7.01, y 3.09-3.20;  fork x 6.99-7.11, y 3.00-3.11
+    "knife": {"x": (-0.06, 0.06), "y": (-0.06, 0.05)},
+    "fork": {"x": (-0.06, 0.06), "y": (-0.05, 0.06)},
+}
+CUTLERY_POSE_PRESETS: dict[str, dict[str, dict[str, tuple[float, float]]]] = {
+    "v1": {},
+    # Smoke test for _PLACE_OFFSET 0.12: fork x 7.08-7.11, next to where the knife is placed (zone A).
+    "smoke_a": {"fork": {"x": (0.03, 0.06), "y": (-0.05, 0.06)}},
+    # T1, zone B: knife x 6.98-7.00, fork x 7.00-7.02 (x apart < 4 cm), y as v1.
+    "t1": {
+        "knife": {"x": (0.03, 0.05), "y": (-0.06, 0.05)},
+        "fork": {"x": (-0.05, -0.03), "y": (-0.05, 0.06)},
+    },
+    # T2, cells with < 5 v1 episodes (2.5 cm grid over the eval range); the other utensil keeps v1.
+    "t2_fork_0_3": {"fork": {"x": (-0.050, -0.025), "y": (0.025, 0.050)}},  # x 7.000-7.025, y 3.075-3.100
+    "t2_fork_0_0": {"fork": {"x": (-0.050, -0.025), "y": (-0.050, -0.025)}},  # x 7.000-7.025, y 3.000-3.025
+    "t2_fork_3_1": {"fork": {"x": (0.025, 0.050), "y": (-0.025, 0.000)}},  # x 7.075-7.100, y 3.025-3.050
+    "t2_knife_3_0": {"knife": {"x": (0.025, 0.050), "y": (-0.050, -0.025)}},  # x 6.975-7.000, y 3.100-3.125
+    "t2_knife_2_1": {"knife": {"x": (0.000, 0.025), "y": (-0.025, 0.000)}},  # x 6.950-6.975, y 3.125-3.150
+    "t2_knife_2_3": {"knife": {"x": (0.000, 0.025), "y": (0.025, 0.050)}},  # x 6.950-6.975, y 3.175-3.200
+}
+
+
+def cutlery_pose_ranges() -> dict[str, dict[str, tuple[float, float]]]:
+    """Start-pose ranges of the preset named by CUTLERY_POSE_PRESET (default "v1")."""
+    name = os.environ.get("CUTLERY_POSE_PRESET", "v1")
+    if name not in CUTLERY_POSE_PRESETS:
+        raise ValueError(f"CUTLERY_POSE_PRESET={name!r}; choose one of {sorted(CUTLERY_POSE_PRESETS)}")
+    ranges = {obj: {**axes, "z": (0.0, 0.0)} for obj, axes in _V1_POSE_RANGES.items()}
+    for obj, axes in CUTLERY_POSE_PRESETS[name].items():
+        ranges[obj] = {**axes, "z": (0.0, 0.0)}
+    print(f"[team v2] CUTLERY_POSE_PRESET={name} pose_ranges={ranges}", flush=True)
+    return ranges
 DININGTABLE_WORLD_ROT: tuple[float, float, float, float] = ( 0.70711, 0.0, 0.0, -0.70711)
 
 # Fixed plate world position. The plate sits in front of the robot with
@@ -204,19 +244,9 @@ class CutleryArrangementEnvCfg(SingleArmFrankaTaskEnvCfg):
                 #   knife x 6.89-7.01, y 3.09-3.20;  fork x 6.99-7.11, y 3.00-3.11.
                 # The fork's y is not widened toward the plate (y 2.90). The knife's far y edge stays at
                 # the eval edge: in a 32-episode test the state machine failed every knife beyond y 3.20.
+                # [team v2] The ranges come from a named preset (CUTLERY_POSE_PRESET, default "v1").
                 randomize_objects_apart(
-                    pose_ranges={
-                        "knife": {
-                            "x": (-0.06, 0.06),
-                            "y": (-0.06, 0.05),
-                            "z": (0.0, 0.0),
-                        },
-                        "fork": {
-                            "x": (-0.06, 0.06),
-                            "y": (-0.05, 0.06),
-                            "z": (0.0, 0.0),
-                        },
-                    },
+                    pose_ranges=cutlery_pose_ranges(),
                     min_distance=0.08,
                 ),
                 # [team v1] The evaluation uses intensity 2500-8000 and 3000-6500 K; cover it with a

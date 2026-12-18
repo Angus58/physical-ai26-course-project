@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import os
 
 import torch
 from isaaclab.utils.math import (
@@ -60,7 +61,13 @@ _GRASP_RETREAT_PER_OBJECT: dict[str, float] = {
     "knife": 0.025,
 }
 
-_PLACE_OFFSET = 0.10
+# Distance (m) along x from the plate centre at which each utensil is put down.
+# [team v2] Read from CUTLERY_PLACE_OFFSET (default 0.10, the v1 value). 0.12 is the centre of the
+# evaluation's success square, and puts the knife 2 cm beyond the farthest fork start (x 7.10);
+# at 0.10 a fork starting within 2 cm of the placed knife lifts the knife when it is picked.
+# Never mix values within one dataset.
+_PLACE_OFFSET = float(os.environ.get("CUTLERY_PLACE_OFFSET", "0.10"))
+print(f"[team v2] CUTLERY_PLACE_OFFSET={_PLACE_OFFSET}", flush=True)
 
 _SUCCESS_MAX_DIST_XY = 0.15  # [team v1] no longer used by success_mask (kept for reference)
 
