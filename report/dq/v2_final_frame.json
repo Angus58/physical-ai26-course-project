@@ -1,0 +1,7637 @@
+{
+ "episodes": [
+  {
+   "episode": 0,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0285,
+    3.0618
+   ],
+   "knife_start": [
+    6.9529,
+    3.1286
+   ],
+   "fork_end": [
+    6.8864,
+    2.9076
+   ],
+   "knife_end": [
+    7.1188,
+    2.917
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2436.5,
+    4174.6
+   ]
+  },
+  {
+   "episode": 1,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0325,
+    3.033
+   ],
+   "knife_start": [
+    6.9891,
+    3.1134
+   ],
+   "fork_end": [
+    6.8743,
+    2.9098
+   ],
+   "knife_end": [
+    7.1214,
+    2.9168
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5300.2,
+    5691.5
+   ]
+  },
+  {
+   "episode": 2,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0558,
+    3.0746
+   ],
+   "knife_start": [
+    6.9775,
+    3.1031
+   ],
+   "fork_end": [
+    6.9074,
+    2.9098
+   ],
+   "knife_end": [
+    7.1158,
+    2.9146
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8474.2,
+    4971.7
+   ]
+  },
+  {
+   "episode": 3,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0223,
+    3.0087
+   ],
+   "knife_start": [
+    6.9292,
+    3.1996
+   ],
+   "fork_end": [
+    6.8735,
+    2.9081
+   ],
+   "knife_end": [
+    7.1434,
+    2.917
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4751.5,
+    4288.9
+   ]
+  },
+  {
+   "episode": 4,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0286,
+    3.061
+   ],
+   "knife_start": [
+    6.9211,
+    3.091
+   ],
+   "fork_end": [
+    6.8719,
+    2.9053
+   ],
+   "knife_end": [
+    7.121,
+    2.9189
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5775.8,
+    4910.5
+   ]
+  },
+  {
+   "episode": 5,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0308,
+    3.0772
+   ],
+   "knife_start": [
+    6.9791,
+    3.1867
+   ],
+   "fork_end": [
+    6.8624,
+    2.8979
+   ],
+   "knife_end": [
+    7.1238,
+    2.922
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4360.9,
+    4084.6
+   ]
+  },
+  {
+   "episode": 6,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0784,
+    3.0164
+   ],
+   "knife_start": [
+    6.9166,
+    3.0968
+   ],
+   "fork_end": [
+    6.8701,
+    2.9031
+   ],
+   "knife_end": [
+    7.1207,
+    2.9201
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4568.0,
+    3883.3
+   ]
+  },
+  {
+   "episode": 7,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0998,
+    3.0815
+   ],
+   "knife_start": [
+    6.9016,
+    3.1665
+   ],
+   "fork_end": [
+    6.8819,
+    2.9084
+   ],
+   "knife_end": [
+    7.138,
+    2.9156
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8352.9,
+    6210.1
+   ]
+  },
+  {
+   "episode": 8,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0247,
+    3.0584
+   ],
+   "knife_start": [
+    6.9717,
+    3.1753
+   ],
+   "fork_end": [
+    6.8755,
+    2.9087
+   ],
+   "knife_end": [
+    7.1416,
+    2.9278
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7891.6,
+    5212.3
+   ]
+  },
+  {
+   "episode": 9,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0385,
+    3.018
+   ],
+   "knife_start": [
+    6.9431,
+    3.1556
+   ],
+   "fork_end": [
+    6.8581,
+    2.9088
+   ],
+   "knife_end": [
+    7.1253,
+    2.9172
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6552.3,
+    3491.1
+   ]
+  },
+  {
+   "episode": 10,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0593,
+    3.0316
+   ],
+   "knife_start": [
+    6.9072,
+    3.1926
+   ],
+   "fork_end": [
+    6.8556,
+    2.9085
+   ],
+   "knife_end": [
+    7.1488,
+    2.9168
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2721.4,
+    5580.0
+   ]
+  },
+  {
+   "episode": 11,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.053,
+    3.0781
+   ],
+   "knife_start": [
+    6.9525,
+    3.115
+   ],
+   "fork_end": [
+    6.8681,
+    2.9067
+   ],
+   "knife_end": [
+    7.1181,
+    2.9154
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5034.1,
+    3344.7
+   ]
+  },
+  {
+   "episode": 12,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0701,
+    3.0803
+   ],
+   "knife_start": [
+    6.9435,
+    3.1525
+   ],
+   "fork_end": [
+    6.8996,
+    2.91
+   ],
+   "knife_end": [
+    7.1205,
+    2.9217
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2844.7,
+    6215.3
+   ]
+  },
+  {
+   "episode": 13,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0103,
+    3.0512
+   ],
+   "knife_start": [
+    6.9654,
+    3.1395
+   ],
+   "fork_end": [
+    6.8734,
+    2.9045
+   ],
+   "knife_end": [
+    7.1214,
+    2.9166
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8065.6,
+    6273.4
+   ]
+  },
+  {
+   "episode": 14,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.036,
+    3.018
+   ],
+   "knife_start": [
+    6.9173,
+    3.0995
+   ],
+   "fork_end": [
+    6.8656,
+    2.9029
+   ],
+   "knife_end": [
+    7.1151,
+    2.9223
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8361.0,
+    4863.7
+   ]
+  },
+  {
+   "episode": 15,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0256,
+    3.0424
+   ],
+   "knife_start": [
+    6.8943,
+    3.0923
+   ],
+   "fork_end": [
+    6.8758,
+    2.9025
+   ],
+   "knife_end": [
+    7.1197,
+    2.9184
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4440.7,
+    6768.9
+   ]
+  },
+  {
+   "episode": 16,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    6.9991,
+    3.0179
+   ],
+   "knife_start": [
+    6.9109,
+    3.1103
+   ],
+   "fork_end": [
+    6.8749,
+    2.9016
+   ],
+   "knife_end": [
+    7.1222,
+    2.9184
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8206.2,
+    5788.4
+   ]
+  },
+  {
+   "episode": 17,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.1086,
+    3.0464
+   ],
+   "knife_start": [
+    6.9673,
+    3.1813
+   ],
+   "fork_end": [
+    6.8747,
+    2.9156
+   ],
+   "knife_end": [
+    7.075,
+    2.856
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2073.9,
+    6461.9
+   ]
+  },
+  {
+   "episode": 18,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0587,
+    3.0083
+   ],
+   "knife_start": [
+    6.9782,
+    3.1135
+   ],
+   "fork_end": [
+    6.8719,
+    2.9017
+   ],
+   "knife_end": [
+    7.1266,
+    2.917
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8076.1,
+    3930.9
+   ]
+  },
+  {
+   "episode": 19,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0451,
+    3.0446
+   ],
+   "knife_start": [
+    6.9582,
+    3.1414
+   ],
+   "fork_end": [
+    6.8919,
+    2.9063
+   ],
+   "knife_end": [
+    7.1209,
+    2.9203
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3181.2,
+    4863.0
+   ]
+  },
+  {
+   "episode": 20,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0806,
+    3.0617
+   ],
+   "knife_start": [
+    6.894,
+    3.1341
+   ],
+   "fork_end": [
+    6.866,
+    2.9114
+   ],
+   "knife_end": [
+    7.1325,
+    2.9171
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2518.9,
+    4418.4
+   ]
+  },
+  {
+   "episode": 21,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0021,
+    3.0351
+   ],
+   "knife_start": [
+    6.9775,
+    3.1342
+   ],
+   "fork_end": [
+    6.8861,
+    2.9057
+   ],
+   "knife_end": [
+    7.1227,
+    2.9188
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5852.5,
+    4028.6
+   ]
+  },
+  {
+   "episode": 22,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0507,
+    3.0861
+   ],
+   "knife_start": [
+    6.9852,
+    3.1707
+   ],
+   "fork_end": [
+    6.8671,
+    2.911
+   ],
+   "knife_end": [
+    7.1225,
+    2.9185
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7848.7,
+    4004.6
+   ]
+  },
+  {
+   "episode": 23,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0762,
+    3.06
+   ],
+   "knife_start": [
+    6.9794,
+    3.1103
+   ],
+   "fork_end": [
+    6.8725,
+    2.9087
+   ],
+   "knife_end": [
+    7.1264,
+    2.9171
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7941.8,
+    2816.4
+   ]
+  },
+  {
+   "episode": 24,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0721,
+    3.0637
+   ],
+   "knife_start": [
+    6.9899,
+    3.108
+   ],
+   "fork_end": [
+    6.8678,
+    2.9102
+   ],
+   "knife_end": [
+    7.1274,
+    2.9169
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2867.8,
+    6419.6
+   ]
+  },
+  {
+   "episode": 25,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0454,
+    3.0822
+   ],
+   "knife_start": [
+    7.0089,
+    3.1845
+   ],
+   "fork_end": [
+    6.9054,
+    2.9023
+   ],
+   "knife_end": [
+    7.1245,
+    2.9188
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8044.2,
+    3318.5
+   ]
+  },
+  {
+   "episode": 26,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0862,
+    3.0577
+   ],
+   "knife_start": [
+    6.9776,
+    3.1582
+   ],
+   "fork_end": [
+    6.8666,
+    2.9095
+   ],
+   "knife_end": [
+    7.1117,
+    2.9034
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8334.7,
+    3162.9
+   ]
+  },
+  {
+   "episode": 27,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0544,
+    3.0717
+   ],
+   "knife_start": [
+    6.9775,
+    3.1688
+   ],
+   "fork_end": [
+    6.8673,
+    2.9059
+   ],
+   "knife_end": [
+    7.1269,
+    2.9184
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8300.9,
+    6422.7
+   ]
+  },
+  {
+   "episode": 28,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0154,
+    3.036
+   ],
+   "knife_start": [
+    6.9529,
+    3.1449
+   ],
+   "fork_end": [
+    6.8843,
+    2.9046
+   ],
+   "knife_end": [
+    7.1239,
+    2.9199
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3183.3,
+    6414.8
+   ]
+  },
+  {
+   "episode": 29,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0615,
+    3.0152
+   ],
+   "knife_start": [
+    6.9978,
+    3.177
+   ],
+   "fork_end": [
+    6.8597,
+    2.9048
+   ],
+   "knife_end": [
+    7.1277,
+    2.9183
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2953.7,
+    6330.5
+   ]
+  },
+  {
+   "episode": 30,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0184,
+    3.065
+   ],
+   "knife_start": [
+    6.9085,
+    3.1554
+   ],
+   "fork_end": [
+    6.8515,
+    2.9042
+   ],
+   "knife_end": [
+    7.1473,
+    2.9153
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2774.2,
+    6117.1
+   ]
+  },
+  {
+   "episode": 31,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.1065,
+    3.0702
+   ],
+   "knife_start": [
+    6.9749,
+    3.1143
+   ],
+   "fork_end": [
+    6.8698,
+    2.9106
+   ],
+   "knife_end": [
+    7.1228,
+    2.9049
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4184.5,
+    5607.6
+   ]
+  },
+  {
+   "episode": 32,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    6.9904,
+    3.0414
+   ],
+   "knife_start": [
+    6.931,
+    3.1908
+   ],
+   "fork_end": [
+    6.866,
+    2.9032
+   ],
+   "knife_end": [
+    7.1428,
+    2.9184
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7951.4,
+    4242.4
+   ]
+  },
+  {
+   "episode": 33,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0077,
+    3.0485
+   ],
+   "knife_start": [
+    6.9259,
+    3.0941
+   ],
+   "fork_end": [
+    6.8895,
+    2.9012
+   ],
+   "knife_end": [
+    7.1173,
+    2.9185
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3103.9,
+    3795.6
+   ]
+  },
+  {
+   "episode": 34,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    6.9997,
+    3.0038
+   ],
+   "knife_start": [
+    6.9499,
+    3.1088
+   ],
+   "fork_end": [
+    6.8979,
+    2.8962
+   ],
+   "knife_end": [
+    7.1228,
+    2.9158
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2466.4,
+    3509.5
+   ]
+  },
+  {
+   "episode": 35,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0296,
+    3.0473
+   ],
+   "knife_start": [
+    6.9025,
+    3.1278
+   ],
+   "fork_end": [
+    6.8728,
+    2.9053
+   ],
+   "knife_end": [
+    7.1295,
+    2.9148
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3532.5,
+    3982.4
+   ]
+  },
+  {
+   "episode": 36,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.008,
+    3.0599
+   ],
+   "knife_start": [
+    6.9186,
+    3.12
+   ],
+   "fork_end": [
+    6.8771,
+    2.9015
+   ],
+   "knife_end": [
+    7.1189,
+    2.9185
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6278.4,
+    5199.6
+   ]
+  },
+  {
+   "episode": 37,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0251,
+    3.0912
+   ],
+   "knife_start": [
+    6.9269,
+    3.1846
+   ],
+   "fork_end": [
+    6.8851,
+    2.9076
+   ],
+   "knife_end": [
+    7.1457,
+    2.9162
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6464.3,
+    3005.4
+   ]
+  },
+  {
+   "episode": 38,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0619,
+    3.0445
+   ],
+   "knife_start": [
+    6.9628,
+    3.1306
+   ],
+   "fork_end": [
+    6.872,
+    2.9056
+   ],
+   "knife_end": [
+    7.1006,
+    2.9153
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3439.5,
+    5808.2
+   ]
+  },
+  {
+   "episode": 39,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0577,
+    3.0452
+   ],
+   "knife_start": [
+    6.9072,
+    3.18
+   ],
+   "fork_end": [
+    6.8719,
+    2.9082
+   ],
+   "knife_end": [
+    7.1357,
+    2.9167
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6761.4,
+    4306.6
+   ]
+  },
+  {
+   "episode": 40,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0125,
+    3.0836
+   ],
+   "knife_start": [
+    6.9957,
+    3.1632
+   ],
+   "fork_end": [
+    6.8711,
+    2.9132
+   ],
+   "knife_end": [
+    7.1225,
+    2.9167
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7594.7,
+    2900.0
+   ]
+  },
+  {
+   "episode": 41,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0569,
+    3.1071
+   ],
+   "knife_start": [
+    6.9294,
+    3.1783
+   ],
+   "fork_end": [
+    6.8622,
+    2.9088
+   ],
+   "knife_end": [
+    7.1451,
+    2.9137
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6601.7,
+    3109.2
+   ]
+  },
+  {
+   "episode": 42,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.1091,
+    3.0894
+   ],
+   "knife_start": [
+    6.9727,
+    3.1053
+   ],
+   "fork_end": [
+    6.8801,
+    2.9041
+   ],
+   "knife_end": [
+    7.1197,
+    2.9076
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6682.5,
+    4248.5
+   ]
+  },
+  {
+   "episode": 43,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0714,
+    3.0147
+   ],
+   "knife_start": [
+    6.971,
+    3.1862
+   ],
+   "fork_end": [
+    6.8811,
+    2.909
+   ],
+   "knife_end": [
+    7.1416,
+    2.9258
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5069.4,
+    6579.8
+   ]
+  },
+  {
+   "episode": 44,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0356,
+    3.0915
+   ],
+   "knife_start": [
+    6.9801,
+    3.1679
+   ],
+   "fork_end": [
+    6.8781,
+    2.9121
+   ],
+   "knife_end": [
+    7.1237,
+    2.9202
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2174.0,
+    5896.1
+   ]
+  },
+  {
+   "episode": 45,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0924,
+    3.0043
+   ],
+   "knife_start": [
+    6.9457,
+    3.1556
+   ],
+   "fork_end": [
+    6.8858,
+    2.9086
+   ],
+   "knife_end": [
+    7.149,
+    2.9212
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4817.8,
+    6467.5
+   ]
+  },
+  {
+   "episode": 46,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.1047,
+    3.0781
+   ],
+   "knife_start": [
+    6.9626,
+    3.1432
+   ],
+   "fork_end": [
+    6.8708,
+    2.9116
+   ],
+   "knife_end": [
+    7.1259,
+    2.9059
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7325.9,
+    3395.7
+   ]
+  },
+  {
+   "episode": 47,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0863,
+    3.0331
+   ],
+   "knife_start": [
+    6.9123,
+    3.0941
+   ],
+   "fork_end": [
+    6.8678,
+    2.9049
+   ],
+   "knife_end": [
+    7.1169,
+    2.9172
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6140.7,
+    3647.6
+   ]
+  },
+  {
+   "episode": 48,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0204,
+    3.0166
+   ],
+   "knife_start": [
+    6.9256,
+    3.1702
+   ],
+   "fork_end": [
+    6.878,
+    2.9055
+   ],
+   "knife_end": [
+    7.1318,
+    2.9197
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3695.9,
+    5187.7
+   ]
+  },
+  {
+   "episode": 49,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0484,
+    3.0283
+   ],
+   "knife_start": [
+    6.9563,
+    3.172
+   ],
+   "fork_end": [
+    6.8606,
+    2.9096
+   ],
+   "knife_end": [
+    7.1291,
+    2.9168
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6168.7,
+    6505.1
+   ]
+  },
+  {
+   "episode": 50,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0698,
+    3.0164
+   ],
+   "knife_start": [
+    6.9048,
+    3.1509
+   ],
+   "fork_end": [
+    6.8815,
+    2.9065
+   ],
+   "knife_end": [
+    7.1335,
+    2.9161
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3724.8,
+    4430.2
+   ]
+  },
+  {
+   "episode": 51,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0692,
+    3.042
+   ],
+   "knife_start": [
+    6.9059,
+    3.167
+   ],
+   "fork_end": [
+    6.863,
+    2.9084
+   ],
+   "knife_end": [
+    7.1429,
+    2.9187
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7397.0,
+    5520.2
+   ]
+  },
+  {
+   "episode": 52,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0849,
+    3.0465
+   ],
+   "knife_start": [
+    6.9931,
+    3.1237
+   ],
+   "fork_end": [
+    6.8643,
+    2.9048
+   ],
+   "knife_end": [
+    7.1352,
+    2.9186
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8106.9,
+    3525.7
+   ]
+  },
+  {
+   "episode": 53,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0635,
+    3.0407
+   ],
+   "knife_start": [
+    6.9898,
+    3.1172
+   ],
+   "fork_end": [
+    6.8765,
+    2.9107
+   ],
+   "knife_end": [
+    7.1238,
+    2.916
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3649.1,
+    4166.3
+   ]
+  },
+  {
+   "episode": 54,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0677,
+    3.0778
+   ],
+   "knife_start": [
+    6.984,
+    3.1116
+   ],
+   "fork_end": [
+    6.8752,
+    2.9066
+   ],
+   "knife_end": [
+    7.1226,
+    2.9182
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8108.0,
+    3669.8
+   ]
+  },
+  {
+   "episode": 55,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.015,
+    3.0694
+   ],
+   "knife_start": [
+    6.9172,
+    3.1642
+   ],
+   "fork_end": [
+    6.8721,
+    2.9052
+   ],
+   "knife_end": [
+    7.1324,
+    2.9155
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2899.2,
+    3212.6
+   ]
+  },
+  {
+   "episode": 56,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0446,
+    3.049
+   ],
+   "knife_start": [
+    6.9985,
+    3.1408
+   ],
+   "fork_end": [
+    6.8734,
+    2.9022
+   ],
+   "knife_end": [
+    7.1187,
+    2.9199
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3104.4,
+    5955.9
+   ]
+  },
+  {
+   "episode": 57,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": false,
+   "fork_start": [
+    6.9943,
+    3.0868
+   ],
+   "knife_start": [
+    6.8967,
+    3.1245
+   ],
+   "fork_end": [
+    6.8811,
+    2.9113
+   ],
+   "knife_end": [
+    7.1428,
+    2.9272
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7243.1,
+    4037.7
+   ]
+  },
+  {
+   "episode": 58,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0826,
+    3.0626
+   ],
+   "knife_start": [
+    6.9674,
+    3.1144
+   ],
+   "fork_end": [
+    6.8654,
+    2.9102
+   ],
+   "knife_end": [
+    7.1233,
+    2.9196
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2457.8,
+    6396.7
+   ]
+  },
+  {
+   "episode": 59,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    6.9943,
+    3.056
+   ],
+   "knife_start": [
+    6.9235,
+    3.1329
+   ],
+   "fork_end": [
+    6.8699,
+    2.9029
+   ],
+   "knife_end": [
+    7.1238,
+    2.9187
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5915.9,
+    3072.7
+   ]
+  },
+  {
+   "episode": 60,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.072,
+    3.0397
+   ],
+   "knife_start": [
+    6.907,
+    3.0981
+   ],
+   "fork_end": [
+    6.8584,
+    2.9045
+   ],
+   "knife_end": [
+    7.1234,
+    2.9158
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8100.3,
+    5094.9
+   ]
+  },
+  {
+   "episode": 61,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0559,
+    3.0811
+   ],
+   "knife_start": [
+    6.968,
+    3.1608
+   ],
+   "fork_end": [
+    6.8633,
+    2.9066
+   ],
+   "knife_end": [
+    7.1203,
+    2.9174
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8149.2,
+    5746.8
+   ]
+  },
+  {
+   "episode": 62,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0608,
+    3.0562
+   ],
+   "knife_start": [
+    6.97,
+    3.1536
+   ],
+   "fork_end": [
+    6.865,
+    2.9044
+   ],
+   "knife_end": [
+    7.1236,
+    2.9175
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8475.9,
+    6295.2
+   ]
+  },
+  {
+   "episode": 63,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0703,
+    3.0162
+   ],
+   "knife_start": [
+    6.9107,
+    3.1625
+   ],
+   "fork_end": [
+    6.8753,
+    2.9021
+   ],
+   "knife_end": [
+    7.1348,
+    2.9197
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3744.0,
+    3157.7
+   ]
+  },
+  {
+   "episode": 64,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    6.9941,
+    3.0616
+   ],
+   "knife_start": [
+    6.9577,
+    3.1931
+   ],
+   "fork_end": [
+    6.8746,
+    2.905
+   ],
+   "knife_end": [
+    7.1356,
+    2.9186
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6448.5,
+    5889.5
+   ]
+  },
+  {
+   "episode": 65,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    6.9924,
+    3.0281
+   ],
+   "knife_start": [
+    6.943,
+    3.1428
+   ],
+   "fork_end": [
+    6.8732,
+    2.9037
+   ],
+   "knife_end": [
+    7.1222,
+    2.9185
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7130.1,
+    4006.2
+   ]
+  },
+  {
+   "episode": 66,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0775,
+    3.0027
+   ],
+   "knife_start": [
+    6.9591,
+    3.1764
+   ],
+   "fork_end": [
+    6.888,
+    2.9018
+   ],
+   "knife_end": [
+    7.1274,
+    2.9171
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8058.0,
+    3139.0
+   ]
+  },
+  {
+   "episode": 67,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0148,
+    3.0341
+   ],
+   "knife_start": [
+    6.9184,
+    3.1361
+   ],
+   "fork_end": [
+    6.8728,
+    2.9102
+   ],
+   "knife_end": [
+    7.1251,
+    2.9208
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2690.4,
+    5852.2
+   ]
+  },
+  {
+   "episode": 68,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0897,
+    3.0328
+   ],
+   "knife_start": [
+    6.9675,
+    3.1713
+   ],
+   "fork_end": [
+    6.8643,
+    2.9073
+   ],
+   "knife_end": [
+    7.1516,
+    2.9185
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4076.6,
+    4533.7
+   ]
+  },
+  {
+   "episode": 69,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0766,
+    3.1001
+   ],
+   "knife_start": [
+    6.9485,
+    3.1804
+   ],
+   "fork_end": [
+    6.8801,
+    2.9097
+   ],
+   "knife_end": [
+    7.1266,
+    2.9206
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2502.1,
+    3066.9
+   ]
+  },
+  {
+   "episode": 70,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0445,
+    3.0492
+   ],
+   "knife_start": [
+    6.9156,
+    3.115
+   ],
+   "fork_end": [
+    6.8733,
+    2.9015
+   ],
+   "knife_end": [
+    7.1248,
+    2.9146
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3237.4,
+    6205.5
+   ]
+  },
+  {
+   "episode": 71,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0129,
+    3.0512
+   ],
+   "knife_start": [
+    6.8954,
+    3.1522
+   ],
+   "fork_end": [
+    6.8567,
+    2.9022
+   ],
+   "knife_end": [
+    7.1417,
+    2.9185
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2954.8,
+    3104.0
+   ]
+  },
+  {
+   "episode": 72,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0138,
+    3.0496
+   ],
+   "knife_start": [
+    6.9565,
+    3.1634
+   ],
+   "fork_end": [
+    6.8575,
+    2.8974
+   ],
+   "knife_end": [
+    7.1229,
+    2.9174
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2764.7,
+    5052.9
+   ]
+  },
+  {
+   "episode": 73,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.091,
+    3.0914
+   ],
+   "knife_start": [
+    6.9268,
+    3.137
+   ],
+   "fork_end": [
+    6.8659,
+    2.9077
+   ],
+   "knife_end": [
+    7.1355,
+    2.9162
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6697.8,
+    4804.4
+   ]
+  },
+  {
+   "episode": 74,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0807,
+    3.0629
+   ],
+   "knife_start": [
+    6.9421,
+    3.1821
+   ],
+   "fork_end": [
+    6.8564,
+    2.9091
+   ],
+   "knife_end": [
+    7.1333,
+    2.9182
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3639.8,
+    6407.9
+   ]
+  },
+  {
+   "episode": 75,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0459,
+    3.0968
+   ],
+   "knife_start": [
+    6.9349,
+    3.1819
+   ],
+   "fork_end": [
+    6.8952,
+    2.9066
+   ],
+   "knife_end": [
+    7.1354,
+    2.918
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8168.6,
+    3986.9
+   ]
+  },
+  {
+   "episode": 76,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.04,
+    3.0479
+   ],
+   "knife_start": [
+    6.9055,
+    3.1304
+   ],
+   "fork_end": [
+    6.8803,
+    2.9107
+   ],
+   "knife_end": [
+    7.1281,
+    2.9144
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3391.5,
+    5627.2
+   ]
+  },
+  {
+   "episode": 77,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0256,
+    3.0488
+   ],
+   "knife_start": [
+    6.9217,
+    3.1971
+   ],
+   "fork_end": [
+    6.8867,
+    2.9074
+   ],
+   "knife_end": [
+    7.1494,
+    2.9166
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2760.8,
+    3114.8
+   ]
+  },
+  {
+   "episode": 78,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0495,
+    3.0201
+   ],
+   "knife_start": [
+    6.9379,
+    3.1431
+   ],
+   "fork_end": [
+    6.8649,
+    2.9046
+   ],
+   "knife_end": [
+    7.1267,
+    2.9172
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7424.1,
+    4335.9
+   ]
+  },
+  {
+   "episode": 79,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0712,
+    3.015
+   ],
+   "knife_start": [
+    6.9637,
+    3.1696
+   ],
+   "fork_end": [
+    6.8995,
+    2.9024
+   ],
+   "knife_end": [
+    7.1245,
+    2.9237
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6827.0,
+    4522.4
+   ]
+  },
+  {
+   "episode": 80,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0832,
+    3.077
+   ],
+   "knife_start": [
+    6.9973,
+    3.108
+   ],
+   "fork_end": [
+    6.8799,
+    2.9089
+   ],
+   "knife_end": [
+    7.1269,
+    2.9172
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6440.1,
+    5248.5
+   ]
+  },
+  {
+   "episode": 81,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0414,
+    3.0754
+   ],
+   "knife_start": [
+    6.936,
+    3.1382
+   ],
+   "fork_end": [
+    6.8892,
+    2.9099
+   ],
+   "knife_end": [
+    7.1206,
+    2.9171
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3508.9,
+    4845.4
+   ]
+  },
+  {
+   "episode": 82,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.1044,
+    3.066
+   ],
+   "knife_start": [
+    6.97,
+    3.1041
+   ],
+   "fork_end": [
+    6.8663,
+    2.9094
+   ],
+   "knife_end": [
+    7.1185,
+    2.9038
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4961.4,
+    5994.3
+   ]
+  },
+  {
+   "episode": 83,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0322,
+    3.0516
+   ],
+   "knife_start": [
+    6.939,
+    3.1626
+   ],
+   "fork_end": [
+    6.8858,
+    2.907
+   ],
+   "knife_end": [
+    7.1286,
+    2.9174
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3635.3,
+    3155.8
+   ]
+  },
+  {
+   "episode": 84,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0217,
+    3.0803
+   ],
+   "knife_start": [
+    6.9193,
+    3.1549
+   ],
+   "fork_end": [
+    6.8605,
+    2.9078
+   ],
+   "knife_end": [
+    7.1414,
+    2.9167
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3028.7,
+    3279.5
+   ]
+  },
+  {
+   "episode": 85,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0899,
+    3.0893
+   ],
+   "knife_start": [
+    6.9819,
+    3.1037
+   ],
+   "fork_end": [
+    6.9042,
+    2.9079
+   ],
+   "knife_end": [
+    7.1201,
+    2.9146
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3228.8,
+    4605.5
+   ]
+  },
+  {
+   "episode": 86,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0625,
+    3.0402
+   ],
+   "knife_start": [
+    6.9783,
+    3.1453
+   ],
+   "fork_end": [
+    6.8582,
+    2.9081
+   ],
+   "knife_end": [
+    7.122,
+    2.917
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2558.5,
+    4207.9
+   ]
+  },
+  {
+   "episode": 87,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0416,
+    3.056
+   ],
+   "knife_start": [
+    6.9652,
+    3.1534
+   ],
+   "fork_end": [
+    6.8739,
+    2.9141
+   ],
+   "knife_end": [
+    7.1263,
+    2.9177
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2722.4,
+    3676.4
+   ]
+  },
+  {
+   "episode": 88,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0913,
+    3.0372
+   ],
+   "knife_start": [
+    6.9851,
+    3.1287
+   ],
+   "fork_end": [
+    6.8675,
+    2.9099
+   ],
+   "knife_end": [
+    7.1318,
+    2.9166
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6302.7,
+    3876.9
+   ]
+  },
+  {
+   "episode": 89,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.1064,
+    3.0096
+   ],
+   "knife_start": [
+    6.9533,
+    3.1947
+   ],
+   "fork_end": [
+    6.8712,
+    2.9061
+   ],
+   "knife_end": [
+    7.1473,
+    2.9195
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8144.5,
+    6604.9
+   ]
+  },
+  {
+   "episode": 90,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0482,
+    3.0744
+   ],
+   "knife_start": [
+    6.9847,
+    3.1609
+   ],
+   "fork_end": [
+    6.8588,
+    2.9063
+   ],
+   "knife_end": [
+    7.1237,
+    2.9183
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6577.5,
+    5551.5
+   ]
+  },
+  {
+   "episode": 91,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0468,
+    3.074
+   ],
+   "knife_start": [
+    6.9074,
+    3.0945
+   ],
+   "fork_end": [
+    6.8901,
+    2.9097
+   ],
+   "knife_end": [
+    7.1204,
+    2.9187
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7607.3,
+    4627.3
+   ]
+  },
+  {
+   "episode": 92,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0882,
+    3.0176
+   ],
+   "knife_start": [
+    6.9291,
+    3.1236
+   ],
+   "fork_end": [
+    6.8759,
+    2.9026
+   ],
+   "knife_end": [
+    7.1248,
+    2.9187
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5470.9,
+    6677.1
+   ]
+  },
+  {
+   "episode": 93,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": false,
+   "fork_start": [
+    6.9978,
+    3.0543
+   ],
+   "knife_start": [
+    6.8939,
+    3.1138
+   ],
+   "fork_end": [
+    6.8709,
+    2.9001
+   ],
+   "knife_end": [
+    7.1263,
+    2.913
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3227.5,
+    5418.1
+   ]
+  },
+  {
+   "episode": 94,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0716,
+    3.0045
+   ],
+   "knife_start": [
+    6.9812,
+    3.1763
+   ],
+   "fork_end": [
+    6.905,
+    2.8997
+   ],
+   "knife_end": [
+    7.1104,
+    2.9155
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5513.7,
+    3438.7
+   ]
+  },
+  {
+   "episode": 95,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    6.998,
+    3.0968
+   ],
+   "knife_start": [
+    6.9105,
+    3.1598
+   ],
+   "fork_end": [
+    6.8687,
+    2.909
+   ],
+   "knife_end": [
+    7.1365,
+    2.916
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4399.8,
+    6140.1
+   ]
+  },
+  {
+   "episode": 96,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0607,
+    3.0032
+   ],
+   "knife_start": [
+    6.9091,
+    3.1661
+   ],
+   "fork_end": [
+    6.8737,
+    2.9087
+   ],
+   "knife_end": [
+    7.1366,
+    2.9193
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3247.6,
+    4215.5
+   ]
+  },
+  {
+   "episode": 97,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0944,
+    3.0709
+   ],
+   "knife_start": [
+    6.904,
+    3.12
+   ],
+   "fork_end": [
+    6.879,
+    2.9093
+   ],
+   "knife_end": [
+    7.1248,
+    2.9185
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2377.2,
+    4105.0
+   ]
+  },
+  {
+   "episode": 98,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0785,
+    3.0661
+   ],
+   "knife_start": [
+    6.8922,
+    3.1197
+   ],
+   "fork_end": [
+    6.863,
+    2.9062
+   ],
+   "knife_end": [
+    7.1291,
+    2.9172
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3345.5,
+    6507.1
+   ]
+  },
+  {
+   "episode": 99,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0837,
+    3.0604
+   ],
+   "knife_start": [
+    6.9402,
+    3.0989
+   ],
+   "fork_end": [
+    6.8654,
+    2.908
+   ],
+   "knife_end": [
+    7.1344,
+    2.9158
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7876.3,
+    4385.9
+   ]
+  },
+  {
+   "episode": 100,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0943,
+    3.027
+   ],
+   "knife_start": [
+    6.9477,
+    3.1302
+   ],
+   "fork_end": [
+    6.8622,
+    2.9076
+   ],
+   "knife_end": [
+    7.1532,
+    2.9119
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5121.2,
+    3806.9
+   ]
+  },
+  {
+   "episode": 101,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0918,
+    3.0278
+   ],
+   "knife_start": [
+    6.9656,
+    3.1866
+   ],
+   "fork_end": [
+    6.8655,
+    2.9074
+   ],
+   "knife_end": [
+    7.1388,
+    2.9266
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6648.6,
+    4736.1
+   ]
+  },
+  {
+   "episode": 102,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0116,
+    3.0343
+   ],
+   "knife_start": [
+    6.9862,
+    3.1341
+   ],
+   "fork_end": [
+    6.8565,
+    2.9026
+   ],
+   "knife_end": [
+    7.126,
+    2.9174
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2751.0,
+    5345.6
+   ]
+  },
+  {
+   "episode": 103,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0191,
+    3.0864
+   ],
+   "knife_start": [
+    6.925,
+    3.1025
+   ],
+   "fork_end": [
+    6.8602,
+    2.9051
+   ],
+   "knife_end": [
+    7.1198,
+    2.9193
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6750.5,
+    3446.8
+   ]
+  },
+  {
+   "episode": 104,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.1024,
+    3.0746
+   ],
+   "knife_start": [
+    6.9996,
+    3.1144
+   ],
+   "fork_end": [
+    6.8553,
+    2.9109
+   ],
+   "knife_end": [
+    7.1188,
+    2.9032
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3709.8,
+    4177.3
+   ]
+  },
+  {
+   "episode": 105,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0864,
+    3.0936
+   ],
+   "knife_start": [
+    6.9213,
+    3.1465
+   ],
+   "fork_end": [
+    6.8919,
+    2.9135
+   ],
+   "knife_end": [
+    7.1276,
+    2.9168
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6000.6,
+    6508.5
+   ]
+  },
+  {
+   "episode": 106,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0214,
+    3.01
+   ],
+   "knife_start": [
+    6.9123,
+    3.1795
+   ],
+   "fork_end": [
+    6.8715,
+    2.9024
+   ],
+   "knife_end": [
+    7.1557,
+    2.9154
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5092.5,
+    4517.8
+   ]
+  },
+  {
+   "episode": 107,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.1048,
+    3.0637
+   ],
+   "knife_start": [
+    6.8993,
+    3.1359
+   ],
+   "fork_end": [
+    6.8689,
+    2.9058
+   ],
+   "knife_end": [
+    7.1237,
+    2.9049
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2717.4,
+    4405.5
+   ]
+  },
+  {
+   "episode": 108,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.068,
+    3.0902
+   ],
+   "knife_start": [
+    6.9008,
+    3.0917
+   ],
+   "fork_end": [
+    6.8632,
+    2.9078
+   ],
+   "knife_end": [
+    7.1255,
+    2.9157
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2281.8,
+    4543.6
+   ]
+  },
+  {
+   "episode": 109,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0459,
+    3.0365
+   ],
+   "knife_start": [
+    6.9502,
+    3.1296
+   ],
+   "fork_end": [
+    6.8831,
+    2.9043
+   ],
+   "knife_end": [
+    7.1186,
+    2.9187
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7102.0,
+    4332.3
+   ]
+  },
+  {
+   "episode": 110,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0571,
+    3.0637
+   ],
+   "knife_start": [
+    6.9133,
+    3.1341
+   ],
+   "fork_end": [
+    6.8657,
+    2.9106
+   ],
+   "knife_end": [
+    7.1264,
+    2.9193
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2162.3,
+    6472.4
+   ]
+  },
+  {
+   "episode": 111,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0112,
+    3.0312
+   ],
+   "knife_start": [
+    6.9313,
+    3.1142
+   ],
+   "fork_end": [
+    6.8738,
+    2.9069
+   ],
+   "knife_end": [
+    7.1214,
+    2.9194
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5378.1,
+    4072.1
+   ]
+  },
+  {
+   "episode": 112,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0853,
+    3.0833
+   ],
+   "knife_start": [
+    7.0096,
+    3.1324
+   ],
+   "fork_end": [
+    6.8756,
+    2.9051
+   ],
+   "knife_end": [
+    7.1183,
+    2.9123
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5043.5,
+    5535.7
+   ]
+  },
+  {
+   "episode": 113,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0609,
+    3.014
+   ],
+   "knife_start": [
+    6.9996,
+    3.1642
+   ],
+   "fork_end": [
+    6.8684,
+    2.9088
+   ],
+   "knife_end": [
+    7.1213,
+    2.9213
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3392.0,
+    3821.7
+   ]
+  },
+  {
+   "episode": 114,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0912,
+    3.0807
+   ],
+   "knife_start": [
+    6.9101,
+    3.1969
+   ],
+   "fork_end": [
+    6.865,
+    2.908
+   ],
+   "knife_end": [
+    7.1248,
+    2.9177
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7467.9,
+    4329.2
+   ]
+  },
+  {
+   "episode": 115,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0469,
+    3.0357
+   ],
+   "knife_start": [
+    6.9841,
+    3.1885
+   ],
+   "fork_end": [
+    6.8602,
+    2.9083
+   ],
+   "knife_end": [
+    7.1245,
+    2.9154
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6238.0,
+    5079.0
+   ]
+  },
+  {
+   "episode": 116,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0157,
+    3.0629
+   ],
+   "knife_start": [
+    6.8929,
+    3.1586
+   ],
+   "fork_end": [
+    6.8547,
+    2.9001
+   ],
+   "knife_end": [
+    7.1381,
+    2.9146
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6671.3,
+    4374.8
+   ]
+  },
+  {
+   "episode": 117,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0516,
+    3.0713
+   ],
+   "knife_start": [
+    6.8944,
+    3.1148
+   ],
+   "fork_end": [
+    6.8826,
+    2.9086
+   ],
+   "knife_end": [
+    7.1265,
+    2.9186
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6932.5,
+    6007.4
+   ]
+  },
+  {
+   "episode": 118,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0832,
+    3.0159
+   ],
+   "knife_start": [
+    6.9781,
+    3.1164
+   ],
+   "fork_end": [
+    6.8887,
+    2.9096
+   ],
+   "knife_end": [
+    7.1236,
+    2.921
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5536.3,
+    4653.3
+   ]
+  },
+  {
+   "episode": 119,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0703,
+    3.0947
+   ],
+   "knife_start": [
+    7.0023,
+    3.1425
+   ],
+   "fork_end": [
+    6.8821,
+    2.9044
+   ],
+   "knife_end": [
+    7.1222,
+    2.9201
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2072.3,
+    3437.8
+   ]
+  },
+  {
+   "episode": 120,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0234,
+    3.0229
+   ],
+   "knife_start": [
+    6.9595,
+    3.1646
+   ],
+   "fork_end": [
+    6.8726,
+    2.9073
+   ],
+   "knife_end": [
+    7.1218,
+    2.9185
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6489.0,
+    6705.1
+   ]
+  },
+  {
+   "episode": 121,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0477,
+    3.0358
+   ],
+   "knife_start": [
+    6.9057,
+    3.1619
+   ],
+   "fork_end": [
+    6.8584,
+    2.9036
+   ],
+   "knife_end": [
+    7.1395,
+    2.914
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4720.3,
+    3866.9
+   ]
+  },
+  {
+   "episode": 122,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0727,
+    3.0435
+   ],
+   "knife_start": [
+    6.9807,
+    3.1593
+   ],
+   "fork_end": [
+    6.8656,
+    2.9049
+   ],
+   "knife_end": [
+    7.1172,
+    2.9207
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8044.8,
+    5693.8
+   ]
+  },
+  {
+   "episode": 123,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0988,
+    3.0791
+   ],
+   "knife_start": [
+    6.9735,
+    3.18
+   ],
+   "fork_end": [
+    6.8937,
+    2.9075
+   ],
+   "knife_end": [
+    7.1194,
+    2.9064
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8401.2,
+    6388.1
+   ]
+  },
+  {
+   "episode": 124,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.1007,
+    3.0857
+   ],
+   "knife_start": [
+    6.8941,
+    3.0934
+   ],
+   "fork_end": [
+    6.8749,
+    2.9093
+   ],
+   "knife_end": [
+    7.1264,
+    2.9055
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5190.9,
+    5177.1
+   ]
+  },
+  {
+   "episode": 125,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0484,
+    3.0216
+   ],
+   "knife_start": [
+    6.9031,
+    3.1396
+   ],
+   "fork_end": [
+    6.863,
+    2.9026
+   ],
+   "knife_end": [
+    7.1282,
+    2.9162
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5901.0,
+    3772.3
+   ]
+  },
+  {
+   "episode": 126,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0778,
+    3.0698
+   ],
+   "knife_start": [
+    6.9975,
+    3.1218
+   ],
+   "fork_end": [
+    6.8728,
+    2.909
+   ],
+   "knife_end": [
+    7.1263,
+    2.9176
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3042.3,
+    4192.2
+   ]
+  },
+  {
+   "episode": 127,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0637,
+    3.0179
+   ],
+   "knife_start": [
+    6.992,
+    3.1765
+   ],
+   "fork_end": [
+    6.8878,
+    2.909
+   ],
+   "knife_end": [
+    7.1212,
+    2.9214
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6667.5,
+    6742.9
+   ]
+  },
+  {
+   "episode": 128,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.1018,
+    3.0874
+   ],
+   "knife_start": [
+    6.9873,
+    3.0992
+   ],
+   "fork_end": [
+    6.8845,
+    2.9144
+   ],
+   "knife_end": [
+    7.1137,
+    2.9079
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5056.0,
+    5743.5
+   ]
+  },
+  {
+   "episode": 129,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.1081,
+    3.0654
+   ],
+   "knife_start": [
+    6.9727,
+    3.1447
+   ],
+   "fork_end": [
+    6.8669,
+    2.9057
+   ],
+   "knife_end": [
+    7.1134,
+    2.9041
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5447.6,
+    3768.1
+   ]
+  },
+  {
+   "episode": 130,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0893,
+    3.0249
+   ],
+   "knife_start": [
+    6.9655,
+    3.1435
+   ],
+   "fork_end": [
+    6.8821,
+    2.9029
+   ],
+   "knife_end": [
+    7.122,
+    2.9187
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4347.5,
+    6677.4
+   ]
+  },
+  {
+   "episode": 131,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0184,
+    3.067
+   ],
+   "knife_start": [
+    6.9476,
+    3.186
+   ],
+   "fork_end": [
+    6.8884,
+    2.9055
+   ],
+   "knife_end": [
+    7.1365,
+    2.9244
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2966.0,
+    3010.1
+   ]
+  },
+  {
+   "episode": 132,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.1061,
+    3.0566
+   ],
+   "knife_start": [
+    6.9341,
+    3.1463
+   ],
+   "fork_end": [
+    6.8733,
+    2.908
+   ],
+   "knife_end": [
+    7.1243,
+    2.9031
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6752.2,
+    4783.4
+   ]
+  },
+  {
+   "episode": 133,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0144,
+    3.096
+   ],
+   "knife_start": [
+    6.8919,
+    3.0922
+   ],
+   "fork_end": [
+    6.8749,
+    2.9101
+   ],
+   "knife_end": [
+    7.126,
+    2.9165
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4602.1,
+    4734.0
+   ]
+  },
+  {
+   "episode": 134,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0614,
+    3.0459
+   ],
+   "knife_start": [
+    6.9328,
+    3.1485
+   ],
+   "fork_end": [
+    6.8794,
+    2.9058
+   ],
+   "knife_end": [
+    7.1246,
+    2.9171
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6370.5,
+    3298.1
+   ]
+  },
+  {
+   "episode": 135,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.1041,
+    3.0944
+   ],
+   "knife_start": [
+    6.8982,
+    3.1657
+   ],
+   "fork_end": [
+    6.8904,
+    2.9128
+   ],
+   "knife_end": [
+    7.1507,
+    2.9143
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4626.1,
+    6478.8
+   ]
+  },
+  {
+   "episode": 136,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0132,
+    3.0754
+   ],
+   "knife_start": [
+    6.9501,
+    3.1804
+   ],
+   "fork_end": [
+    6.8839,
+    2.9125
+   ],
+   "knife_end": [
+    7.13,
+    2.9182
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2902.3,
+    3162.6
+   ]
+  },
+  {
+   "episode": 137,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.1093,
+    3.0957
+   ],
+   "knife_start": [
+    7.0067,
+    3.193
+   ],
+   "fork_end": [
+    6.8715,
+    2.9053
+   ],
+   "knife_end": [
+    7.1168,
+    2.9084
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2117.7,
+    3732.8
+   ]
+  },
+  {
+   "episode": 138,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0694,
+    3.0618
+   ],
+   "knife_start": [
+    6.9552,
+    3.1578
+   ],
+   "fork_end": [
+    6.8774,
+    2.9104
+   ],
+   "knife_end": [
+    7.1242,
+    2.9165
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5557.8,
+    3782.4
+   ]
+  },
+  {
+   "episode": 139,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0271,
+    3.101
+   ],
+   "knife_start": [
+    6.9338,
+    3.1798
+   ],
+   "fork_end": [
+    6.8856,
+    2.9128
+   ],
+   "knife_end": [
+    7.14,
+    2.9221
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3285.1,
+    4932.5
+   ]
+  },
+  {
+   "episode": 140,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0371,
+    3.0713
+   ],
+   "knife_start": [
+    6.9458,
+    3.1451
+   ],
+   "fork_end": [
+    6.8773,
+    2.9111
+   ],
+   "knife_end": [
+    7.1229,
+    2.9194
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3543.9,
+    2925.1
+   ]
+  },
+  {
+   "episode": 141,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0119,
+    3.0197
+   ],
+   "knife_start": [
+    6.9532,
+    3.1597
+   ],
+   "fork_end": [
+    6.8859,
+    2.9017
+   ],
+   "knife_end": [
+    7.1249,
+    2.9193
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2806.5,
+    6327.4
+   ]
+  },
+  {
+   "episode": 142,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0814,
+    3.1017
+   ],
+   "knife_start": [
+    6.9522,
+    3.0975
+   ],
+   "fork_end": [
+    6.8874,
+    2.9106
+   ],
+   "knife_end": [
+    7.1216,
+    2.9138
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6925.9,
+    4522.7
+   ]
+  },
+  {
+   "episode": 143,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0795,
+    3.0159
+   ],
+   "knife_start": [
+    6.9216,
+    3.1378
+   ],
+   "fork_end": [
+    6.862,
+    2.907
+   ],
+   "knife_end": [
+    7.1297,
+    2.9204
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6083.4,
+    5426.6
+   ]
+  },
+  {
+   "episode": 144,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0976,
+    3.0062
+   ],
+   "knife_start": [
+    7.0068,
+    3.1613
+   ],
+   "fork_end": [
+    6.8711,
+    2.9001
+   ],
+   "knife_end": [
+    7.1523,
+    2.9188
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7667.6,
+    6036.1
+   ]
+  },
+  {
+   "episode": 145,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.1,
+    3.0016
+   ],
+   "knife_start": [
+    6.9258,
+    3.1557
+   ],
+   "fork_end": [
+    6.8642,
+    2.9036
+   ],
+   "knife_end": [
+    7.1307,
+    2.9198
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5716.1,
+    3678.3
+   ]
+  },
+  {
+   "episode": 146,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0617,
+    3.0045
+   ],
+   "knife_start": [
+    6.9349,
+    3.1647
+   ],
+   "fork_end": [
+    6.8624,
+    2.9028
+   ],
+   "knife_end": [
+    7.1322,
+    2.9175
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6371.8,
+    2934.1
+   ]
+  },
+  {
+   "episode": 147,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0642,
+    3.0139
+   ],
+   "knife_start": [
+    6.891,
+    3.1051
+   ],
+   "fork_end": [
+    6.8652,
+    2.9037
+   ],
+   "knife_end": [
+    7.119,
+    2.9203
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7446.6,
+    5355.0
+   ]
+  },
+  {
+   "episode": 148,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0358,
+    3.092
+   ],
+   "knife_start": [
+    6.9467,
+    3.1831
+   ],
+   "fork_end": [
+    6.8622,
+    2.9051
+   ],
+   "knife_end": [
+    7.1285,
+    2.9204
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4110.1,
+    6275.2
+   ]
+  },
+  {
+   "episode": 149,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0139,
+    3.0766
+   ],
+   "knife_start": [
+    7.009,
+    3.1955
+   ],
+   "fork_end": [
+    6.884,
+    2.888
+   ],
+   "knife_end": [
+    7.123,
+    2.9201
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8414.0,
+    3095.2
+   ]
+  },
+  {
+   "episode": 150,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0152,
+    3.091
+   ],
+   "knife_start": [
+    6.9218,
+    3.1658
+   ],
+   "fork_end": [
+    6.9035,
+    2.9032
+   ],
+   "knife_end": [
+    7.1381,
+    2.9178
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5693.6,
+    3806.1
+   ]
+  },
+  {
+   "episode": 151,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0541,
+    3.0175
+   ],
+   "knife_start": [
+    6.9952,
+    3.1992
+   ],
+   "fork_end": [
+    6.8654,
+    2.9105
+   ],
+   "knife_end": [
+    7.1263,
+    2.9241
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4254.0,
+    3404.1
+   ]
+  },
+  {
+   "episode": 152,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0321,
+    3.0218
+   ],
+   "knife_start": [
+    6.9432,
+    3.0995
+   ],
+   "fork_end": [
+    6.8763,
+    2.9093
+   ],
+   "knife_end": [
+    7.1212,
+    2.9204
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2824.4,
+    6670.0
+   ]
+  },
+  {
+   "episode": 153,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0404,
+    3.0663
+   ],
+   "knife_start": [
+    6.937,
+    3.113
+   ],
+   "fork_end": [
+    6.8764,
+    2.9102
+   ],
+   "knife_end": [
+    7.1172,
+    2.9203
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2046.0,
+    6361.7
+   ]
+  },
+  {
+   "episode": 154,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0303,
+    3.0259
+   ],
+   "knife_start": [
+    6.9609,
+    3.1783
+   ],
+   "fork_end": [
+    6.8724,
+    2.9062
+   ],
+   "knife_end": [
+    7.1379,
+    2.9242
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8017.7,
+    3430.7
+   ]
+  },
+  {
+   "episode": 155,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0381,
+    3.019
+   ],
+   "knife_start": [
+    6.9646,
+    3.0962
+   ],
+   "fork_end": [
+    6.8357,
+    2.9043
+   ],
+   "knife_end": [
+    7.1215,
+    2.9141
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7071.2,
+    6448.5
+   ]
+  },
+  {
+   "episode": 156,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0903,
+    3.1059
+   ],
+   "knife_start": [
+    6.9641,
+    3.1429
+   ],
+   "fork_end": [
+    6.8899,
+    2.9118
+   ],
+   "knife_end": [
+    7.1223,
+    2.9172
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4597.9,
+    6533.4
+   ]
+  },
+  {
+   "episode": 157,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0701,
+    3.0579
+   ],
+   "knife_start": [
+    6.9546,
+    3.1098
+   ],
+   "fork_end": [
+    6.8819,
+    2.9118
+   ],
+   "knife_end": [
+    7.1184,
+    2.9151
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6773.3,
+    5979.9
+   ]
+  },
+  {
+   "episode": 158,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0156,
+    3.0734
+   ],
+   "knife_start": [
+    6.9733,
+    3.1688
+   ],
+   "fork_end": [
+    6.8882,
+    2.9056
+   ],
+   "knife_end": [
+    7.1245,
+    2.9167
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6723.3,
+    4036.3
+   ]
+  },
+  {
+   "episode": 159,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0787,
+    3.0477
+   ],
+   "knife_start": [
+    6.9993,
+    3.1218
+   ],
+   "fork_end": [
+    6.8673,
+    2.9075
+   ],
+   "knife_end": [
+    7.1246,
+    2.9215
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2080.5,
+    3949.3
+   ]
+  },
+  {
+   "episode": 160,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0975,
+    3.0523
+   ],
+   "knife_start": [
+    6.9569,
+    3.1578
+   ],
+   "fork_end": [
+    6.867,
+    2.9087
+   ],
+   "knife_end": [
+    7.1287,
+    2.9166
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4649.1,
+    5161.1
+   ]
+  },
+  {
+   "episode": 161,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0244,
+    3.1059
+   ],
+   "knife_start": [
+    6.9526,
+    3.1714
+   ],
+   "fork_end": [
+    6.8798,
+    2.9032
+   ],
+   "knife_end": [
+    7.1286,
+    2.9178
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4567.8,
+    4163.6
+   ]
+  },
+  {
+   "episode": 162,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0933,
+    3.0679
+   ],
+   "knife_start": [
+    6.9486,
+    3.1867
+   ],
+   "fork_end": [
+    6.8661,
+    2.9088
+   ],
+   "knife_end": [
+    7.1325,
+    2.9189
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2122.2,
+    5559.3
+   ]
+  },
+  {
+   "episode": 163,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.066,
+    3.04
+   ],
+   "knife_start": [
+    6.9848,
+    3.1067
+   ],
+   "fork_end": [
+    6.8708,
+    2.9038
+   ],
+   "knife_end": [
+    7.1189,
+    2.9163
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5107.2,
+    5131.4
+   ]
+  },
+  {
+   "episode": 164,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0315,
+    3.0349
+   ],
+   "knife_start": [
+    6.9088,
+    3.1321
+   ],
+   "fork_end": [
+    6.8741,
+    2.9038
+   ],
+   "knife_end": [
+    7.1254,
+    2.9185
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2801.1,
+    5187.7
+   ]
+  },
+  {
+   "episode": 165,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0281,
+    3.0768
+   ],
+   "knife_start": [
+    6.9462,
+    3.0958
+   ],
+   "fork_end": [
+    6.8615,
+    2.9009
+   ],
+   "knife_end": [
+    7.1269,
+    2.9164
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6257.5,
+    3221.2
+   ]
+  },
+  {
+   "episode": 166,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.011,
+    3.032
+   ],
+   "knife_start": [
+    6.9624,
+    3.1107
+   ],
+   "fork_end": [
+    6.8738,
+    2.9023
+   ],
+   "knife_end": [
+    7.125,
+    2.916
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3949.1,
+    6218.7
+   ]
+  },
+  {
+   "episode": 167,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0756,
+    3.106
+   ],
+   "knife_start": [
+    6.8998,
+    3.1617
+   ],
+   "fork_end": [
+    6.8788,
+    2.9095
+   ],
+   "knife_end": [
+    7.138,
+    2.911
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6476.2,
+    3620.9
+   ]
+  },
+  {
+   "episode": 168,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.1034,
+    3.0394
+   ],
+   "knife_start": [
+    6.9076,
+    3.1708
+   ],
+   "fork_end": [
+    6.8726,
+    2.9062
+   ],
+   "knife_end": [
+    7.1359,
+    2.9197
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3669.6,
+    3001.7
+   ]
+  },
+  {
+   "episode": 169,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0609,
+    3.0955
+   ],
+   "knife_start": [
+    6.9486,
+    3.1184
+   ],
+   "fork_end": [
+    6.8905,
+    2.9127
+   ],
+   "knife_end": [
+    7.1234,
+    2.9153
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4153.2,
+    3982.4
+   ]
+  },
+  {
+   "episode": 170,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0189,
+    3.037
+   ],
+   "knife_start": [
+    6.9278,
+    3.1686
+   ],
+   "fork_end": [
+    6.8685,
+    2.905
+   ],
+   "knife_end": [
+    7.1321,
+    2.9179
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5825.7,
+    3709.4
+   ]
+  },
+  {
+   "episode": 171,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.01,
+    3.076
+   ],
+   "knife_start": [
+    6.9804,
+    3.1973
+   ],
+   "fork_end": [
+    6.9046,
+    2.9058
+   ],
+   "knife_end": [
+    7.1429,
+    2.9253
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2569.6,
+    4812.8
+   ]
+  },
+  {
+   "episode": 172,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0858,
+    3.0067
+   ],
+   "knife_start": [
+    7.0098,
+    3.169
+   ],
+   "fork_end": [
+    6.871,
+    2.9074
+   ],
+   "knife_end": [
+    7.1329,
+    2.9231
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5986.8,
+    3095.7
+   ]
+  },
+  {
+   "episode": 173,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0572,
+    3.0654
+   ],
+   "knife_start": [
+    6.8916,
+    3.1723
+   ],
+   "fork_end": [
+    6.9009,
+    2.9024
+   ],
+   "knife_end": [
+    7.1377,
+    2.9162
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4396.7,
+    4828.8
+   ]
+  },
+  {
+   "episode": 174,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0392,
+    3.0273
+   ],
+   "knife_start": [
+    7.0005,
+    3.1786
+   ],
+   "fork_end": [
+    6.8431,
+    2.9096
+   ],
+   "knife_end": [
+    7.1134,
+    2.9187
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6276.4,
+    6428.2
+   ]
+  },
+  {
+   "episode": 175,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.071,
+    3.1027
+   ],
+   "knife_start": [
+    6.9544,
+    3.0943
+   ],
+   "fork_end": [
+    6.9006,
+    2.9101
+   ],
+   "knife_end": [
+    7.1257,
+    2.916
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6832.4,
+    2951.2
+   ]
+  },
+  {
+   "episode": 176,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.081,
+    3.0713
+   ],
+   "knife_start": [
+    6.8928,
+    3.1438
+   ],
+   "fork_end": [
+    6.8697,
+    2.9101
+   ],
+   "knife_end": [
+    7.1191,
+    2.8757
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5144.9,
+    4689.6
+   ]
+  },
+  {
+   "episode": 177,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0397,
+    3.0587
+   ],
+   "knife_start": [
+    6.9565,
+    3.1142
+   ],
+   "fork_end": [
+    6.8636,
+    2.8985
+   ],
+   "knife_end": [
+    7.1179,
+    2.9158
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3799.7,
+    4932.7
+   ]
+  },
+  {
+   "episode": 178,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    6.9996,
+    3.0688
+   ],
+   "knife_start": [
+    6.9593,
+    3.1678
+   ],
+   "fork_end": [
+    6.8759,
+    2.9007
+   ],
+   "knife_end": [
+    7.1252,
+    2.9167
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3153.2,
+    4362.4
+   ]
+  },
+  {
+   "episode": 179,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.1088,
+    3.08
+   ],
+   "knife_start": [
+    6.9192,
+    3.1066
+   ],
+   "fork_end": [
+    6.8838,
+    2.9093
+   ],
+   "knife_end": [
+    7.1126,
+    2.9095
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6718.3,
+    3983.8
+   ]
+  },
+  {
+   "episode": 180,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.07,
+    3.0629
+   ],
+   "knife_start": [
+    6.9045,
+    3.1626
+   ],
+   "fork_end": [
+    6.8726,
+    2.9083
+   ],
+   "knife_end": [
+    7.1336,
+    2.9171
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5364.5,
+    5059.2
+   ]
+  },
+  {
+   "episode": 181,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0396,
+    3.0787
+   ],
+   "knife_start": [
+    6.954,
+    3.1301
+   ],
+   "fork_end": [
+    6.8678,
+    2.9114
+   ],
+   "knife_end": [
+    7.1251,
+    2.9174
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3165.8,
+    6367.0
+   ]
+  },
+  {
+   "episode": 182,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0304,
+    3.0367
+   ],
+   "knife_start": [
+    6.968,
+    3.1528
+   ],
+   "fork_end": [
+    6.8713,
+    2.9058
+   ],
+   "knife_end": [
+    7.1229,
+    2.9179
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3046.5,
+    3399.5
+   ]
+  },
+  {
+   "episode": 183,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0315,
+    3.1086
+   ],
+   "knife_start": [
+    6.9338,
+    3.1146
+   ],
+   "fork_end": [
+    6.8736,
+    2.9094
+   ],
+   "knife_end": [
+    7.1226,
+    2.9164
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2546.3,
+    4354.6
+   ]
+  },
+  {
+   "episode": 184,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0463,
+    3.0361
+   ],
+   "knife_start": [
+    6.9599,
+    3.1247
+   ],
+   "fork_end": [
+    6.8712,
+    2.9014
+   ],
+   "knife_end": [
+    7.1238,
+    2.92
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3941.1,
+    3441.6
+   ]
+  },
+  {
+   "episode": 185,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0634,
+    3.0716
+   ],
+   "knife_start": [
+    6.8979,
+    3.1427
+   ],
+   "fork_end": [
+    6.8857,
+    2.9119
+   ],
+   "knife_end": [
+    7.1309,
+    2.9199
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4147.2,
+    6066.1
+   ]
+  },
+  {
+   "episode": 186,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    6.9897,
+    3.0329
+   ],
+   "knife_start": [
+    6.9816,
+    3.118
+   ],
+   "fork_end": [
+    6.8865,
+    2.9007
+   ],
+   "knife_end": [
+    7.1254,
+    2.9182
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6524.6,
+    4632.3
+   ]
+  },
+  {
+   "episode": 187,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0538,
+    3.0842
+   ],
+   "knife_start": [
+    6.9011,
+    3.1594
+   ],
+   "fork_end": [
+    6.8941,
+    2.9144
+   ],
+   "knife_end": [
+    7.1595,
+    2.903
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7558.7,
+    4314.3
+   ]
+  },
+  {
+   "episode": 188,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0177,
+    3.0214
+   ],
+   "knife_start": [
+    6.9121,
+    3.1946
+   ],
+   "fork_end": [
+    6.8731,
+    2.9052
+   ],
+   "knife_end": [
+    7.1537,
+    2.9196
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4956.3,
+    5000.6
+   ]
+  },
+  {
+   "episode": 189,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0351,
+    3.0568
+   ],
+   "knife_start": [
+    6.9224,
+    3.1854
+   ],
+   "fork_end": [
+    6.8707,
+    2.9043
+   ],
+   "knife_end": [
+    7.1414,
+    2.9201
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7519.1,
+    3289.1
+   ]
+  },
+  {
+   "episode": 190,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.1087,
+    3.0352
+   ],
+   "knife_start": [
+    6.9118,
+    3.1684
+   ],
+   "fork_end": [
+    6.8731,
+    2.9052
+   ],
+   "knife_end": [
+    7.1474,
+    2.9183
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2431.7,
+    4854.6
+   ]
+  },
+  {
+   "episode": 191,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0241,
+    3.0162
+   ],
+   "knife_start": [
+    6.9966,
+    3.1996
+   ],
+   "fork_end": [
+    6.871,
+    2.9058
+   ],
+   "knife_end": [
+    7.1283,
+    2.9187
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4766.8,
+    6575.0
+   ]
+  },
+  {
+   "episode": 192,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0897,
+    3.0907
+   ],
+   "knife_start": [
+    6.949,
+    3.1466
+   ],
+   "fork_end": [
+    6.8521,
+    2.9043
+   ],
+   "knife_end": [
+    7.1292,
+    2.9164
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4790.8,
+    5652.3
+   ]
+  },
+  {
+   "episode": 193,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": false,
+   "fork_start": [
+    6.9983,
+    3.0686
+   ],
+   "knife_start": [
+    6.8926,
+    3.1837
+   ],
+   "fork_end": [
+    6.8755,
+    2.903
+   ],
+   "knife_end": [
+    7.1498,
+    2.9167
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8172.2,
+    3497.7
+   ]
+  },
+  {
+   "episode": 194,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0189,
+    3.0938
+   ],
+   "knife_start": [
+    6.9921,
+    3.1881
+   ],
+   "fork_end": [
+    6.8843,
+    2.9119
+   ],
+   "knife_end": [
+    7.123,
+    2.9208
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6893.3,
+    3482.2
+   ]
+  },
+  {
+   "episode": 195,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0087,
+    3.0304
+   ],
+   "knife_start": [
+    6.9832,
+    3.1422
+   ],
+   "fork_end": [
+    6.9631,
+    2.9337
+   ],
+   "knife_end": [
+    7.1903,
+    2.9495
+   ],
+   "fork_ok": false,
+   "knife_ok": false,
+   "light": [
+    4310.8,
+    6039.2
+   ]
+  },
+  {
+   "episode": 196,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.01,
+    3.0681
+   ],
+   "knife_start": [
+    6.9847,
+    3.1711
+   ],
+   "fork_end": [
+    6.8898,
+    2.8674
+   ],
+   "knife_end": [
+    7.1077,
+    2.8904
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7152.2,
+    3231.1
+   ]
+  },
+  {
+   "episode": 197,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    6.9996,
+    3.0057
+   ],
+   "knife_start": [
+    6.9958,
+    3.1689
+   ],
+   "fork_end": [
+    6.8637,
+    2.8983
+   ],
+   "knife_end": [
+    7.1177,
+    2.9165
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3043.3,
+    6089.2
+   ]
+  },
+  {
+   "episode": 198,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0134,
+    3.0274
+   ],
+   "knife_start": [
+    6.9889,
+    3.109
+   ],
+   "fork_end": [
+    6.8874,
+    2.9034
+   ],
+   "knife_end": [
+    7.1238,
+    2.9159
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6811.9,
+    3570.1
+   ]
+  },
+  {
+   "episode": 199,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0181,
+    3.0249
+   ],
+   "knife_start": [
+    6.9891,
+    3.1401
+   ],
+   "fork_end": [
+    6.887,
+    2.9068
+   ],
+   "knife_end": [
+    7.1237,
+    2.9182
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4054.4,
+    3261.0
+   ]
+  },
+  {
+   "episode": 200,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0174,
+    3.0072
+   ],
+   "knife_start": [
+    6.9846,
+    3.1381
+   ],
+   "fork_end": [
+    6.877,
+    2.9047
+   ],
+   "knife_end": [
+    7.1239,
+    2.9173
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6943.2,
+    3427.0
+   ]
+  },
+  {
+   "episode": 201,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0004,
+    3.0682
+   ],
+   "knife_start": [
+    6.9819,
+    3.1743
+   ],
+   "fork_end": [
+    6.8883,
+    2.9032
+   ],
+   "knife_end": [
+    7.1216,
+    2.9202
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3530.6,
+    2935.3
+   ]
+  },
+  {
+   "episode": 202,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0133,
+    3.0025
+   ],
+   "knife_start": [
+    6.9839,
+    3.1802
+   ],
+   "fork_end": [
+    6.8929,
+    2.9017
+   ],
+   "knife_end": [
+    7.1232,
+    2.9182
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2038.9,
+    5138.5
+   ]
+  },
+  {
+   "episode": 203,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0038,
+    3.0083
+   ],
+   "knife_start": [
+    6.9891,
+    3.1895
+   ],
+   "fork_end": [
+    6.8701,
+    2.9011
+   ],
+   "knife_end": [
+    7.1284,
+    2.9188
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4550.8,
+    5835.6
+   ]
+  },
+  {
+   "episode": 204,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0057,
+    3.0633
+   ],
+   "knife_start": [
+    6.9871,
+    3.1659
+   ],
+   "fork_end": [
+    6.8861,
+    2.9003
+   ],
+   "knife_end": [
+    7.124,
+    2.9103
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3534.8,
+    4692.7
+   ]
+  },
+  {
+   "episode": 205,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0117,
+    3.0806
+   ],
+   "knife_start": [
+    6.9956,
+    3.1635
+   ],
+   "fork_end": [
+    6.8954,
+    2.9079
+   ],
+   "knife_end": [
+    7.1154,
+    2.9188
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7414.7,
+    4649.8
+   ]
+  },
+  {
+   "episode": 206,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.003,
+    3.0161
+   ],
+   "knife_start": [
+    6.9951,
+    3.109
+   ],
+   "fork_end": [
+    6.8877,
+    2.9073
+   ],
+   "knife_end": [
+    7.1238,
+    2.9203
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2328.3,
+    3227.4
+   ]
+  },
+  {
+   "episode": 207,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.011,
+    3.0103
+   ],
+   "knife_start": [
+    6.989,
+    3.1786
+   ],
+   "fork_end": [
+    6.8845,
+    2.9038
+   ],
+   "knife_end": [
+    7.1211,
+    2.9208
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4490.0,
+    4962.1
+   ]
+  },
+  {
+   "episode": 208,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0193,
+    3.0673
+   ],
+   "knife_start": [
+    6.9804,
+    3.156
+   ],
+   "fork_end": [
+    6.8643,
+    2.9031
+   ],
+   "knife_end": [
+    7.1226,
+    2.9166
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4232.8,
+    4680.2
+   ]
+  },
+  {
+   "episode": 209,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0096,
+    3.0108
+   ],
+   "knife_start": [
+    6.9805,
+    3.1914
+   ],
+   "fork_end": [
+    6.8727,
+    2.9031
+   ],
+   "knife_end": [
+    7.129,
+    2.918
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7011.9,
+    3207.8
+   ]
+  },
+  {
+   "episode": 210,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0016,
+    3.0179
+   ],
+   "knife_start": [
+    6.989,
+    3.1348
+   ],
+   "fork_end": [
+    6.8883,
+    2.8986
+   ],
+   "knife_end": [
+    7.1226,
+    2.9201
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4962.3,
+    3466.7
+   ]
+  },
+  {
+   "episode": 211,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0125,
+    3.036
+   ],
+   "knife_start": [
+    6.9875,
+    3.1377
+   ],
+   "fork_end": [
+    6.8733,
+    2.9103
+   ],
+   "knife_end": [
+    7.1229,
+    2.9187
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4254.7,
+    3753.1
+   ]
+  },
+  {
+   "episode": 212,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0086,
+    3.0115
+   ],
+   "knife_start": [
+    6.9897,
+    3.1375
+   ],
+   "fork_end": [
+    6.8845,
+    2.9051
+   ],
+   "knife_end": [
+    7.1204,
+    2.9169
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6495.1,
+    3857.1
+   ]
+  },
+  {
+   "episode": 213,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.023,
+    3.0703
+   ],
+   "knife_start": [
+    6.9994,
+    3.1524
+   ],
+   "fork_end": [
+    6.8855,
+    2.9038
+   ],
+   "knife_end": [
+    7.1113,
+    2.9152
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7330.3,
+    2869.0
+   ]
+  },
+  {
+   "episode": 214,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0176,
+    3.0469
+   ],
+   "knife_start": [
+    6.9923,
+    3.1231
+   ],
+   "fork_end": [
+    6.9094,
+    2.9038
+   ],
+   "knife_end": [
+    7.1141,
+    2.915
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2252.5,
+    2972.5
+   ]
+  },
+  {
+   "episode": 215,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0123,
+    3.0614
+   ],
+   "knife_start": [
+    6.9864,
+    3.1629
+   ],
+   "fork_end": [
+    6.8765,
+    2.9095
+   ],
+   "knife_end": [
+    7.122,
+    2.9165
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3433.8,
+    2940.4
+   ]
+  },
+  {
+   "episode": 216,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0159,
+    3.0353
+   ],
+   "knife_start": [
+    6.9903,
+    3.1483
+   ],
+   "fork_end": [
+    6.8727,
+    2.9017
+   ],
+   "knife_end": [
+    7.1226,
+    2.9176
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7871.8,
+    3932.1
+   ]
+  },
+  {
+   "episode": 217,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0153,
+    3.0989
+   ],
+   "knife_start": [
+    6.8983,
+    3.1066
+   ],
+   "fork_end": [
+    6.8794,
+    2.9122
+   ],
+   "knife_end": [
+    7.1233,
+    2.9156
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4492.7,
+    5358.8
+   ]
+  },
+  {
+   "episode": 218,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0061,
+    3.0785
+   ],
+   "knife_start": [
+    6.9753,
+    3.199
+   ],
+   "fork_end": [
+    6.88,
+    2.8701
+   ],
+   "knife_end": [
+    7.1277,
+    2.8981
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5451.5,
+    5702.7
+   ]
+  },
+  {
+   "episode": 219,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0242,
+    3.0902
+   ],
+   "knife_start": [
+    6.9137,
+    3.1258
+   ],
+   "fork_end": [
+    6.8931,
+    2.9082
+   ],
+   "knife_end": [
+    7.1323,
+    2.9158
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3929.1,
+    4765.5
+   ]
+  },
+  {
+   "episode": 220,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0026,
+    3.0865
+   ],
+   "knife_start": [
+    6.9478,
+    3.1828
+   ],
+   "fork_end": [
+    6.8619,
+    2.9006
+   ],
+   "knife_end": [
+    7.1323,
+    2.9228
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2053.4,
+    6708.6
+   ]
+  },
+  {
+   "episode": 221,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0065,
+    3.078
+   ],
+   "knife_start": [
+    6.9269,
+    3.1363
+   ],
+   "fork_end": [
+    6.875,
+    2.903
+   ],
+   "knife_end": [
+    7.1247,
+    2.9178
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5571.1,
+    2967.4
+   ]
+  },
+  {
+   "episode": 222,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0092,
+    3.0751
+   ],
+   "knife_start": [
+    6.9415,
+    3.1833
+   ],
+   "fork_end": [
+    6.8727,
+    2.907
+   ],
+   "knife_end": [
+    7.1383,
+    2.918
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2227.9,
+    5937.9
+   ]
+  },
+  {
+   "episode": 223,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0022,
+    3.0993
+   ],
+   "knife_start": [
+    6.9448,
+    3.1821
+   ],
+   "fork_end": [
+    6.8674,
+    2.9091
+   ],
+   "knife_end": [
+    7.1297,
+    2.917
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2249.2,
+    4512.0
+   ]
+  },
+  {
+   "episode": 224,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0173,
+    3.0801
+   ],
+   "knife_start": [
+    6.9677,
+    3.1778
+   ],
+   "fork_end": [
+    6.8566,
+    2.9039
+   ],
+   "knife_end": [
+    7.1265,
+    2.9192
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2201.7,
+    6721.9
+   ]
+  },
+  {
+   "episode": 225,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0049,
+    3.0067
+   ],
+   "knife_start": [
+    7.0091,
+    3.1309
+   ],
+   "fork_end": [
+    6.87,
+    2.9024
+   ],
+   "knife_end": [
+    7.1274,
+    2.921
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2250.0,
+    4393.1
+   ]
+  },
+  {
+   "episode": 226,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    6.9978,
+    3.023
+   ],
+   "knife_start": [
+    6.9791,
+    3.1116
+   ],
+   "fork_end": [
+    6.8906,
+    2.8994
+   ],
+   "knife_end": [
+    7.1163,
+    2.9146
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3537.1,
+    6405.2
+   ]
+  },
+  {
+   "episode": 227,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0014,
+    3.0026
+   ],
+   "knife_start": [
+    7.0051,
+    3.1273
+   ],
+   "fork_end": [
+    6.8872,
+    2.9104
+   ],
+   "knife_end": [
+    7.1155,
+    2.913
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6113.1,
+    5572.9
+   ]
+  },
+  {
+   "episode": 228,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.012,
+    3.0029
+   ],
+   "knife_start": [
+    6.9146,
+    3.1915
+   ],
+   "fork_end": [
+    6.8711,
+    2.9044
+   ],
+   "knife_end": [
+    7.135,
+    2.9213
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5862.6,
+    5528.0
+   ]
+  },
+  {
+   "episode": 229,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.018,
+    3.0252
+   ],
+   "knife_start": [
+    6.9049,
+    3.147
+   ],
+   "fork_end": [
+    6.8984,
+    2.901
+   ],
+   "knife_end": [
+    7.1371,
+    2.9164
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4490.2,
+    6424.8
+   ]
+  },
+  {
+   "episode": 230,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0071,
+    3.0222
+   ],
+   "knife_start": [
+    6.9061,
+    3.1472
+   ],
+   "fork_end": [
+    6.8843,
+    2.904
+   ],
+   "knife_end": [
+    7.1322,
+    2.9169
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5789.1,
+    5686.4
+   ]
+  },
+  {
+   "episode": 231,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": false,
+   "fork_start": [
+    6.9999,
+    3.0019
+   ],
+   "knife_start": [
+    7.005,
+    3.1992
+   ],
+   "fork_end": [
+    6.8737,
+    2.9063
+   ],
+   "knife_end": [
+    7.1257,
+    2.9227
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6723.2,
+    5236.1
+   ]
+  },
+  {
+   "episode": 232,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0223,
+    3.005
+   ],
+   "knife_start": [
+    6.9385,
+    3.1134
+   ],
+   "fork_end": [
+    6.8871,
+    2.9034
+   ],
+   "knife_end": [
+    7.1076,
+    2.9067
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3002.7,
+    3177.3
+   ]
+  },
+  {
+   "episode": 233,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0055,
+    3.018
+   ],
+   "knife_start": [
+    6.9127,
+    3.1257
+   ],
+   "fork_end": [
+    6.8737,
+    2.9088
+   ],
+   "knife_end": [
+    7.1257,
+    2.916
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5879.5,
+    5578.7
+   ]
+  },
+  {
+   "episode": 234,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0095,
+    3.0215
+   ],
+   "knife_start": [
+    6.9852,
+    3.1309
+   ],
+   "fork_end": [
+    6.8624,
+    2.886
+   ],
+   "knife_end": [
+    7.0937,
+    2.9027
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2199.5,
+    4034.1
+   ]
+  },
+  {
+   "episode": 235,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0849,
+    3.0391
+   ],
+   "knife_start": [
+    6.9256,
+    3.1992
+   ],
+   "fork_end": [
+    6.9015,
+    2.9094
+   ],
+   "knife_end": [
+    7.1504,
+    2.9189
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2336.9,
+    6242.8
+   ]
+  },
+  {
+   "episode": 236,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0896,
+    3.0384
+   ],
+   "knife_start": [
+    7.0005,
+    3.1796
+   ],
+   "fork_end": [
+    6.8722,
+    2.9053
+   ],
+   "knife_end": [
+    7.1274,
+    2.9207
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6485.0,
+    5935.8
+   ]
+  },
+  {
+   "episode": 237,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0906,
+    3.0469
+   ],
+   "knife_start": [
+    6.9173,
+    3.1396
+   ],
+   "fork_end": [
+    6.8665,
+    2.904
+   ],
+   "knife_end": [
+    7.1291,
+    2.9152
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7573.1,
+    4943.8
+   ]
+  },
+  {
+   "episode": 238,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": false,
+   "fork_start": [
+    7.0936,
+    3.0374
+   ],
+   "knife_start": [
+    7.0042,
+    3.1142
+   ],
+   "fork_end": [
+    6.8728,
+    2.9045
+   ],
+   "knife_end": [
+    7.1365,
+    2.9166
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8085.5,
+    6631.9
+   ]
+  },
+  {
+   "episode": 239,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0754,
+    3.0456
+   ],
+   "knife_start": [
+    6.9292,
+    3.1775
+   ],
+   "fork_end": [
+    6.8658,
+    2.9065
+   ],
+   "knife_end": [
+    7.1364,
+    2.9164
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8305.7,
+    4871.6
+   ]
+  },
+  {
+   "episode": 240,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0851,
+    3.0472
+   ],
+   "knife_start": [
+    6.9668,
+    3.1492
+   ],
+   "fork_end": [
+    6.8754,
+    2.9044
+   ],
+   "knife_end": [
+    7.1254,
+    2.9179
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7039.2,
+    2986.9
+   ]
+  },
+  {
+   "episode": 241,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.084,
+    3.0398
+   ],
+   "knife_start": [
+    6.9772,
+    3.159
+   ],
+   "fork_end": [
+    6.8616,
+    2.9066
+   ],
+   "knife_end": [
+    7.1404,
+    2.9198
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5591.7,
+    4790.8
+   ]
+  },
+  {
+   "episode": 242,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0907,
+    3.0435
+   ],
+   "knife_start": [
+    6.914,
+    3.1349
+   ],
+   "fork_end": [
+    6.8686,
+    2.9095
+   ],
+   "knife_end": [
+    7.1386,
+    2.9214
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4191.5,
+    3593.5
+   ]
+  },
+  {
+   "episode": 243,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0994,
+    3.0326
+   ],
+   "knife_start": [
+    6.9853,
+    3.1003
+   ],
+   "fork_end": [
+    6.8954,
+    2.9057
+   ],
+   "knife_end": [
+    7.1248,
+    2.9167
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7321.6,
+    6254.7
+   ]
+  },
+  {
+   "episode": 244,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0838,
+    3.0281
+   ],
+   "knife_start": [
+    6.9896,
+    3.1041
+   ],
+   "fork_end": [
+    6.8664,
+    2.9097
+   ],
+   "knife_end": [
+    7.1262,
+    2.9148
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3527.6,
+    6052.3
+   ]
+  },
+  {
+   "episode": 245,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0979,
+    3.1004
+   ],
+   "knife_start": [
+    6.9892,
+    3.1012
+   ],
+   "fork_end": [
+    6.8654,
+    2.9103
+   ],
+   "knife_end": [
+    7.1251,
+    2.9122
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7226.1,
+    6731.3
+   ]
+  },
+  {
+   "episode": 246,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.081,
+    3.0942
+   ],
+   "knife_start": [
+    6.9779,
+    3.1171
+   ],
+   "fork_end": [
+    6.8802,
+    2.9098
+   ],
+   "knife_end": [
+    7.1264,
+    2.9157
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5587.1,
+    4561.1
+   ]
+  },
+  {
+   "episode": 247,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0559,
+    3.0604
+   ],
+   "knife_start": [
+    6.9802,
+    3.1205
+   ],
+   "fork_end": [
+    6.8918,
+    2.9111
+   ],
+   "knife_end": [
+    7.1261,
+    2.9193
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2819.9,
+    3346.2
+   ]
+  },
+  {
+   "episode": 248,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0993,
+    3.0973
+   ],
+   "knife_start": [
+    6.9867,
+    3.109
+   ],
+   "fork_end": [
+    6.853,
+    2.9105
+   ],
+   "knife_end": [
+    7.1264,
+    2.9099
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4963.0,
+    4780.6
+   ]
+  },
+  {
+   "episode": 249,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0777,
+    3.0084
+   ],
+   "knife_start": [
+    6.9916,
+    3.1246
+   ],
+   "fork_end": [
+    6.8872,
+    2.9113
+   ],
+   "knife_end": [
+    7.1171,
+    2.9152
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8283.1,
+    4925.1
+   ]
+  },
+  {
+   "episode": 250,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0166,
+    3.0265
+   ],
+   "knife_start": [
+    6.9841,
+    3.1048
+   ],
+   "fork_end": [
+    6.8659,
+    2.9089
+   ],
+   "knife_end": [
+    7.1231,
+    2.9182
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3631.5,
+    4357.6
+   ]
+  },
+  {
+   "episode": 251,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0303,
+    3.0259
+   ],
+   "knife_start": [
+    6.9897,
+    3.1154
+   ],
+   "fork_end": [
+    6.874,
+    2.9079
+   ],
+   "knife_end": [
+    7.1249,
+    2.9174
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2030.5,
+    5098.8
+   ]
+  },
+  {
+   "episode": 252,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0712,
+    3.006
+   ],
+   "knife_start": [
+    6.9816,
+    3.1052
+   ],
+   "fork_end": [
+    6.8675,
+    2.9086
+   ],
+   "knife_end": [
+    7.1286,
+    2.9169
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4338.2,
+    4815.2
+   ]
+  },
+  {
+   "episode": 253,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0775,
+    3.0924
+   ],
+   "knife_start": [
+    6.9823,
+    3.1201
+   ],
+   "fork_end": [
+    6.8763,
+    2.9077
+   ],
+   "knife_end": [
+    7.1142,
+    2.9124
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2337.9,
+    3484.1
+   ]
+  },
+  {
+   "episode": 254,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0966,
+    3.0937
+   ],
+   "knife_start": [
+    6.9863,
+    3.1125
+   ],
+   "fork_end": [
+    6.8825,
+    2.9183
+   ],
+   "knife_end": [
+    7.1182,
+    2.9081
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    5862.3,
+    3207.1
+   ]
+  },
+  {
+   "episode": 255,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.037,
+    3.0776
+   ],
+   "knife_start": [
+    6.9575,
+    3.1264
+   ],
+   "fork_end": [
+    6.8865,
+    2.9109
+   ],
+   "knife_end": [
+    7.1236,
+    2.9201
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6785.5,
+    5479.7
+   ]
+  },
+  {
+   "episode": 256,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.036,
+    3.1082
+   ],
+   "knife_start": [
+    6.9622,
+    3.1419
+   ],
+   "fork_end": [
+    6.8884,
+    2.9125
+   ],
+   "knife_end": [
+    7.1172,
+    2.9218
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6708.5,
+    5043.9
+   ]
+  },
+  {
+   "episode": 257,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.057,
+    3.0632
+   ],
+   "knife_start": [
+    6.9519,
+    3.1482
+   ],
+   "fork_end": [
+    6.8851,
+    2.9114
+   ],
+   "knife_end": [
+    7.115,
+    2.9177
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    8139.8,
+    3620.6
+   ]
+  },
+  {
+   "episode": 258,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.1029,
+    3.0916
+   ],
+   "knife_start": [
+    6.9542,
+    3.1307
+   ],
+   "fork_end": [
+    6.8713,
+    2.9108
+   ],
+   "knife_end": [
+    7.1214,
+    2.9079
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3359.9,
+    3872.2
+   ]
+  },
+  {
+   "episode": 259,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0355,
+    3.0381
+   ],
+   "knife_start": [
+    6.9661,
+    3.14
+   ],
+   "fork_end": [
+    6.8722,
+    2.9071
+   ],
+   "knife_end": [
+    7.1197,
+    2.9208
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7564.2,
+    5574.2
+   ]
+  },
+  {
+   "episode": 260,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.052,
+    3.0585
+   ],
+   "knife_start": [
+    6.9541,
+    3.1493
+   ],
+   "fork_end": [
+    6.8699,
+    2.9055
+   ],
+   "knife_end": [
+    7.1199,
+    2.9199
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4094.6,
+    3747.9
+   ]
+  },
+  {
+   "episode": 261,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0834,
+    3.012
+   ],
+   "knife_start": [
+    6.9537,
+    3.1344
+   ],
+   "fork_end": [
+    6.8706,
+    2.9073
+   ],
+   "knife_end": [
+    7.1309,
+    2.9184
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7718.3,
+    5929.2
+   ]
+  },
+  {
+   "episode": 262,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0133,
+    3.0894
+   ],
+   "knife_start": [
+    6.9727,
+    3.1772
+   ],
+   "fork_end": [
+    6.8732,
+    2.9116
+   ],
+   "knife_end": [
+    7.1222,
+    2.9213
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2701.2,
+    5758.5
+   ]
+  },
+  {
+   "episode": 263,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0913,
+    3.0343
+   ],
+   "knife_start": [
+    6.9713,
+    3.1981
+   ],
+   "fork_end": [
+    6.8682,
+    2.9052
+   ],
+   "knife_end": [
+    7.1403,
+    2.9176
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7831.1,
+    6573.7
+   ]
+  },
+  {
+   "episode": 264,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0494,
+    3.0473
+   ],
+   "knife_start": [
+    6.9567,
+    3.1838
+   ],
+   "fork_end": [
+    6.8633,
+    2.9045
+   ],
+   "knife_end": [
+    7.131,
+    2.9169
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7365.1,
+    6279.7
+   ]
+  },
+  {
+   "episode": 265,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.038,
+    3.0971
+   ],
+   "knife_start": [
+    6.9707,
+    3.1899
+   ],
+   "fork_end": [
+    6.8808,
+    2.9052
+   ],
+   "knife_end": [
+    7.1317,
+    2.9201
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3181.7,
+    2953.7
+   ]
+  },
+  {
+   "episode": 266,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0334,
+    3.026
+   ],
+   "knife_start": [
+    6.9547,
+    3.1766
+   ],
+   "fork_end": [
+    6.8683,
+    2.9026
+   ],
+   "knife_end": [
+    7.1295,
+    2.9188
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    6265.0,
+    5172.0
+   ]
+  },
+  {
+   "episode": 267,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0861,
+    3.0224
+   ],
+   "knife_start": [
+    6.9646,
+    3.1776
+   ],
+   "fork_end": [
+    6.8768,
+    2.9083
+   ],
+   "knife_end": [
+    7.1254,
+    2.9213
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    4051.0,
+    4129.5
+   ]
+  },
+  {
+   "episode": 268,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.067,
+    3.0775
+   ],
+   "knife_start": [
+    6.9719,
+    3.1825
+   ],
+   "fork_end": [
+    6.8909,
+    2.9123
+   ],
+   "knife_end": [
+    7.128,
+    2.919
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    2197.2,
+    5651.0
+   ]
+  },
+  {
+   "episode": 269,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0624,
+    3.1044
+   ],
+   "knife_start": [
+    6.9518,
+    3.1982
+   ],
+   "fork_end": [
+    6.8848,
+    2.9095
+   ],
+   "knife_end": [
+    7.1409,
+    2.9184
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3316.8,
+    4231.3
+   ]
+  },
+  {
+   "episode": 270,
+   "frames": 1445,
+   "fork_start_in_area": true,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0083,
+    3.081
+   ],
+   "knife_start": [
+    6.9647,
+    3.1763
+   ],
+   "fork_end": [
+    6.8776,
+    2.906
+   ],
+   "knife_end": [
+    7.1286,
+    2.9185
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    7935.0,
+    3439.9
+   ]
+  },
+  {
+   "episode": 271,
+   "frames": 1445,
+   "fork_start_in_area": false,
+   "knife_start_in_area": true,
+   "fork_start": [
+    7.0212,
+    3.1085
+   ],
+   "knife_start": [
+    6.9579,
+    3.1867
+   ],
+   "fork_end": [
+    6.9073,
+    2.9051
+   ],
+   "knife_end": [
+    7.1224,
+    2.9164
+   ],
+   "fork_ok": true,
+   "knife_ok": true,
+   "light": [
+    3876.9,
+    4187.1
+   ]
+  }
+ ],
+ "lighting_grid": [
+  [
+   27,
+   20,
+   23
+  ],
+  [
+   25,
+   17,
+   25
+  ],
+  [
+   25,
+   17,
+   15
+  ]
+ ]
+}

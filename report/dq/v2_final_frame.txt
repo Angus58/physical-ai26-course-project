@@ -1,0 +1,8 @@
+episodes: 272; frame counts: [1445]
+start inside eval area: fork 225/272, knife 225/272, both 190/272
+last frame meets eval success: 271/272 (fork 271, knife 271)
+  episode 195: fork end [6.9631, 2.9337] ok=False, knife end [7.1903, 2.9495] ok=False
+lighting cells (rows: temperature low->high, cols: intensity low->high), 78 outside:
+   27  20  23
+   25  17  25
+   25  17  15

@@ -1,0 +1,15 @@
+same starts: max position diff 0.00e+00 m, max lighting diff 0.00e+00
+overall v1 37/50, v2 48/50
+v1 fail -> v2 success 12: [0, 11, 13, 14, 20, 21, 34, 36, 44, 46, 47, 49]
+v1 success -> v2 fail 1: [15]
+both fail 1: [45]
+McNemar exact p = 0.0034
+
+zone A (fork within 2 cm of v1 placed knife): runs [0, 10, 14, 20, 28, 49]; v1 2/6 -> v2 6/6; demos v1 44, v2 67
+zone B (start dx < 4 cm): runs [11, 21, 36]; v1 0/3 -> v2 3/3; demos v1 16, v2 40
+zone - (other): runs [1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]; v1 35/41 -> v2 39/41; demos v1 126, v2 165
+
+nearest demonstration (4-D fork xy + knife xy), median v1 1.74 cm, v2 1.59 cm
+  v1 failures: ep 0 2.6 -> 0.6 cm, ep 11 1.4 -> 0.9 cm, ep 13 2.0 -> 1.7 cm, ep 14 2.4 -> 1.1 cm, ep 20 1.8 -> 2.0 cm, ep 21 0.6 -> 2.1 cm, ep 34 1.3 -> 1.3 cm, ep 36 2.4 -> 2.4 cm, ep 44 0.9 -> 0.7 cm, ep 45 1.9 -> 2.0 cm, ep 46 2.0 -> 2.1 cm, ep 47 0.6 -> 1.4 cm, ep 49 2.0 -> 1.3 cm
+  v2 failures: ep 15 1.1 -> 2.1 cm, ep 45 1.9 -> 2.0 cm
+closest fork-knife x at start: ep 11 1.5 cm, ep 36 3.1 cm, ep 21 3.5 cm, ep 30 4.1 cm, ep 4 4.3 cm

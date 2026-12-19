@@ -1,0 +1,80 @@
+Uninstalled 1 package in 0.78ms
+Installed 1 package in 3ms
+Store   : stores/Cutlery_Arrangement_v2
+Spec    : object_pose  (/home/vicious/CV/physical-ai26-course-project/my_specs/object_pose.ttl)
+Episodes: 272
+
+[fork] x=7.000..7.100  y=3.000..3.100  covered 16/16 cells (>= 5 each)
+
+[knife] x=6.900..7.000  y=3.100..3.200  covered 16/16 cells (>= 5 each)
+
+WARNING   Episode 104: initial position of 'fork' at (7.102396, 3.074585) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v2]
+WARNING   Episode 107: initial position of 'fork' at (7.104772, 3.063692) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v2]
+WARNING   Episode 107: initial position of 'knife' at (6.899276, 3.135886) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v2]
+WARNING   Episode 108: initial position of 'knife' at (6.900841, 3.09165) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v2]
+WARNING   Episode 112: initial position of 'knife' at (7.009577, 3.132416) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v2]
+WARNING   Episode 116: initial position of 'knife' at (6.892881, 3.158615) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v2]
+WARNING   Episode 117: initial position of 'knife' at (6.894373, 3.114758) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v2]
+WARNING   Episode 119: initial position of 'knife' at (7.002285, 3.142458) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v2]
+WARNING   Episode 124: initial position of 'fork' at (7.100653, 3.08566) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v2]
+WARNING   Episode 124: initial position of 'knife' at (6.894086, 3.093401) is outside the required area; it does not count toward coverage  [Cutlery_Arrangement_v2]
+          ... and 84 more WARNING lines (all of them are in findings/*.ttl in the store)
+
+RESULT: coverage spec met
+
+Findings written to stores/Cutlery_Arrangement_v2/findings/
+Figures written to stores/Cutlery_Arrangement_v2/figures/ (2):
+  stores/Cutlery_Arrangement_v2/figures/object_pose__fork.png
+  stores/Cutlery_Arrangement_v2/figures/object_pose__knife.png
+
+================================================================================
+
+Uninstalled 1 package in 0.71ms
+Installed 1 package in 4ms
+Store   : stores/Cutlery_Arrangement_v2
+Spec    : image_augmentation  (/home/vicious/CV/physical-ai26-course-project/my_specs/image_augmentation.ttl)
+Episodes: 272
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K  covered 9/9 cells (>= 5 each)
+
+WARNING   Episode 0: light 'rect_light' at intensity 2436.497803, 4174.610352 K is outside the required ranges; it does not count toward coverage  [Cutlery_Arrangement_v2]
+WARNING   Episode 105: light 'rect_light' at intensity 6000.599609, 6508.501953 K is outside the required ranges; it does not count toward coverage  [Cutlery_Arrangement_v2]
+WARNING   Episode 108: light 'rect_light' at intensity 2281.787598, 4543.605469 K is outside the required ranges; it does not count toward coverage  [Cutlery_Arrangement_v2]
+WARNING   Episode 110: light 'rect_light' at intensity 2162.335449, 6472.353516 K is outside the required ranges; it does not count toward coverage  [Cutlery_Arrangement_v2]
+WARNING   Episode 119: light 'rect_light' at intensity 2072.253906, 3437.779541 K is outside the required ranges; it does not count toward coverage  [Cutlery_Arrangement_v2]
+WARNING   Episode 120: light 'rect_light' at intensity 6489.048828, 6705.063477 K is outside the required ranges; it does not count toward coverage  [Cutlery_Arrangement_v2]
+WARNING   Episode 122: light 'rect_light' at intensity 8044.818848, 5693.846191 K is outside the required ranges; it does not count toward coverage  [Cutlery_Arrangement_v2]
+WARNING   Episode 123: light 'rect_light' at intensity 8401.224609, 6388.069336 K is outside the required ranges; it does not count toward coverage  [Cutlery_Arrangement_v2]
+WARNING   Episode 127: light 'rect_light' at intensity 6667.484863, 6742.896973 K is outside the required ranges; it does not count toward coverage  [Cutlery_Arrangement_v2]
+WARNING   Episode 130: light 'rect_light' at intensity 4347.527832, 6677.404297 K is outside the required ranges; it does not count toward coverage  [Cutlery_Arrangement_v2]
+          ... and 68 more WARNING lines (all of them are in findings/*.ttl in the store)
+
+RESULT: coverage spec met
+
+Findings written to stores/Cutlery_Arrangement_v2/findings/
+Figures written to stores/Cutlery_Arrangement_v2/figures/ (1):
+  stores/Cutlery_Arrangement_v2/figures/image_augmentation__rect_light.png
+
+================================================================================
+
+Uninstalled 1 package in 0.76ms
+Installed 1 package in 4ms
+Store   : stores/Cutlery_Arrangement_v2
+Spec    : object_property  (/home/vicious/CV/physical-ai26-course-project/my_specs/object_property.ttl)
+Episodes: 272
+
+[fork] 2/2 references seen (episodes >= needed); color (1.87, 0.4, 1.88)
+  "fork" (name)                  144 / 20  
+  "pink object" (color)          128 / 20  
+
+[knife] 2/2 references seen (episodes >= needed); color (2, 0.4, 0)
+  "knife" (name)                 144 / 20  
+  "orange object" (color)        128 / 20  
+
+
+RESULT: coverage spec met
+
+Findings written to stores/Cutlery_Arrangement_v2/findings/
+
+================================================================================
+

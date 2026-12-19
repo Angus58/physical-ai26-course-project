@@ -1,61 +1,17 @@
 % 第 4 節 Experimental Results 的 Data Quality Analysis。中文需 XeLaTeX + xeCJK（見 data_quality_preview.tex）。
 % 需要 booktabs、graphicx、siunitx、amsmath；圖片路徑相對於 report/。附錄圖表在 data_quality_appendix.tex。
-% 暫用版：開頭的 v2 收資料任務是給組員 B 的工作清單，定稿時移到 v2 小節或刪除。
 \subsection{Data Quality Analysis}
 \label{sec:data-quality}
 
-預設收資料設定產生的 v0 完全落在評估分布之外；修正後的 v1 涵蓋全部光照條件與語言指稱，物體位置 32 格中 26 格達標。
-用 v1 訓練的 policy 在公開評估成功 37/50（74\,\%）；分布內外、與最近示範的距離、光照都無法把成敗分開。
-13 個失敗中 7 個來自兩種刀叉起點相近的配置，與逐幀檢查 v1 demonstration 時發現的刀叉互相帶起一致；另外 4 個連續沒夾起，資料無法解釋。
-v2 因此補收刀叉起點相近的配置，整批重收時再修正放置位置。v0、v1、v2 使用同一組 spec，結果可以直接比較。
+以預設蒐集設定取得的 v0 完全落在評估分布之外；修正後的 v1 在 Image Augmentations 與 Object Properties 兩個泛化軸達標，Object Poses 32 格中 26 格達標。
+v1 policy 在公開評估成功 37/50，分布內外的成功率沒有顯著差異；13 個失敗中 7 個來自兩種刀叉初始位置相近的配置，與逐幀檢查發現的刀叉連帶抬起一致。
+v2 據此重新蒐集全部資料：修正放置位置，並補充蒐集初始位置相近的配置與 v1 的未達標網格，三個泛化軸全部達標。三版使用同一組 spec，結果可以直接比較。
 
-\paragraph{v2 Data Collection Tasks}
-座標與 spec 相同（env-local，公尺）；沒列出的物體與光照維持 v1 設定（刀子 $x$ 6.89--7.01、$y$ 3.09--3.20，叉子 $x$ 6.99--7.11、$y$ 3.00--3.11，光源 2000--8500、\SIrange{2800}{6800}{K}，name/color 各 50\,\%）。
-收法二選一：
-\emph{接在 v1 後面}（分工表的做法，複製 v1 後 \texttt{--resume}）做 T1、T2、T4，約加收 50 筆，\texttt{\_PLACE\_OFFSET} 維持 0.10；
-\emph{整批重收}做全部四項，配置 A（評估起點的 21\,\%）隨之消失，時間允許時選這個。
-T1 的起點在 v1 有 12/16 筆出現路徑偏離或碰撞；state machine 判定成功的都保留，收完由 C 逐幀檢查後回報。
-
-\begin{table}[!htbp]
-\centering\small
-\caption{v2 收資料任務，依優先順序。}
-\label{tab:dq-v2}
-\begin{tabular}{clp{0.42\linewidth}c}
-\toprule
- & Task & Setting & Episodes \\
-\midrule
-T1 & Close starts (zone B) & knife $x$ 6.98--7.00, fork $x$ 7.00--7.02; $y$ as v1. Every start has fork--knife $x<\SI{4}{cm}$; the \SI{8}{cm} rule rejects about 1/3 & 20 \\
-T2 & Gap cells & 6 cells in Table~\ref{tab:dq-gaps}; per cell, narrow that object to the cell, keep the other as v1 & $6\times5$ \\
-T3 & \texttt{\_PLACE\_OFFSET} $0.10\to0.12$ & full recollection only: 186 episodes with v1 ranges, then T1 and T2 & 186 \\
-T4 & Hold the 11 flagged demos & 45, 54, 90, 97, 101, 118, 139, 144, 163, 170, 179; delete only after T1 adds clean zone B demos. Keep ep 43 and co-lift demos & -- \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[!htbp]
-\centering\small
-\caption{T2 要補的 v1 缺格（\texttt{queries/uncovered\_cells.rq}）。每格收一次：該物體的範圍縮到這一格，另一個物體維持 v1 範圍，收 5 筆。Expected 為 \SI{8}{cm} 間距規則下 186 筆的期望筆數。}
-\label{tab:dq-gaps}
-\begin{tabular}{lcccccc}
-\toprule
-Object & Cell $(i,j)$ & $x$ (m) & $y$ (m) & Episodes & Expected & Needed \\
-\midrule
-fork & (0, 3) & 7.000--7.025 & 3.075--3.100 & 3 & 6.3 & +2 \\
-fork & (0, 0) & 7.000--7.025 & 3.000--3.025 & 4 & 9.7 & +1 \\
-fork & (3, 1) & 7.075--7.100 & 3.025--3.050 & 4 & 9.7 & +1 \\
-knife & (3, 0) & 6.975--7.000 & 3.100--3.125 & 3 & 6.3 & +2 \\
-knife & (2, 1) & 6.950--6.975 & 3.125--3.150 & 4 & 8.6 & +1 \\
-knife & (2, 3) & 6.950--6.975 & 3.175--3.200 & 4 & 9.7 & +1 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsubsection{Generalization Axes and Spec Requirements}
-我們檢查 STAR-Gen~\cite{gao2025stargen} 的三個軸（Table~\ref{tab:dq-spec}），範圍等於公開評估檔的隨機化範圍。
-位置格子取 \SI{2.5}{cm}：細長的刀叉起點偏移這個距離時，抓取點就要跟著改變。
-每格至少 5 筆，每個物體共需 80 筆，約為 v1 落在評估範圍內筆數的一半；某格不足即代表局部分布缺口，與資料總量無關。
-光照切 $3\times3$ 格，每格寬約 1830 intensity、\SI{1170}{K}，前方相機在這個尺度可以看出亮度與色偏差異。
-ACT 不讀 task text，Object Properties 不影響本組 policy；我們仍檢查它，以確認 name/color 比例與評估一致。
+\paragraph{Spec}
+我們檢查 STAR-Gen~\cite{gao2025stargen} 的三個泛化軸（generalization axis；Table~\ref{tab:dq-spec}），範圍等於公開評估的隨機化範圍。
+Object Poses 的格寬 \SI{2.5}{cm}，細長的刀叉初始位置偏移這個距離時抓取點就要改變；每格至少 5 筆。
+Image Augmentations 檢查光照，切 $3\times3$ 格，前方相機在這個尺度可以分辨亮度與色偏。
+ACT 不讀 task text，Object Properties 只用來確認 name/color 比例與評估一致。
 
 \begin{table}[!tbp]
 \centering\small
@@ -73,135 +29,107 @@ Object Properties (S-PROP) & name and color reference & $\geq20$ / reference \\
 \end{tabular}
 \end{table}
 
-\subsubsection{Dataset Verification: v0 (Default Collection Settings)}
-v0 三軸都未達標（Table~\ref{tab:dq-verify}、Fig.~\ref{fig:dq-scatter}）：刀叉起點全部落在評估區域外，光照集中在 1 格，color 指稱幾乎沒有出現。
-逐幀檢查只發現 1 筆刀叉互相帶起，但抬升高度平均 \SI{27}{cm}，這是修正前 state machine 的 runaway lift，v1 降到 \SI{10}{cm}。
-v0 不適合訓練，只用來測試訓練與 rollout 流程。
+\paragraph{Coverage}
+v0 三個泛化軸都未達標（Table~\ref{tab:dq-verify}、Fig.~\ref{fig:dq-scatter}）：刀叉初始位置全在評估區域外，光照集中在 1 格；抬升高度平均 \SI{27}{cm}，來自修正前 state machine 的失控抬升（runaway lift）。v0 只用於測試訓練與 rollout 流程。
+v1 的 Image Augmentations 與 Object Properties 達標，Object Poses 兩個物體各缺 3 格，每格只差 1--2 筆（附錄 Table~\ref{tab:dq-gaps}）。
+缺最多的兩格緊鄰刀叉區域的交界，reset 的 \SI{8}{cm} 間距規則使它們的期望值只有 6.3（其他格 9.7），屬於抽樣變異。
+v1 的未達標網格在 v2 增加到每格 18--32 筆，三個泛化軸全部達標。
 
 \begin{table}[!tbp]
 \centering\small
-\caption{v0（預設設定）與 v1（修正後）的驗證結果。粗體表示該軸達標。末幀以盤子當下的位置判定，與評估相同；改用盤子原位判定時 v1 為 185/186（episode 43 推動了盤子）。}
+\caption{三版資料的驗證結果，粗體表示該泛化軸達標。最後一幀依盤子當下的位置判定，與評估相同。}
 \label{tab:dq-verify}
-\begin{tabular}{lcc}
+\begin{tabular}{lccc}
 \toprule
- & v0 (\texttt{fb39018}) & v1 (\texttt{a49f448}) \\
+ & v0 & v1 & v2 \\
 \midrule
-Episodes & 32 & 186 \\
-Fork / knife start in eval area & 0 / 0 & 146 / 148 \\
-Fork / knife cells met & 0/16 / 0/16 & 13/16 / 13/16 \\
-Lighting cells met & 1/9 & \textbf{9/9} \\
-References seen & 2/4 & \textbf{4/4} \\
-Last frame meets eval success rule & 32/32 & 186/186 \\
+Episodes & 32 & 186 & 272 \\
+Fork / knife start in eval area & 0 / 0 & 146 / 148 & 225 / 225 \\
+Fork / knife cells met & 0/16 / 0/16 & 13/16 / 13/16 & \textbf{16/16 / 16/16} \\
+Lighting cells met & 1/9 & \textbf{9/9} & \textbf{9/9} \\
+References seen & 2/4 & \textbf{4/4} & \textbf{4/4} \\
+Last frame meets eval success rule & 32/32 & 186/186 & 272/272 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[!tbp]
 \centering
-\includegraphics[width=0.62\linewidth]{figures/dq/initial_positions_v0_v1.png}\hfill
-\includegraphics[width=0.36\linewidth]{figures/dq/lighting_v0_v1.png}
-\caption{v0 完全落在評估分布外，v1 填滿評估分布。左：刀叉起點與評估區域（虛線）。右：光照與 $3\times3$ spec 格子。}
+\includegraphics[width=0.62\linewidth]{figures/dq/initial_positions_v0_v1_v2.png}\hfill
+\includegraphics[width=0.36\linewidth]{figures/dq/lighting_v0_v1_v2.png}
+\caption{v0 完全落在評估分布外，v1 與 v2 填滿評估分布。左：刀叉初始位置與評估區域（虛線）。右：光照與 $3\times3$ spec 格子。}
 \label{fig:dq-scatter}
 \end{figure}
 
-\subsubsection{Dataset Verification: v1 (Corrected Collection Settings)}
-\paragraph{Coverage}
-v1 的光照與指稱達標，位置兩個物體各缺 3 格（Table~\ref{tab:dq-gaps}、附錄 Fig.~\ref{fig:dq-heat}）。
-缺最多的叉子 $(0,3)$ 與刀子 $(3,0)$ 都緊鄰兩個區域的交界：reset 時刀叉距離小於 \SI{8}{cm} 就重新抽樣，Monte Carlo 模擬顯示這兩格的期望筆數只有 6.3，其他格為 9.7。
-評估使用同一規則，起點落在這兩格的機率也較低（4.5\,\% vs.\ 平均 6.6\,\%）。
-B 刻意把收資料範圍放寬約 1 cm 以備 private test，落在評估範圍內的筆數因此從 186 降到約 147，每格期望從約 12 筆降到 9.7 筆；依 binomial 計算，每個物體預期約 1 格不足 5 筆，缺到 3 格的機率約 7\,\%，屬於抽樣偏低。缺的都只差 1--2 筆，rollout 也顯示它們不影響成功率。
-末幀檢查依盤子當下的位置判定，與評估相同，186 筆全部成功；B 原先回報的 185/186 是以盤子原位判定。
-
 \paragraph{Demonstration Quality}
-覆蓋率只看第一幀。我們另外逐幀檢查每筆 episode：刀叉位置取自 dataset，夾爪軌跡由 joint state 經 forward kinematics 算出，再投影回前方相機影片標註；dataset 沒有記錄盤子，我們從影像分割盤子並追蹤其位置（雜訊 $<\SI{1.5}{cm}$）。
-Table~\ref{tab:dv-defects} 是結果，v1 有 134 筆沒有異常。
-\emph{Episode 43} 是唯一推動盤子的示範（附錄 Fig.~\ref{fig:dv-ep43}）：叉子生成時疊在刀子上，夾刀時被一起抬起後掉落，把盤子推開 \SI{10.3}{cm}；其餘 185 筆的盤子偏移都在 \SI{2.5}{cm} 以內。state machine 依盤子當下的位置放置，評估也依盤子當下的位置判定，所以這筆仍然成功，並示範了盤子被推開後的補救；評估同樣可能出現疊放的起點，我們予以保留。
-\emph{刀叉互相帶起}（37 筆）只在叉子起點與已放好刀子的 $x$ 差小於 \SI{2}{cm} 時發生（34/34，差 $>\SI{4}{cm}$ 時 0/113）；評估會出現同樣的起點，這些成功示範予以保留。
-\emph{路徑偏離與碰撞}出現在 episode 45, 54, 90, 97, 101, 118, 139, 144, 163, 170, 179：夾刀後手臂偏離直線路徑 12--\SI{38}{cm}，或在夾取前撞開另一支餐具。偏離路徑的 7 筆中有 5 筆在 state machine 從抬起切換到搬運的第 484 幀出現超過 \SI{0.33}{rad} 的單幀 joint target 跳動（正常 0.08--\SI{0.15}{rad}）。
-\emph{放置偏差}影響所有示範：state machine 放在距盤子 \SI{0.10}{m}，評估方框中心在 \SI{0.12}{m}，最差只剩 \SI{0.4}{cm} 餘裕。
-各類異常的圖見附錄。
+覆蓋率只看第一幀，我們另外逐幀檢查每筆 episode（Table~\ref{tab:dv-defects}）：夾爪軌跡由 joint state 經 forward kinematics 算出，盤子位置從前方相機影像分割追蹤（雜訊 $<\SI{1.5}{cm}$）。
+v1 有三類問題。
+\emph{刀叉連帶抬起}集中在叉子初始位置靠近已放好的刀子時：依兩者的 $x$ 差分組，抓取叉子時刀子被連帶抬起的比例在 $<\SI{2}{cm}$ 為 26/34、2--\SI{4}{cm} 為 9/39、$>\SI{4}{cm}$ 為 0/113（附錄 Fig.~\ref{fig:dv-colift}）。
+\emph{路徑偏離與碰撞}共 11 筆：抓取刀子後手臂偏離直線路徑 12--\SI{38}{cm}，或抓取前使另一支餐具碰撞位移。
+\emph{放置偏差}影響所有示範：state machine 放在距盤子 \SI{0.10}{m}，評估成功區域中心在 \SI{0.12}{m}，最差只剩 \SI{0.4}{cm} 裕度。
+v1 的 episode 43 與 v2 的 episode 195 在抓取刀子時把盤子推開 \SI{10.3}{cm} 與 \SI{8.7}{cm}（附錄 Fig.~\ref{fig:dv-ep43}）；state machine 與評估都依盤子當下的位置判定，兩筆仍然成功，予以保留。
+
+v2 修正了放置偏差：最後一幀相對成功區域中心的 $x$ 偏移中位數，叉子從 $+\SI{1.1}{cm}$ 變為 $-\SI{0.7}{cm}$，刀子從 $-\SI{1.6}{cm}$ 變為 $+\SI{0.5}{cm}$。
+抓取叉子時刀子被連帶抬起從 35 筆降到 19 筆，其中 $x$ 差 $<\SI{2}{cm}$ 的 11 筆初始位置都在評估範圍外。
+初始重疊、碰撞位移與路徑偏離全部出現在初始配置 B（刀叉初始位置 $x$ 差 $<\SI{4}{cm}$），初始配置 B 的無異常示範從 4/16 增加到 17/40。
 
 \begin{table}[!tbp]
 \centering\small
-\caption{逐幀品質檢查（\texttt{report/dv/scan\_episodes.py}）。}
+\caption{逐幀品質檢查（\texttt{report/dv/scan\_episodes.py}），各 episode 清單見 \texttt{report/dv/out/}。}
 \label{tab:dv-defects}
-\begin{tabular}{lccl}
+\begin{tabular}{lccc}
 \toprule
-Defect & v0 & v1 & v1 episodes \\
+Defect & v0 & v1 & v2 \\
 \midrule
-Plate pushed ($>\SI{2.5}{cm}$, vision) & -- & 1 & 43 \\
-Stacked at spawn ($>\SI{0.8}{cm}$ above table) & 0 & 6 & 43, 118, 144, 163, 170, 179 \\
-Co-lift (other utensil rises $>\SI{1}{cm}$) & 1 & 37 & -- \\
-Carry detour (gripper $>\SI{5}{cm}$ off path) & 0 & 7 & 90, 97, 101, 118, 139, 144, 179 \\
-Knocked (resting utensil moves $>\SI{2}{cm}$) & 0 & 9 & 43, 45, 54, 90, 97, 101, 118, 163, 170 \\
-Near miss ($<\SI{1}{cm}$ margin) & 0 & 7 & 15, 67, 102, 114, 151, 162, 164 \\
+Plate pushed ($>\SI{2.5}{cm}$, vision) & -- & 1 & 4 \\
+Stacked at spawn ($>\SI{0.8}{cm}$ above table) & 0 & 6 & 12 \\
+Co-lift (other utensil rises $>\SI{1}{cm}$) & 1 & 37 & 24 \\
+Carry detour (gripper $>\SI{5}{cm}$ off path) & 0 & 7 & 14 \\
+Knocked (resting utensil moves $>\SI{2}{cm}$) & 0 & 9 & 17 \\
+Near miss ($<\SI{1}{cm}$ margin) & 0 & 7 & 2 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Rollout Success Within and Beyond Coverage}
-\texttt{compare} 把每個 rollout run 的起點放進各軸的格子，所有軸都被覆蓋的 run 才算 in distribution（Table~\ref{tab:dq-rollout}；附錄 Fig.~\ref{fig:dq-compare}）。
-v1 的光照與指稱已全部覆蓋，因此由 Object Poses 決定：35/50 個 run 在分布內，與 Monte Carlo 預估的 68\,\% 一致。
-分布內成功率 77\,\%、分布外 67\,\%，兩者的 95\,\% 信賴區間大幅重疊。
-格子只看單一物體，我們另外計算每個 run 與最近一筆 v1 demonstration 在刀叉四維起點上的距離：成功 run 平均 \SI{1.8}{cm}、失敗 run 平均 \SI{1.7}{cm}；光照切成三等分後，各段成功率介於 64\,\% 與 86\,\% 之間，信賴區間同樣重疊（Fig.~\ref{fig:dq-factors}b、c）。
-v1 的資料量與覆蓋範圍已經足夠，失敗另有原因。
+\paragraph{Rollout and Failure Analysis}
+\texttt{compare} 把每個 rollout run 的初始位置放進各泛化軸的網格，所有泛化軸都被覆蓋才算 in distribution。
+v1 有 35/50 個 run 在分布內，成功率 77\,\%，分布外 67\,\%，信賴區間大幅重疊（Table~\ref{tab:dq-rollout}）。
+與最近 v1 示範的距離（成功 run 平均 \SI{1.8}{cm}、失敗 \SI{1.7}{cm}）和光照也無法分開成敗。
+初始位置的幾何關係把成敗分開（Fig.~\ref{fig:dq-geometry}、附錄 Table~\ref{tab:dq-failures}）：
+初始配置 A（叉子初始位置距離已放好的刀子 $<\SI{2}{cm}$）成功 2/6，抓取叉子時碰到刀子；
+初始配置 B 成功 0/3，抓取刀子時連帶抬起叉子，v1 這種初始位置的 16 筆示範只有 4 筆無異常；
+其餘初始配置成功 35/41。另外 episode 44--47 連續 4 次抓取失敗，資料無法解釋。
+v2 在相同的 50 個初始位置與光照下成功 48/50（McNemar $p=0.0034$）：初始配置 A 2/6 $\to$ 6/6、B 0/3 $\to$ 3/3、其餘 35/41 $\to$ 39/41，v1 失敗的 13 個 run 有 12 個轉為成功。
+進步來自 A、B 兩種初始配置的修正：v2 資料在三個泛化軸上覆蓋全部 50 個 run，但與最近示範的距離中位數只從 \SI{1.7}{cm} 降到 \SI{1.6}{cm}，episode 21 的最近示範反而從 \SI{0.6}{cm} 變為 \SI{2.1}{cm} 仍轉為成功。
+剩下兩個失敗都在分布內，最近示範 2.0--\SI{2.1}{cm}，接近中位數。
+Episode 15 是叉子把盤子推開，與 v1 的 episode 13 同類。
+Episode 45 是 50 個初始位置裡刀叉最近的（直線距離 \SI{8.25}{cm}，reset 下限 \SI{8}{cm}），兩版都在夾爪下降時壓到叉子，之後夾空；v2 裡刀叉初始距離 $<\SI{9}{cm}$ 的 11 筆示範有 7 筆異常（初始重疊、碰撞位移、連帶抬起或路徑偏離），這一帶的示範品質仍是弱點。
 
 \begin{table}[!tbp]
 \centering\small
-\caption{v1 policy 的公開評估結果（seed 42，50 回合，RTX 3090）。括號為 Wilson 95\,\% 信賴區間。}
+\caption{公開評估結果（seed 42，50 回合，RTX 3090，兩版的 50 個初始位置與光照相同），括號為 Wilson 95\,\% 信賴區間。後兩欄依 v1 的覆蓋率分組。}
 \label{tab:dq-rollout}
 \begin{tabular}{lccc}
 \toprule
-Rollout & Overall & In distribution & Out of distribution \\
+Policy & Overall & In v1 distribution (35) & Out of v1 distribution (15) \\
 \midrule
-v1 (\texttt{act\_cutlery\_v1\_100k}) & 37/50, 74\,\% (60--84) & 27/35, 77\,\% (61--88) & 10/15, 67\,\% (42--85) \\
-v2 & -- & -- & -- \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Failure Analysis}
-我們把 E 判讀的 13 個失敗對照起點幾何（Table~\ref{tab:dq-failures}、Fig.~\ref{fig:dq-geometry}）。
-兩種刀叉起點相近的配置造成 7 個失敗。
-配置 A 是叉子起點距離已放好的刀子 $x$ 不到 \SI{2}{cm}：state machine 把刀子放在 $x=7.10$，叉子起點最遠也到 7.10，夾叉時夾爪碰到刀子，成功 2/6，失敗中 3 個帶起刀子、1 個沒夾起叉子。
-v1 有 44 筆配置 A 的示範，比例與評估相當（24\,\% vs.\ 21\,\%），問題出在放置位置，增加筆數無法解決。
-配置 B 是刀叉起點 $x$ 相差不到 \SI{4}{cm}：夾刀時連叉子一起抬起，成功 0/3；v1 有 16 筆這種起點（評估 6\,\%），其中 12 筆正是逐幀檢查標出的異常示範（ep 43 與上述 11 筆，疊放生成的 6 筆全在其中），乾淨的只有 4 筆，policy 沒有足夠的好範例學會處理。
-其餘配置成功 35/41（85\,\%）。
-剩下 4 個沒夾起（ep 44--47）的起點、最近示範距離與光照都和成功的 run 沒有差別，資料無法解釋，v2 不針對它補收。
-盤子被推動（ep 13）與刀子掉落（ep 34）各 1 次，未見規律。
-
-\begin{table}[!tbp]
-\centering\small
-\caption{13 個失敗的成因（E 的初步判讀）與起點配置。A：叉子起點距離已放好的刀子不到 \SI{2}{cm}；B：刀叉起點 $x$ 相差不到 \SI{4}{cm}。}
-\label{tab:dq-failures}
-\begin{tabular}{llcll}
-\toprule
-Failure & Episodes & Zone & Data-side cause & v2 action \\
-\midrule
-Knife pick lifts fork & 11, 21, 36 & B & 3 of 16 demos show it & targeted zone B \\
-Fork pick lifts placed knife & 14, 20, 49 & A & knife placed at $x=7.10$ & \texttt{\_PLACE\_OFFSET} \\
-Fork not grasped & 0 & A & same as above & \texttt{\_PLACE\_OFFSET} \\
-Not grasped & 44, 45, 46, 47 & -- & none found & -- \\
-Plate pushed & 13 & -- & none found & -- \\
-Knife dropped in carry & 34 & -- & none found & -- \\
+v1 & 37/50, 74\,\% (60--84) & 27/35, 77\,\% (61--88) & 10/15, 67\,\% (42--85) \\
+v2 & 48/50, 96\,\% (87--99) & 33/35, 94\,\% (81--98) & 15/15, 100\,\% (80--100) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[!tbp]
 \centering
-\includegraphics[width=0.85\linewidth]{figures/dv/dv_rollout_geometry.png}
-\caption{Rollout 起點與成敗（灰點為 v1 demonstration）。A：叉子起點距離已放好的刀子不到 \SI{2}{cm}，成功 2/6；B：刀叉起點 $x$ 相差不到 \SI{4}{cm}，成功 0/3；其餘成功 35/41。}
+\includegraphics[width=\linewidth]{figures/dv/dv_rollout_v1_v2.png}
+\caption{同一組 50 個 rollout 初始位置在 v1 與 v2 policy 下的成敗，灰點為各自訓練資料的示範，紅字為失敗的 episode。A：叉子初始位置距離 v1 放好的刀子（$x=7.10$）不到 \SI{2}{cm}，2/6 $\to$ 6/6；B：刀叉初始位置 $x$ 相差不到 \SI{4}{cm}，0/3 $\to$ 3/3；其餘 35/41 $\to$ 39/41。}
 \label{fig:dq-geometry}
 \end{figure}
 
-\begin{figure}[!tbp]
-\centering
-\includegraphics[width=\linewidth]{figures/dv/dv_rollout_factors.png}
-\caption{(a) 失敗成因依起點配置著色；(b) 與最近 v1 demonstration 的距離；(c) 光照。只有起點配置把成敗分開。}
-\label{fig:dq-factors}
-\end{figure}
-
-\subsubsection{Data Sufficiency and the v2 Iteration}
-v1 的光照與指稱已經足夠；物體位置差 6 格共 8 筆，影響小。v2 的重點是 A、B 兩種配置，它們占 13 個失敗中的 7 個，任務見 Table~\ref{tab:dq-v2}。
-v2 收完後用同一組 spec 重跑 verify、逐幀檢查與 \texttt{compare}，填入 Table~\ref{tab:dq-rollout} 的 v2 列。
+\paragraph{Data Sufficiency and the v2 Iteration}
+v1 的 Image Augmentations 與 Object Properties 已經足夠，Object Poses 的未達標網格影響小，失敗來自 A、B 兩種初始配置。
+v2 依此修改蒐集設定（附錄 Table~\ref{tab:dq-v2}）：\texttt{\_PLACE\_OFFSET} 從 0.10 改為 0.12，刀子放在 $x=7.12$，比評估的叉子初始位置最遠處再遠 \SI{2}{cm}，初始配置 A 因此在評估範圍內消失；另補充蒐集初始配置 B 23 筆，v1 未達標網格每格 7--10 筆。
+正式蒐集前的測試中，叉子靠近刀子的初始位置成功率從 4/10 提高到 9/10。
+v2 policy 以完整的 v2 資料訓練，超參數沿用 v1。
+初始配置 B 成功 3/3，因此保留其中的異常示範，不執行 T4；若要再改善，應從刀叉初始距離 $<\SI{9}{cm}$ 的示範品質著手。
+v2 同時改了放置距離、初始位置分布與資料量，三者的貢獻無法分開；v2 的蒐集設定依同一組 50 個初始位置的失敗設計，換一組初始位置時進步幅度可能較小。

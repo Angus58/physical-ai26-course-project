@@ -2,59 +2,68 @@
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.32\linewidth]{figures/dq/v1/object_pose__fork.png}\hfill
-\includegraphics[width=0.32\linewidth]{figures/dq/v1/object_pose__knife.png}\hfill
-\includegraphics[width=0.32\linewidth]{figures/dq/v1/image_augmentation__rect_light.png}
-\caption{\texttt{verify} 產生的 v1 覆蓋率圖。粉紅格少於 5 筆：位置每個物體 3 格，光照 0 格。}
-\label{fig:dq-heat}
-\end{figure}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=0.8\linewidth]{figures/dv/dv_overview.png}
-\caption{v1 全部 186 筆的刀叉軌跡（灰），異常 episode 以顏色標出；右為各類異常的數量。}
-\label{fig:dv-overview}
-\end{figure}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=0.9\linewidth]{figures/dv/dv_colift.png}
-\caption{刀叉互相帶起的成因。左：叉子起點與已放好刀子的 $x$ 差 vs.\ 刀子被帶起的高度，只在 $|\Delta x|<\SI{2}{cm}$ 時發生。中：episode 5 夾叉時刀子上升 \SI{4.5}{cm}。右：同一時刻的前方相機與手腕相機。}
+\includegraphics[width=\linewidth]{figures/dv/dv_colift.png}
+\caption{刀叉連帶抬起（v1 episode 5；影像為 640$\times$480 前方相機的局部放大）。(a) 抓取叉子前，叉子初始位置與已放好的刀子 $x$ 相距不到 \SI{2}{cm}；(b) 抬起叉子時刀子被連帶抬起約 \SI{5}{cm}；(c) 抓取叉子時刀子的上升高度對兩者的 $x$ 差（v1 與 v2），連帶抬起只在 \SI{4}{cm} 內發生。}
 \label{fig:dv-colift}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.8\linewidth]{figures/dv/dv_ep101.png}
-\caption{Episode 101：夾刀後手臂偏離路徑 \SI{38}{cm}，把叉子撞開，叉子隨後從被撞開的位置夾起。}
-\label{fig:dv-ep101}
-\end{figure}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=0.7\linewidth]{figures/dv/dv_margin.png}
-\caption{末幀刀叉相對評估方框中心的 $x$ 偏移。紅線為方框邊緣，虛線為 state machine 的放置目標（\SI{0.10}{m}）。}
-\label{fig:dv-margin}
-\end{figure}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=0.85\linewidth]{figures/dv/dv_plate_light.png}
-\caption{影像追蹤。左：episode 43 的盤子位移，叉子掉落時（\SI{10}{s}）跳到 $-\SI{6}{cm}$；灰色為 10 筆正常 episode 的範圍。中：所有 episode 末幀的盤子偏移，只有 episode 43 超出雜訊範圍。右：盤子在影像中的色彩對比隨光照強度下降。}
-\label{fig:dv-plate}
-\end{figure}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=0.85\linewidth]{figures/dq/v1_compare/object_pose__rollout_local__fork.png}
-\includegraphics[width=0.85\linewidth]{figures/dq/v1_compare/object_pose__rollout_local__knife.png}
-\caption{\texttt{compare} 產生的 v1 覆蓋率與 rollout 成功率。左：dataset 每格筆數；右：rollout 每格成功率。叉子最右一欄（$x>7.075$）成功率最低，對應 Fig.~\ref{fig:dq-geometry} 的配置 A。}
-\label{fig:dq-compare}
-\end{figure}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=0.85\linewidth]{figures/dv/dv_ep43.png}
-\caption{Episode 43：生成時疊放 $\rightarrow$ 夾刀時兩支一起被抬起 $\rightarrow$ 叉子掉落撞開盤子（約 \SI{10}{cm}）$\rightarrow$ 刀叉依盤子的新位置放好，評估規則下仍算成功。}
+\includegraphics[width=\linewidth]{figures/dv/dv_ep43.png}
+\caption{盤子被推開（v1 episode 43）。(a) 叉子的初始位置疊在刀子上；(b) 抓取刀子時兩支一起被抬起；(c) 叉子掉落，把盤子從灰圈推到綠圈；(d) state machine 依盤子當下的位置放好刀叉，評估判定成功。}
 \label{fig:dv-ep43}
 \end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{v1 的未達標網格（\texttt{queries/uncovered\_cells.rq}）與 v2 的筆數。Expected 為 \SI{8}{cm} 間距規則下 186 筆的期望值；v2 由 T2 定點補充蒐集。}
+\label{tab:dq-gaps}
+\begin{tabular}{lcccccc}
+\toprule
+Object & Cell $(i,j)$ & $x$ (m) & $y$ (m) & v1 & Expected & v2 \\
+\midrule
+fork & (0, 3) & 7.000--7.025 & 3.075--3.100 & 3 & 6.3 & 20 \\
+fork & (0, 0) & 7.000--7.025 & 3.000--3.025 & 4 & 9.7 & 23 \\
+fork & (3, 1) & 7.075--7.100 & 3.025--3.050 & 4 & 9.7 & 18 \\
+knife & (3, 0) & 6.975--7.000 & 3.100--3.125 & 3 & 6.3 & 32 \\
+knife & (2, 1) & 6.950--6.975 & 3.125--3.150 & 4 & 8.6 & 19 \\
+knife & (2, 3) & 6.950--6.975 & 3.175--3.200 & 4 & 9.7 & 21 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{v1 的 13 個失敗的成因（rollout 失敗標註）、初始配置與 v2 在相同初始位置的結果。A：叉子初始位置距離已放好的刀子不到 \SI{2}{cm}；B：刀叉初始位置 $x$ 相差不到 \SI{4}{cm}。}
+\label{tab:dq-failures}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcllc}
+\toprule
+Failure & Episodes & Zone & Data-side cause & v2 action & v2 \\
+\midrule
+Knife pick lifts fork & 11, 21, 36 & B & 3 of 16 demos show it & targeted zone B & 3/3 \\
+Fork pick lifts placed knife & 14, 20, 49 & A & knife placed at $x=7.10$ & \texttt{\_PLACE\_OFFSET} & 3/3 \\
+Fork not grasped & 0 & A & same as above & \texttt{\_PLACE\_OFFSET} & 1/1 \\
+Not grasped & 44, 45, 46, 47 & -- & none found & -- & 3/4 \\
+Plate pushed & 13 & -- & none found & -- & 1/1 \\
+Knife dropped in carry & 34 & -- & none found & -- & 1/1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{v2 的蒐集設定與筆數。}
+\label{tab:dq-v2}
+\begin{tabular}{clp{0.42\linewidth}c}
+\toprule
+ & Task & Setting & Episodes \\
+\midrule
+T1 & Close starts (zone B) & knife $x$ 6.98--7.00, fork $x$ 7.00--7.02; $y$ as v1. Every start has fork--knife $x<\SI{4}{cm}$ & 23 \\
+T2 & Gap cells & 6 cells in Table~\ref{tab:dq-gaps}; per cell, narrow that object to the cell, keep the other as v1 & 7--10 / cell \\
+T3 & \texttt{\_PLACE\_OFFSET} $0.10\to0.12$ & all episodes; the knife is placed at $x=7.12$, \SI{2}{cm} beyond the farthest fork start in the eval area & 272 \\
+T4 & Delete defective demos & not applied: v2 succeeds 3/3 in zone B & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+

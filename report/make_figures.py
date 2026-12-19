@@ -1,4 +1,4 @@
-"""Draw the v0-vs-v1 initial-position and lighting scatter plots from report/dq/*_final_frame.json."""
+"""Draw initial-position and lighting scatter plots for the given dataset versions from report/dq/*_final_frame.json."""
 
 import json
 import sys

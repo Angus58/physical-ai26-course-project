@@ -1,0 +1,19 @@
+Uninstalled 1 package in 0.93ms
+Installed 1 package in 4ms
+Store   : stores/Cutlery_Arrangement_v2
+Dataset : /home/vicious/CV/physical-ai26-course-project/datasets/AIphysicalteam4/Cutlery_Arrangement_v2  (ingested 2026-12-19T03:34:05+00:00)
+          272 episode(s); objects fork, knife
+          lights rect_light; object colors fork, knife
+          task text: place the fork on the left and the knife on the right of the plate.
+          task text: place the pink object on the left and the orange object on the right of the plate.
+          robot: franka_panda
+          fps: 60
+
+Specs
+  object_property: /home/vicious/CV/physical-ai26-course-project/my_specs/object_property.ttl; axes object_property_axis (cp:ObjectPropertyAxis); 2 requirement(s)
+    verified 2026-12-19T03:34:37+00:00: passed; no findings
+
+Comparisons
+  (none; run compare --rollout-log ...)
+
+Query it: query --store stores/Cutlery_Arrangement_v2 --query-text 'SELECT ...'  (examples in queries/)

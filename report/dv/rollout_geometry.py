@@ -3,6 +3,7 @@
 Zone A: fork start x within 2 cm of the placed knife (x > 7.08; the state machine places the knife at plate x + 0.10).
 Zone B: fork and knife start less than 4 cm apart in x (stacked or touching at spawn).
 Usage: python -I report/dv/rollout_geometry.py <rollout.jsonl> <v1_final_frame.json> <out_dir> <figure.png>
+The report figure is drawn by rollout_v1_v2.py; this script keeps the zone definitions and the v1 counts.
 """
 
 import json
