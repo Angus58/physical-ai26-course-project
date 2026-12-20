@@ -17,7 +17,7 @@ effect from that of the larger dataset.
   \item \textbf{Data collection.} \TODO{B: e.g.\ what matching the evaluation ranges and success rule changed, and what limits the state machine}
   % B: the default collection ranges missed the evaluation ranges (docs/team.md, 0.1); for the fixed lift see commit 9faa878.
   \item \textbf{Data verification.} The specs exposed two gaps: v0 had no start in the evaluation area, and v1 missed 3 of 16 pose cells per utensil by 1--2 episodes each (Section~\ref{sec:data-quality}).
-    Coverage did not decide success: v1 succeeds in 27/35 covered and 10/15 uncovered graded starts (Fisher $p=0.49$), and in 27/33 and 15/17 on the new starts.
+    Thin coverage did not decide success: v1 succeeds in 27/35 covered graded starts and 10/15 in cells short by 1--2 episodes (Fisher $p=0.49$), and in 27/33 and 15/17 on the new starts.
     Failures follow the relative start positions of the two utensils, which a per-object position grid cannot express; the frame-level check located the co-lift behind them.
   \item \textbf{Policy training.} The loss converged equally well for both datasets and ended slightly
     \emph{higher} for v2 (0.037 against 0.035, Figure~\ref{fig:loss}), so it showed that training had finished, not which policy would
