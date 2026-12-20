@@ -6,7 +6,7 @@
 We work on the Entry Level task \emph{Cutlery Arrangement} in the simulated NYCU AI \& Interaction Specialty Classroom (Isaac Sim, Isaac Lab). Its task ID is \texttt{HCIS-}\allowbreak\texttt{CutleryArrangement-}\allowbreak\texttt{SingleArm-v0}.
 A single Franka arm at $(7.00, 2.40)$, facing $+y$, must place a fork on the left ($-x$) and a knife on the right ($+x$) of a plate fixed at $(7.00, 2.90)$, all in metres in env-local coordinates.
 Both utensils start on the far side of the plate, the knife at $x$ 6.90--7.00, $y$ 3.10--3.20 and the fork at $x$ 7.00--7.10, $y$ 3.00--3.10, at least \SI{8}{cm} apart, so each must be picked up and moved across the plate's centre line ($x=7.00$) to the side opposite to where it starts.
-Their orientation never changes.
+Their start orientation never changes.
 At every reset the evaluation also draws the intensity (2500--8000) and colour temperature (\SIrange{3000}{6500}{K}) of the scene light and words the task text either by name (``place the fork on the left and the knife on the right of the plate'') or by colour (``\dots the pink object \dots the orange object \dots''), each with probability 0.5.
 
 The policy observes the nine joint positions of the arm and gripper and two $640\times480$ RGB images, from a fixed front camera facing the robot and from a wrist camera, and outputs eight values: seven absolute joint targets and a gripper command.
