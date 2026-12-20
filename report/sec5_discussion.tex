@@ -14,8 +14,13 @@ suggests that it was worthwhile to look at the failures before collecting new da
 effect from that of the larger dataset.
 
 \begin{itemize}
-  \item \textbf{Data collection.} \TODO{B: e.g.\ what matching the evaluation ranges and success rule changed, and what limits the state machine}
-  % B: the default collection ranges missed the evaluation ranges (docs/team.md, 0.1); for the fixed lift see commit 9faa878.
+  \item \textbf{Data collection.} Where the demonstrations start mattered before how many there were: none of the 32 default
+    starts lay in the evaluation area, while v1, aligned with the evaluation's ranges and success rule, covered 13 of its 16 position
+    cells per utensil (Section~\ref{sec:data-collection}). Scripted demonstrations, however, repeat every habit of the state machine
+    in every episode. Its lift bug failed all knives starting at $y\ge3.15$ (12/32 successes before the fix, 24/32 after), it still
+    fails every knife beyond $y=3.20$, and its release place of \SI{0.10}{m} made the fork grasp lift the placed knife,
+    which the v1 policy imitated. Changing that one constant to \SI{0.12}{m} reduced this from 3 of 4 to 0 of 9 successful
+    demonstrations from the same close starts, and co-lift over the whole dataset fell from 37 of 186 demonstrations to 24 of 272.
   \item \textbf{Data verification.} \TODO{C: which gap the specs revealed, and whether success differed inside and outside the coverage}
   \item \textbf{Policy training.} \TODO{D: what the loss did and did not say about the success rate; which hyperparameter mattered}
   \item \textbf{Evaluation.} The log of v1 gives 13 failures without a cause. The videos show that 7 of them are interference
@@ -28,14 +33,29 @@ effect from that of the larger dataset.
 \subsection{Challenges and lessons learned}
 
 \begin{itemize}
-  \item \textbf{Collection and evaluation must agree.} \TODO{B, C: how the mismatch was found, and its cost}
+  \item \textbf{Collection and evaluation must agree.} The task configuration for collection and the evaluation file are
+    separate, and they disagreed three times. Reading both files before the first collection showed that the start and
+    lighting ranges did not overlap; a four-episode smoke test (all four starts outside the evaluation area) and verification of
+    the 32 default episodes (no pose cell and 1 of 9 lighting cells covered) confirmed it, at the cost of a small dataset
+    used only as a baseline. The success rule of the state machine (both utensils within \SI{15}{cm} of the plate) was looser
+    than the evaluation's squares, so we replaced it before v1. The third mismatch, a release place \SI{2}{cm} short of the
+    square centre, was invisible to coverage checks; only the frame-level checks of the demonstrations and the failure videos
+    revealed it, after v1 had been collected and evaluated. It cost a complete recollection rather than an extension of v1,
+    since one dataset must not mix two release places (300 attempts, Table~\ref{tab:dc-versions}).
+    \TODO{C: add or correct the verification side if needed}
   \item \textbf{A success rate does not explain itself.} The rollout log records that an episode failed, not why. We therefore
     recorded the images that the policy receives in every episode, and judged failures offline instead of repeating
     them on the shared machine. For example, the log shows only that episodes 14, 20, and 49 failed. In the videos the knife is
     released onto or against the fork, which points to the place where the demonstrations release the knife.
     This supported the proposal to release the knife 12\,cm instead of 10\,cm from the plate centre. The second data
     collection does so, and v2 succeeds in all three episodes.
-  \item \textbf{Shared resources.} \TODO{A: machines, schedule and hand-over; D: training time}
+  \item \textbf{Shared resources.} Collection, training and evaluation ran on three different machines, and datasets and
+    checkpoints moved between them only through Hugging Face, each version on its own branch with its commit hash recorded,
+    so every stage used exactly the files the previous one had published. Collection was the slow step: encoding the
+    camera videos one episode at a time took about 2.9 minutes per saved v1 episode (186 in 9 hours), and running three
+    collection processes on the same GPU made v2 about five times faster. A recording cannot be read until its process
+    closes the dataset, so the hand-over had to wait for each collection to finish.
+    \TODO{D: training time}
 \end{itemize}
 
 \subsection{Limitations}
