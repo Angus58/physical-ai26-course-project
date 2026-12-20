@@ -5,7 +5,7 @@
 
 v0, collected with the default settings, lies entirely outside the evaluation distribution.
 After the settings were corrected, v1 meets the spec on Image Augmentations and Object Properties and on 26 of the 32 Object Poses cells.
-The v1 policy succeeds in 37/50 public evaluation runs, with no significant difference between in- and out-of-distribution starts; 7 of the 13 failures come from two start configurations where the fork and knife start close together, matching the co-lift found by the frame-level check.
+The v1 policy succeeds in 37/50 public evaluation runs, with no significant difference between in- and out-of-distribution starts; 7 of the 13 failures come from two start configurations where the fork starts close to the knife or to its release place, matching the co-lift found by the frame-level check.
 v2 is a full recollection that corrects the placement position and adds demonstrations for close starts and for v1's under-filled cells; it meets the spec on all three axes.
 All three versions use one spec, so their results compare directly.
 
@@ -100,9 +100,9 @@ Neither the distance to the nearest v1 demonstration (mean \SI{1.8}{cm} for succ
 The start geometry does (Fig.~\ref{fig:dq-geometry}, appendix Table~\ref{tab:dq-failures}):
 in configuration A (fork starts within \SI{2}{cm} of the placed knife) the policy succeeds 2/6 and hits the knife while grasping the fork;
 in configuration B it succeeds 0/3 and lifts the fork while grasping the knife, and only 4 of the 16 v1 demonstrations from such starts are clean;
-elsewhere it succeeds 35/41. Episodes 44--47 also miss four grasps in a row, which the data does not explain.
+elsewhere it succeeds 35/41. Episodes 44, 46 and 47 also miss the fork grasp, which the data does not explain.
 On the same 50 starts and lighting, v2 succeeds 48/50 (McNemar $p=0.0034$): configuration A goes from 2/6 to 6/6, B from 0/3 to 3/3 and the rest from 35/41 to 39/41; 12 of v1's 13 failed runs now succeed.
-The gain comes from fixing configurations A and B. v2 covers all 50 runs on every axis, yet the median distance to the nearest demonstration only falls from \SI{1.7}{cm} to \SI{1.6}{cm}, and episode 21 succeeds although its nearest demonstration moves from \SI{0.6}{cm} to \SI{2.1}{cm}.
+Of the 12 runs fixed, 7 start in configuration A or B. v2 covers all 50 runs on every axis, yet the median distance to the nearest demonstration only falls from \SI{1.7}{cm} to \SI{1.6}{cm}, and episode 21 succeeds although its nearest demonstration moves from \SI{0.6}{cm} to \SI{2.1}{cm}.
 Both remaining failures are in distribution, with nearest demonstrations at 2.0--\SI{2.1}{cm}, close to the median.
 In episode 15 the fork pushes the plate away, as in v1 episode 13.
 Episode 45 has the closest fork--knife start of the 50 runs (\SI{8.25}{cm}, against the reset's \SI{8}{cm} minimum). In both versions the gripper presses on the fork while descending and then grasps nothing. Of the 11 v2 demonstrations whose utensils start less than \SI{9}{cm} apart, 7 are defective (stacked, knocked, co-lift or detour), so demonstration quality there remains the weak point.
@@ -133,5 +133,5 @@ In v1, Image Augmentations and Object Properties are sufficient, the under-fille
 v2 changes the collection settings accordingly (appendix Table~\ref{tab:dq-v2}). \texttt{\_PLACE\_OFFSET} goes from 0.10 to 0.12, which places the knife at $x=7.12$, \SI{2}{cm} beyond the farthest fork start in the evaluation area, so configuration A no longer occurs there. We also collected 23 configuration-B episodes and 7--10 episodes in each of v1's under-filled cells.
 In a test before the full collection, starts with the fork near the knife rose from 4/10 to 9/10.
 The v2 policy trains on the full v2 dataset with v1's hyperparameters.
-Configuration B succeeds 3/3, so we keep its defective demonstrations and drop T4; further gains should come from better demonstrations where the utensils start less than \SI{9}{cm} apart.
-v2 changes the placement offset, the start distribution and the dataset size together, so their contributions cannot be separated. The v2 collection was designed from failures on these same 50 starts, so the gain on a new set of starts may be smaller.
+Configuration B succeeds 3/3 (4/5 on the new starts, where only the closest pair, \SI{8.53}{cm} apart, fails), so we keep its defective demonstrations and drop T4; further gains should come from better demonstrations where the utensils start less than \SI{9}{cm} apart.
+v2 changes the placement offset, the start distribution and the dataset size together, so their contributions cannot be separated. The v2 collection was designed from failures on these same 50 starts, but the gain also holds on 50 new starts: 42/50 against 49/50 (McNemar $p=0.016$, Table~\ref{tab:newstarts}).
