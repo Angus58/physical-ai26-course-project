@@ -20,7 +20,7 @@ collecting new data was thus worthwhile for one of the two groups, although our 
     in every episode. Its lift bug failed all knives starting at $y\ge3.15$ (12/32 successes before the fix, 24/32 after), it still
     fails every knife beyond $y=3.20$, and its release place of \SI{0.10}{m} made the fork grasp lift the placed knife,
     which the v1 policy imitated. Changing that one constant to \SI{0.12}{m} reduced this from 3 of 4 to 0 of 9 successful
-    demonstrations from the same close starts.
+    demonstrations from the same ten configuration-A starts (Section~\ref{sec:data-collection}).
   \item \textbf{Data verification.} The specs exposed two gaps: v0 had no start in the evaluation area, and v1 missed 3 of 16 pose cells per utensil by 1--2 episodes each (Section~\ref{sec:data-quality}).
     We found no sign that this thin coverage decided success: over both seeds v1 succeeds in 54 of 68 covered starts and in 25 of 32 starts in cells short by 1--2 episodes.
     On both seeds v1 was weakest where the fork starts near the place where its demonstrations release the knife (2 of 6 and 4 of 10). Three of the four fork cells there meet the spec, so a count per cell does not flag the problem; the frame-level check, which follows the whole episode, showed the co-lift there.

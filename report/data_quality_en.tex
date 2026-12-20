@@ -30,7 +30,7 @@ Coverage inspects only the first frame, so we audit every frame through forward 
 Defects concentrate in two start configurations: (A) the fork starts within \SI{2}{cm} in $x$ of where v1 places the knife ($x=7.10$); (B) the utensils start less than \SI{4}{cm} apart in $x$.
 In v1, grasping the fork lifts the placed knife in 26/34 episodes whose fork starts within \SI{2}{cm} in $x$ of the placed knife, 9/39 at 2--\SI{4}{cm} and 0/113 farther; these 35 knife lifts during the fork grasp and 3 fork lifts during the knife grasp, one episode having both, make the 37 co-lift episodes in Table~\ref{tab:dq-verify}.
 The state machine also places utensils \SI{0.10}{m} from the plate while the success squares are centred at \SI{0.12}{m}, leaving margins as small as \SI{0.4}{cm}.
-v2 centres the placement (near misses $7\to2$) and reduces co-lift from 37 (20\%) to 24 (9\%). Knocks and detours become more frequent ($9\to17$ and $7\to14$): in both versions they all lie in configuration B, which has 40 episodes in v2 instead of 16. Within B, the demonstrations without any defect, including utensils that start on top of each other, rise from 4/16 to 17/40. We did not remove defective demonstrations, so both policies were also trained on them.
+v2 centres the placement (near misses $7\to2$) and reduces co-lift from 37 (20\%) to 24 (9\%). Knocks and detours become more frequent ($9\to17$ and $7\to14$): in both versions they all lie in configuration B, which has 40 episodes in v2 instead of 16. Within B, the demonstrations without co-lift, knocks or detours, and whose utensils do not start on top of each other, rise from 4/16 to 17/40. We did not remove defective demonstrations, so both policies were also trained on them.
 
 \begin{table}[!htb]
 \centering\small
@@ -73,6 +73,6 @@ The start configuration does (Figure~\ref{fig:dq-geometry}): v1 succeeds in 2/6 
 
 \paragraph{Data Sufficiency and the v2 Iteration}
 We judged v1 insufficient for two reasons: six pose cells miss our requirement, and its release place causes co-lift. The first was probably not the main reason for its failures, since starts in those cells did not succeed clearly less often.
-v2 raises \texttt{\_PLACE\_OFFSET} from 0.10 to 0.12, placing the knife \SI{2}{cm} beyond the farthest fork start of the evaluation and removing configuration A, and adds 23 configuration-B episodes and 7--10 episodes per under-filled cell; hyperparameters are unchanged.
+v2 raises \texttt{\_PLACE\_OFFSET} from 0.10 to 0.12, placing the knife \SI{2}{cm} beyond the farthest fork start of the evaluation, and adds 23 configuration-B episodes and 7--10 episodes per under-filled cell; hyperparameters are unchanged. Of the 24 co-lift episodes left in v2, 14 have their fork start beyond the evaluation area ($x>7.10$), close to the new release place.
 All 50 graded starts lie inside v2's coverage, and v2 succeeds in 48/50 (McNemar $p=0.003$): 6/6 in A, 3/3 in B, 39/41 elsewhere.
 Close starts remain weak: the closest start (\SI{8.25}{cm}) fails under both policies, and 7 of the 11 v2 demonstrations starting under \SI{9}{cm} apart are defective.

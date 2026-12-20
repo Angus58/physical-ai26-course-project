@@ -10,14 +10,14 @@
 \paragraph{Training.}
 Figure~\ref{fig:loss} shows the training loss of both runs. They converge at almost the same rate: the loss falls below 0.15
 within 10\,000 steps and flattens after about 40\,000. From 30\,000 steps on, v2 stays slightly above v1 and ends at 0.037
-against 0.035, which fits its larger and more varied data, each episode of which is seen fewer times. The loss therefore does not
-rank the policies: v2 has the higher loss but succeeds more often (Table~\ref{tab:success}).
+against 0.035, which fits its larger and more varied data, each episode of which is seen fewer times. The two values come from
+different data, so they do not rank the policies: v2 has the higher loss but succeeds more often (Table~\ref{tab:success}).
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.78\linewidth,trim=0 60bp 0 55bp,clip]{figures/loss_v1_v2.png}
   \caption{Training loss (L1 action loss plus 10 times the KL divergence, log scale) of v1 (186 episodes) and v2
-    (272 episodes) over 100\,000 steps with identical settings. Exported from Weights \& Biases.}
+    (272 episodes) over 100\,000 steps with identical settings; final values 0.035 (v1) and 0.037 (v2). Exported from Weights \& Biases.}
   \label{fig:loss}
 \end{figure}
 
@@ -30,7 +30,7 @@ at $x\in[7.00,7.10]$, $y\in[3.00,3.10]$ (metres, at least 8\,cm apart), a light 
 temperature of 3000--6500\,K. The plate always starts at $(7.00, 2.90)$. The seed and the episode number alone determine
 the start, so episode $k$ poses the same problem to every checkpoint.
 Our wrapper \texttt{scripts/run\_eval.py} fixes these settings and stores the code version, the checkpoint's SHA-256, the GPU
-and driver, the command, and a video of every episode with each result. Recording only reads the camera images that the
+and driver, the command, and a video of every episode with each result. Recording (\texttt{scripts/\allowbreak record\_\allowbreak rollout.py}, which runs \texttt{rollout.py} unchanged) only reads the camera images that the
 policy receives; with and without it, the same episodes start identically.
 
 \paragraph{Success criterion.}
