@@ -14,8 +14,13 @@ suggests that it was worthwhile to look at the failures before collecting new da
 effect from that of the larger dataset.
 
 \begin{itemize}
-  \item \textbf{Data collection.} \TODO{B: e.g.\ what matching the evaluation ranges and success rule changed, and what limits the state machine}
-  % B: the default collection ranges missed the evaluation ranges (docs/team.md, 0.1); for the fixed lift see commit 9faa878.
+  \item \textbf{Data collection.} Where the demonstrations start mattered before how many there were: none of the 32 default
+    starts lay in the evaluation area, while v1, aligned with the evaluation's ranges and success rule, covered 13 of its 16 position
+    cells per utensil (Section~\ref{sec:data-quality}). Scripted demonstrations, however, repeat every habit of the state machine
+    in every episode. Its lift bug failed all knives starting at $y\ge3.15$ (12/32 successes before the fix, 24/32 after), it still
+    fails every knife beyond $y=3.20$, and its release place of \SI{0.10}{m} made the fork grasp lift the placed knife,
+    which the v1 policy imitated. Changing that one constant to \SI{0.12}{m} reduced this from 3 of 4 to 0 of 9 successful
+    demonstrations from the same close starts, and co-lift over the whole dataset fell from 37 of 186 demonstrations to 24 of 272.
   \item \textbf{Data verification.} The specs exposed two gaps: v0 had no start in the evaluation area, and v1 missed 3 of 16 pose cells per utensil by 1--2 episodes each (Section~\ref{sec:data-quality}).
     Thin coverage did not decide success: v1 succeeds in 27/35 covered graded starts and 10/15 in cells short by 1--2 episodes (Fisher $p=0.49$), and in 27/33 and 15/17 on the new starts.
     Failures follow the relative start positions of the two utensils, which a per-object position grid cannot express; the frame-level check located the co-lift behind them.
@@ -35,21 +40,31 @@ effect from that of the larger dataset.
 \subsection{Challenges and lessons learned}
 
 \begin{itemize}
-  \item \textbf{Collection and evaluation must agree.} Verifying v0 against specs set to the evaluation ranges, before formal training, exposed the mismatch: all 32 starts lay outside the evaluation area, 31 shared one of nine lighting cells, and no task text named a colour.
-    v0 could only test the pipeline, which cost one collection round.
-    A subtler mismatch survived into v1: the state machine released the utensils 10\,cm from the plate while the success squares are centred at 12\,cm, leaving margins down to 0.4\,cm and producing configuration A; v2 releases at 12\,cm.
-    \TODO{B: how the mismatch was found on the collection side (e.g.\ the lift bug, commit 9faa878), and its cost}
+  \item \textbf{Collection and evaluation must agree.} The task configuration for collection and the evaluation file are
+    separate, and they disagreed three times. Reading both files before the first collection showed that the start areas did not
+    overlap and that the default lighting covered only a small part of the evaluation's range; a four-episode smoke test (all four
+    starts outside the evaluation area) and verification of the 32 default episodes (no pose cell and 1 of 9 lighting cells covered,
+    no task text naming a colour) confirmed it. We kept these episodes (v0) only as a baseline and corrected the ranges before
+    collecting v1. The success rule of the state machine (both utensils within \SI{15}{cm} of the plate) was looser
+    than the evaluation's squares, so we replaced it before v1. The third mismatch, a release place \SI{2}{cm} short of the
+    square centre, left margins down to \SI{0.4}{cm} and produced configuration~A. It was invisible to coverage checks; only the
+    frame-level checks of the demonstrations and the failure videos
+    revealed it, after v1 had been collected and evaluated. It cost a complete recollection rather than an extension of v1,
+    since one dataset must not mix two release places (300 attempts, Table~\ref{tab:dc-versions}).
   \item \textbf{A success rate does not explain itself.} The rollout log records that an episode failed, not why. We therefore
     recorded the images that the policy receives in every episode, and judged failures offline instead of repeating
     them on the shared machine. For example, the log shows only that episodes 14, 20, and 49 failed. In the videos the knife is
     released onto or against the fork, which points to the place where the demonstrations release the knife.
     This supported the proposal to release the knife 12\,cm instead of 10\,cm from the plate centre. The second data
     collection does so, and v2 succeeds in all three episodes.
-  \item \textbf{Shared resources.} \TODO{A: machines, schedule and hand-over} Training ran on a separate lab GPU
-    (Quadro RTX 8000, 48\,GB), so it never competed with simulation for the GlowsAI instance. Each 100\,000-step run took about
-    6\,h (v1: 5\,h\,54\,min, started overnight; v2: 5\,h\,57\,min, started in the afternoon); datasets and checkpoints moved between the machines only
-    through the Hugging Face Hub, each upload recorded with its commit hash.
-
+  \item \textbf{Shared resources.} Collection, training and evaluation ran on three different machines, and datasets and
+    checkpoints moved between them only through Hugging Face, each version on its own branch with its commit hash recorded,
+    so every stage used exactly the files the previous one had published. Collection was the slow step: encoding the
+    camera videos one episode at a time took about 2.9 minutes per saved v1 episode (186 in 9 hours), and running three
+    collection processes on the same GPU made v2 about five times faster. A recording cannot be read until its process
+    closes the dataset, so the hand-over had to wait for each collection to finish.
+    Training ran on a separate lab GPU and so never competed with simulation for the collection GPU; each 100\,000-step run
+    took about 6\,h (v1 overnight, v2 in the afternoon).
 \end{itemize}
 
 \subsection{Limitations}

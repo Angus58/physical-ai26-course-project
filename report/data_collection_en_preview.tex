@@ -1,0 +1,26 @@
+% Standalone preview of data_collection_en.tex (Section 2) in the same CoRL-like layout as data_quality_en_preview.tex.
+% The data-quality section follows so that cross-references resolve.
+% Build: tectonic report/data_collection_en_preview.tex
+\documentclass[10pt]{article}
+\usepackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage{amsmath,booktabs,graphicx,siunitx,flafter}
+\usepackage[small,bf]{caption}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
+\begin{document}
+\setcounter{section}{1}
+\input{data_collection_en}
+
+\clearpage
+\setcounter{section}{3}
+\section{Experimental Results}
+\input{data_quality_en}
+
+\clearpage
+\begin{thebibliography}{1}\small
+\bibitem{gao2025stargen} J. Gao \textit{et al.}, ``A Taxonomy for Evaluating Generalist Robot Manipulation Policies,'' arXiv:2503.01238, 2025.
+\end{thebibliography}
+\end{document}

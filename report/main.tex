@@ -1,0 +1,79 @@
+% Full report: all sections in the order the course requires (project description, Section 6.4).
+% Build: tectonic report/main.tex   (runs BibTeX itself; output report/main.pdf, ignored by Git)
+% Each section lives in its own file, written by the member named below; edit the section files, not this one.
+% Before submitting, search report/ for "TODO": every red TODO box must be gone, and the PDF must have at most 15 pages.
+\documentclass[10pt]{article}
+\usepackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage{amsmath,booktabs,graphicx,siunitx,flafter,xcolor}
+\usepackage[small,bf]{caption}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
+\input{macros}
+\setlength{\emergencystretch}{1.5em} % lets lines with long \texttt names break instead of overflowing
+% Chinese member names only: the first CJK font found (Noto on Linux, PMingLiU or JhengHei on Windows).
+\IfFontExistsTF{Noto Serif CJK TC}{\newfontfamily\cjk{Noto Serif CJK TC}}{%
+  \IfFontExistsTF{PMingLiU}{\newfontfamily\cjk{PMingLiU}}{%
+    \IfFontExistsTF{Microsoft JhengHei}{\newfontfamily\cjk{Microsoft JhengHei}}{\newcommand\cjk{}}}}
+
+\title{Robot Learning from Evaluation Feedback:\\Cutlery Arrangement with ACT}
+\author{Group 4\\[4pt]\small
+  {\cjk 陳勁言} (M11507304)\quad {\cjk 郭博偉} (B11215052)\quad {\cjk 陳泓銘} (M11407333)\quad {\cjk 陳彥顥} (M11507313)}
+\date{Physical AI, Fall 2026}
+
+\begin{document}
+\maketitle
+
+% 1. Task Description -- 陳勁言
+\input{sec1_task_en}
+
+% 2. Data Collection -- member B
+\input{data_collection_en}
+
+% 3. Policy Training -- member D
+\input{sec3_policy_training}
+
+% 4. Experimental Results -- 4.1 member C, 4.2 members D and E
+\section{Experimental Results}
+\label{sec:results}
+\input{data_quality_en}
+\input{sec4_rollout}
+
+% 5. Discussion -- member E with contributions of all members
+\input{sec5_discussion}
+
+% 6. Work Distribution
+\section{Work Distribution}
+\label{sec:work}
+One member left the group during the project, so the work was shared by the four members below.
+\begin{center}\small
+\begin{tabular}{llc}
+\toprule
+Member & Responsibilities & Contribution \\
+\midrule
+{\cjk 陳勁言} (M11507304) & coordination and team handbook; data collection & 25\,\% \\
+ & (state machine, configuration, datasets v0--v2) & \\
+{\cjk 郭博偉} (B11215052) & data verification (specs, coverage, frame-level checks) & 25\,\% \\
+{\cjk 陳泓銘} (M11407333) & policy training (ACT v1, v2) & 25\,\% \\
+{\cjk 陳彥顥} (M11507313) & rollout evaluation and failure analysis & 25\,\% \\
+\midrule
+Total & & 100\,\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% 7. Resources
+\section{Resources}
+\label{sec:resources}
+\begin{itemize}\setlength\itemsep{0pt}
+\item Dataset (branches \texttt{v0-default}, \texttt{v1}, \texttt{v2}; \texttt{main} holds v2):\\
+  \url{https://huggingface.co/datasets/AIphysicalteam4/Cutlery_Arrangement}.
+\item Best checkpoint (ACT v2, 48/50): \url{https://huggingface.co/AIphysicalteam4/act_cutlery_v2_100k}.
+\item Code: \url{https://github.com/Angus58/physical-ai26-course-project}.
+\end{itemize}
+
+\bibliographystyle{plain}
+\bibliography{refs,refs_E}
+\end{document}
