@@ -30,9 +30,8 @@ effect from that of the larger dataset.
 \subsection{Challenges and lessons learned}
 
 \begin{itemize}
-  \item \textbf{Collection and evaluation must agree.} Verifying v0 against specs set to the evaluation ranges, before formal training, exposed the mismatch: all 32 starts lay outside the evaluation area, 31 shared one of nine lighting cells, and no task text named a colour.
-    v0 could only test the pipeline, which cost one collection round.
-    A subtler mismatch survived into v1: the state machine released the utensils 10\,cm from the plate while the success squares are centred at 12\,cm, leaving margins down to 0.4\,cm and producing configuration A; v2 releases at 12\,cm.
+  \item \textbf{Collection and evaluation must agree.} The default collection settings do not overlap the evaluation ranges; we found this by comparing the two configuration files and corrected the ranges before collecting v1. v0 was recorded with the defaults on purpose as a baseline, and verification against specs set to the evaluation ranges confirms the gap: all 32 starts lie outside the evaluation area, 31 share one of nine lighting cells, and no task text names a colour.
+    A subtler mismatch survived the correction: the state machine's success check was aligned with the evaluation, but it still released the utensils 10\,cm from the plate while the success squares are centred at 12\,cm, leaving margins down to 0.4\,cm and producing configuration A. The frame-level check and the failure videos exposed it, and fixing it took a full recollection (v2).
     \TODO{B: how the mismatch was found on the collection side (e.g.\ the lift bug, commit 9faa878), and its cost}
   \item \textbf{A success rate does not explain itself.} The rollout log records that an episode failed, not why. We therefore
     recorded the images that the policy receives in every episode, and judged failures offline instead of repeating
