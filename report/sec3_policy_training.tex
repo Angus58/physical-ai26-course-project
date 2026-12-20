@@ -38,7 +38,7 @@ latent. The model has 51.6\,M parameters, and all inputs and actions are normali
 
 \paragraph{Procedure.}
 A 1\,000-step run on 10 episodes of the default-range dataset (v0) first checked the chain from video loading to a rollout and
-measured the training speed, which set the number of steps. We then trained on the tagged versions v1 (186 episodes,
+measured the training speed: about 6\,h for the default 100\,000 steps. We then trained on the tagged versions v1 (186 episodes,
 268\,770 frames) and v2 (272 episodes, 393\,040 frames) from the Hugging Face Hub. With a batch of 8, 100\,000 steps are
 800\,000 samples, about 3.0 epochs of v1 and 2.0 of v2. Training ran on one NVIDIA Quadro RTX 8000 (48\,GB) at 4.7 steps per
 second (v1: 5\,h\,54\,min, v2: 5\,h\,57\,min). Besides the final checkpoint, those at 20\,000--80\,000 steps were uploaded as
