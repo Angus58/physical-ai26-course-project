@@ -1,0 +1,79 @@
+% Full report: all sections in the order the course requires (project description, Section 6.4).
+% Build: tectonic report/main.tex   (runs BibTeX itself; output report/main.pdf, ignored by Git)
+% Each section lives in its own file, written by the member named below; edit the section files, not this one.
+% Before submitting, search report/ for "TODO": every red TODO box must be gone, and the PDF must have at most 15 pages.
+\documentclass[10pt]{article}
+\usepackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage{amsmath,booktabs,graphicx,siunitx,flafter,xcolor}
+\usepackage[small,bf]{caption}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
+\input{macros}
+
+\title{Robot Learning from Evaluation Feedback:\\Cutlery Arrangement with ACT}
+\author{\TODO{group id and member names}}
+\date{Physical AI, Fall 2026}
+
+\begin{document}
+\maketitle
+
+% 1. Task Description -- TODO (owner not yet assigned)
+\section{Task Description}
+\label{sec:task}
+\TODO{task: place the fork left and the knife right of the plate; HCIS-CutleryArrangement-SingleArm-v0; Franka, two cameras; ACT}
+
+% 2. Data Collection -- member B
+\input{data_collection_en}
+
+% 3. Policy Training -- member D
+\section{Policy Training}
+\label{sec:training}
+\subsection{Model Architecture}
+\TODO{D: ACT architecture and key configuration (chunk size, backbone, inputs)}
+\subsection{Training Procedure}
+\TODO{D: procedure, key hyperparameters and optimisation settings; v1 and v2 trained identically for 100\,000 steps}
+
+% 4. Experimental Results -- 4.1 member C, 4.2 members D and E
+\section{Experimental Results}
+\label{sec:results}
+\input{data_quality_en}
+\input{sec4_rollout}
+
+% 5. Discussion -- member E with contributions of all members
+\input{sec5_discussion}
+
+% 6. Work Distribution
+\section{Work Distribution}
+\label{sec:work}
+\begin{center}\small
+\begin{tabular}{llc}
+\toprule
+Member & Responsibilities & Contribution \\
+\midrule
+A \TODO{name} & coordination, shared machines, team handbook & \T \\
+B \TODO{name} & data collection (state machine, configuration, v0--v2) & \T \\
+C \TODO{name} & data verification (specs, coverage, frame-level checks) & \T \\
+D \TODO{name} & policy training (ACT v1, v2) & \T \\
+E \TODO{name} & rollout evaluation and failure analysis & \T \\
+\midrule
+Total & & 100\,\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% 7. Resources
+\section{Resources}
+\label{sec:resources}
+\begin{itemize}\setlength\itemsep{0pt}
+\item Dataset (branches \texttt{v0-default}, \texttt{v1}, \texttt{v2}; \texttt{main} holds v2):\\
+  \url{https://huggingface.co/datasets/AIphysicalteam4/Cutlery_Arrangement}.
+\item Best checkpoint (ACT v2, 48/50): \url{https://huggingface.co/AIphysicalteam4/act_cutlery_v2_100k}.
+\item Code: \url{https://github.com/Angus58/physical-ai26-course-project}.
+\end{itemize}
+
+\bibliographystyle{plain}
+\bibliography{refs,refs_E}
+\end{document}
