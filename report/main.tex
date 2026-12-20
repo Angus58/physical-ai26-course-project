@@ -29,19 +29,19 @@
 % 1. Task Description -- 陳勁言
 \input{sec1_task_en}
 
-% 2. Data Collection -- member B
+% 2. Data Collection -- 陳勁言
 \input{data_collection_en}
 
-% 3. Policy Training -- member D
+% 3. Policy Training -- 陳泓銘
 \input{sec3_policy_training}
 
-% 4. Experimental Results -- 4.1 member C, 4.2 members D and E
+% 4. Experimental Results -- 4.1 郭博偉, 4.2 陳泓銘 and 陳彥顥
 \section{Experimental Results}
 \label{sec:results}
 \input{data_quality_en}
 \input{sec4_rollout}
 
-% 5. Discussion -- member E with contributions of all members
+% 5. Discussion -- 陳彥顥 with contributions of all members
 \input{sec5_discussion}
 
 % 6. Work Distribution
@@ -68,12 +68,16 @@ Total & & 100\,\% \\
 \section{Resources}
 \label{sec:resources}
 \begin{itemize}\setlength\itemsep{0pt}
-\item Dataset (branches \texttt{v0-default}, \texttt{v1}, \texttt{v2}; \texttt{main} holds v2):\\
+\item Dataset (branches \texttt{v0-default}, \texttt{v1}, \texttt{v2}; \texttt{main} holds v2; commits in Table~\ref{tab:dc-versions}):\\
   \url{https://huggingface.co/datasets/AIphysicalteam4/Cutlery_Arrangement}.
-\item Best checkpoint (ACT v2, 48/50): \url{https://huggingface.co/AIphysicalteam4/act_cutlery_v2_100k}.
+\item Best checkpoint (ACT v2, 48/50, commit \texttt{72d2e90}):\\
+  \url{https://huggingface.co/AIphysicalteam4/act_cutlery_v2_100k}.
+\item ACT v1 at 100\,000, 60\,000 and 20\,000 steps (commits \texttt{0e656a6}, \texttt{f174a84}, \texttt{f76caa6}):\\
+  \url{https://huggingface.co/AIphysicalteam4/act_cutlery_v1_100k}.
 \item Code: \url{https://github.com/Angus58/physical-ai26-course-project}.
 \end{itemize}
 
+\small
 \bibliographystyle{plain}
 \bibliography{refs,refs_E}
 \end{document}

@@ -32,7 +32,7 @@ ax.set_xlabel("x (m)")
 ax.set_ylabel("y (m)")
 ax.set_aspect("equal")
 ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.01, 1.0))
-ax.set_title("Initial cutlery positions vs. public evaluation area")
+ax.set_title("Initial cutlery positions vs. evaluation area")
 fig.tight_layout()
 fig.savefig(out / f"initial_positions_{'_'.join(VERSIONS)}.png", dpi=200)
 

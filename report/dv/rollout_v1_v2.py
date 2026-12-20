@@ -83,30 +83,33 @@ def main():
     out.write_text(text)
     print(text, end="")
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9), sharey=True)
+    # Drawn at the width of the report text (5.5 in), so the font sizes below are the printed sizes.
+    plt.rcParams.update({"font.size": 8})
+    fig, axes = plt.subplots(1, 2, figsize=(5.5, 2.2), sharey=True)
     for ax, title, d, ok in ((axes[0], "v1 policy (v1 data)", d1, ok1), (axes[1], "v2 policy (v2 data)", d2, ok2)):
         ax.axvspan(ZONE_A_X, 7.1, color="tab:purple", alpha=0.12, lw=0)
         ax.axhspan(0, ZONE_B_DX * 100, color="tab:orange", alpha=0.15, lw=0)
-        ax.scatter(d[:, 0], (d[:, 0] - d[:, 2]) * 100, s=5, c="0.75", label="demonstrations")
+        ax.scatter(d[:, 0], (d[:, 0] - d[:, 2]) * 100, s=4, c="0.75", label="demonstrations")
         for good, marker, colour, label in ((True, "o", "tab:green", "success"), (False, "x", "tab:red", "failure")):
             sel = [e for e in eps if ok[e] == good]
             xs = [start(r1[e])[0] for e in sel]
             ys = [(start(r1[e])[0] - start(r1[e])[2]) * 100 for e in sel]
-            ax.scatter(xs, ys, marker=marker, c=colour, s=26, label=label, zorder=3)
+            ax.scatter(xs, ys, marker=marker, c=colour, s=18, label=label, zorder=3)
         for e in eps:
             if not ok[e]:
                 s = start(r1[e])
-                ax.annotate(str(e), (s[0], (s[0] - s[2]) * 100), xytext=(4, 3), textcoords="offset points", fontsize=7, color="tab:red")
+                ax.annotate(str(e), (s[0], (s[0] - s[2]) * 100), xytext=(4, -8) if e == 0 else (4, 3), textcoords="offset points", fontsize=7, color="tab:red")
         ax.text(ZONE_A_X + 0.002, 22.3, "A", fontsize=9, weight="bold", color="tab:purple", va="top")
-        ax.text(7.002, 1.2, "B", fontsize=9, weight="bold", color="tab:orange")
+        ax.text(7.072, 1.0, "B", fontsize=9, weight="bold", color="tab:orange")
         ax.set_title(f"{title}: {sum(ok.values())}/50", fontsize=9)
         ax.set_xlim(7.0, 7.1)
         ax.set_ylim(-1, 23)
         ax.set_xlabel("fork start x (m)")
     axes[0].set_ylabel("fork x - knife x at start (cm)")
-    axes[1].legend(fontsize=6.5, loc="upper left", bbox_to_anchor=(1.01, 1.0))
-    fig.tight_layout()
-    fig.savefig(fig_path, dpi=220)
+    handles, labels = axes[1].get_legend_handles_labels()
+    fig.legend(handles, labels, fontsize=8, loc="lower center", ncol=3, frameon=False)
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    fig.savefig(fig_path, dpi=300)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-% Section 1 (Task Description). Draft by member A/B. Entry Level only.
+% Section 1 (Task Description). Entry Level only.
 % Sources: eval/cutlery_arrangement_eval.py, the cutlery task configuration and state machine, project description 5.3 and 5.7.
 \section{Task Description}
 \label{sec:task}
@@ -9,7 +9,7 @@ Both utensils start on the far side of the plate, the knife at $x$ 6.90--7.00, $
 Their orientation never changes.
 At every reset the evaluation also draws the intensity (2500--8000) and colour temperature (\SIrange{3000}{6500}{K}) of the scene light and words the task text either by name (``place the fork on the left and the knife on the right of the plate'') or by colour (``\dots the pink object \dots the orange object \dots''), each with probability 0.5.
 
-The policy observes the nine joint positions of the arm and gripper and two $480\times640$ RGB images, from a fixed front camera facing the robot and from a wrist camera, and outputs eight values: seven absolute joint targets and a gripper command.
+The policy observes the nine joint positions of the arm and gripper and two $640\times480$ RGB images, from a fixed front camera facing the robot and from a wrist camera, and outputs eight values: seven absolute joint targets and a gripper command.
 An episode lasts at most \SI{40}{s} and succeeds as soon as each utensil lies inside a $10\times10$\,cm square centred \SI{12}{cm} to its side of the plate centre (Section~\ref{sec:rollout}); only horizontal positions are checked.
 The task is short but precise: the two thin utensils start close to each other, so a grasp or placement that is off by about a centimetre can disturb the other utensil, and the success squares leave only a few centimetres of tolerance.
 

@@ -18,8 +18,7 @@ latent. The model has 51.6\,M parameters, and all inputs and actions are normali
 
 \begin{table}[htbp]
   \centering
-  \caption{Training settings, identical for v1 and v2. All are LeRobot defaults for ACT except the number of steps and the
-    checkpoint interval.}
+  \caption{Training settings, identical for v1 and v2. All are LeRobot defaults for ACT.}
   \label{tab:hparams}
   \small
   \begin{tabular}{@{}p{0.30\linewidth}p{0.30\linewidth}p{0.34\linewidth}@{}}
@@ -27,19 +26,19 @@ latent. The model has 51.6\,M parameters, and all inputs and actions are normali
     Setting & Value & Reason \\
     \midrule
     Chunk size / actions per inference & 100 / 100 & 1.7\,s at 60\,fps; course default \\
-    Training steps & 100\,000 & about 6\,h on our GPU \\
+    Training steps & 100\,000 & default; about 6\,h on our GPU \\
     Batch size, seed & 8, 1000 & default; same seed for both runs \\
     Optimiser & AdamW, lr $10^{-5}$ (constant), decay $10^{-4}$, grad.\ clip 10 & default \\
     KL weight, latent size, dropout & 10, 32, 0.1 & default \\
     Image augmentation & off & default; demonstrations already vary the lighting \\
-    Checkpoint interval & 20\,000 steps & to evaluate intermediate checkpoints \\
+    Checkpoint interval & 20\,000 steps & default; lets us evaluate intermediate checkpoints \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \paragraph{Procedure.}
 A 1\,000-step run on 10 episodes of the default-range dataset (v0) first checked the chain from video loading to a rollout and
-measured the training speed, which set the number of steps. We then trained on the tagged versions v1 (186 episodes,
+measured the training speed: about 6\,h for the default 100\,000 steps. We then trained on the tagged versions v1 (186 episodes,
 268\,770 frames) and v2 (272 episodes, 393\,040 frames) from the Hugging Face Hub. With a batch of 8, 100\,000 steps are
 800\,000 samples, about 3.0 epochs of v1 and 2.0 of v2. Training ran on one NVIDIA Quadro RTX 8000 (48\,GB) at 4.7 steps per
 second (v1: 5\,h\,54\,min, v2: 5\,h\,57\,min). Besides the final checkpoint, those at 20\,000--80\,000 steps were uploaded as

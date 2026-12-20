@@ -15,7 +15,7 @@ rank the policies: v2 has the higher loss but succeeds more often (Table~\ref{ta
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.85\linewidth]{figures/loss_v1_v2.png}
+  \includegraphics[width=0.85\linewidth,trim=0 60bp 0 55bp,clip]{figures/loss_v1_v2.png}
   \caption{Training loss (L1 action loss plus 10 times the KL divergence, log scale) of v1 (186 episodes) and v2
     (272 episodes) over 100\,000 steps with identical settings. Exported from Weights \& Biases.}
   \label{fig:loss}
@@ -256,7 +256,7 @@ Table~\ref{tab:extra} changes one setting of v1 at a time. All of these runs use
   \centering
   \caption{Additional experiments with v1 (50 episodes each, seed 42). The graded run uses the checkpoint at 100\,000 steps and an
     action horizon of 100. The last column counts the successful episodes that also end with the knife visible on the table; it
-    is not the graded result.}
+    is not the graded result. Section~\ref{sec:resources} lists the commits of the checkpoints.}
   \label{tab:extra}
   \begin{tabular}{lccccc}
     \toprule
