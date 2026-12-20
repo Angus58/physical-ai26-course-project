@@ -1,0 +1,86 @@
+Uninstalled 1 package in 113ms
+Installed 1 package in 99ms
+Store   : stores/Cutlery_Arrangement_v1
+Spec    : object_pose
+Rollout : v1_s43_rollout_local  (eval/cutlery_arrangement_eval.py, seed 43)
+Runs    : 50 finished, 42 succeeded
+
+[fork] your area x=7.000..7.100 y=3.000..3.100, cell 0.025 x 0.025, 4x4 cells, >= 5 episodes each
+  covered: 12/15 sampled cells, 41/50 runs (82%)
+  success: 35/41 covered vs 7/9 not covered
+
+[knife] your area x=6.900..7.000 y=3.100..3.200, cell 0.025 x 0.025, 4x4 cells, >= 5 episodes each
+  covered: 13/16 sampled cells, 41/50 runs (82%)
+  success: 33/41 covered vs 9/9 not covered
+
+In distribution (covered on every axis: object_pose): 33/50 runs (66%)
+  success 27/33 in distribution vs 15/17 outside
+
+WARNING   The rollout's checkpoint was trained on 'AIphysicalteam4/Cutlery_Arrangement', not on /home/vicious/CV/physical-ai26-course-project/datasets/AIphysicalteam4/Cutlery_Arrangement_v1; the comparison describes a dataset the policy did not learn from  [/home/vicious/CV/physical-ai26-course-project/checkpoints/act_cutlery_v1_100k]
+WARNING   'fork': 3 of 15 sampled cell(s) are not covered by the dataset (9 run(s), 2 failed)  [fork/cell/(0, 0), fork/cell/(3, 1), fork/cell/(0, 3)]
+WARNING   'knife': 3 of 16 sampled cell(s) are not covered by the dataset (9 run(s), 0 failed)  [knife/cell/(3, 0), knife/cell/(2, 1), knife/cell/(2, 3)]
+
+RESULT: the dataset does NOT cover every rollout run; see above
+
+================================================================================
+
+Store   : stores/Cutlery_Arrangement_v1
+Spec    : image_augmentation
+Rollout : v1_s43_rollout_local  (eval/cutlery_arrangement_eval.py, seed 43)
+Runs    : 50 finished, 42 succeeded
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K, 3x3 cells, >= 5 episodes each
+  covered: 50/50 runs (100%)
+  success: 42/50 covered vs 0/0 not covered
+
+In distribution (covered on every axis: image_augmentation): 50/50 runs (100%)
+  success 42/50 in distribution vs 0/0 outside
+
+WARNING   The rollout's checkpoint was trained on 'AIphysicalteam4/Cutlery_Arrangement', not on /home/vicious/CV/physical-ai26-course-project/datasets/AIphysicalteam4/Cutlery_Arrangement_v1; the comparison describes a dataset the policy did not learn from  [/home/vicious/CV/physical-ai26-course-project/checkpoints/act_cutlery_v1_100k]
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+Store   : stores/Cutlery_Arrangement_v1
+Spec    : object_property
+Rollout : v1_s43_rollout_local  (eval/cutlery_arrangement_eval.py, seed 43)
+Runs    : 50 finished, 42 succeeded
+
+[fork] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "fork" (name)                   97 / 20   seen    25/29
+  "pink object" (color)           89 / 20   seen    17/21
+  (unrecognized)                            -       0/0
+  covered: 50/50 runs (100%)
+  success: 42/50 seen vs 0/0 unseen or unrecognized references
+
+[knife] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "knife" (name)                  97 / 20   seen    25/29
+  "orange object" (color)         89 / 20   seen    17/21
+  (unrecognized)                            -       0/0
+  covered: 50/50 runs (100%)
+  success: 42/50 seen vs 0/0 unseen or unrecognized references
+
+In distribution (covered on every axis: object_property): 50/50 runs (100%)
+  success 42/50 in distribution vs 0/0 outside
+
+WARNING   The rollout's checkpoint was trained on 'AIphysicalteam4/Cutlery_Arrangement', not on /home/vicious/CV/physical-ai26-course-project/datasets/AIphysicalteam4/Cutlery_Arrangement_v1; the comparison describes a dataset the policy did not learn from  [/home/vicious/CV/physical-ai26-course-project/checkpoints/act_cutlery_v1_100k]
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+COMBINED (all spec files together)
+Rollout : v1_s43_rollout_local
+Specs   : object_pose, image_augmentation, object_property
+
+In distribution on every axis (object_pose, image_augmentation, object_property): 33/50 runs (66%)
+  success 27/33 in distribution vs 15/17 outside
+
+RESULT: the dataset does NOT cover every rollout run on every axis
+
+Findings written to stores/Cutlery_Arrangement_v1/findings/
+Figures written to stores/Cutlery_Arrangement_v1/figures/compare/ (3):
+  stores/Cutlery_Arrangement_v1/figures/compare/object_pose__v1_s43_rollout_local__fork.png
+  stores/Cutlery_Arrangement_v1/figures/compare/object_pose__v1_s43_rollout_local__knife.png
+  stores/Cutlery_Arrangement_v1/figures/compare/image_augmentation__v1_s43_rollout_local__rect_light.png

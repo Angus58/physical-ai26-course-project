@@ -1,0 +1,81 @@
+Uninstalled 1 package in 0.76ms
+Installed 1 package in 4ms
+Store   : stores/Cutlery_Arrangement_v2
+Spec    : object_pose
+Rollout : v2_s43_rollout_local  (eval/cutlery_arrangement_eval.py, seed 43)
+Runs    : 50 finished, 49 succeeded
+
+[fork] your area x=7.000..7.100 y=3.000..3.100, cell 0.025 x 0.025, 4x4 cells, >= 5 episodes each
+  covered: 15/15 sampled cells, 50/50 runs (100%)
+  success: 49/50 covered vs 0/0 not covered
+
+[knife] your area x=6.900..7.000 y=3.100..3.200, cell 0.025 x 0.025, 4x4 cells, >= 5 episodes each
+  covered: 16/16 sampled cells, 50/50 runs (100%)
+  success: 49/50 covered vs 0/0 not covered
+
+In distribution (covered on every axis: object_pose): 50/50 runs (100%)
+  success 49/50 in distribution vs 0/0 outside
+
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+Store   : stores/Cutlery_Arrangement_v2
+Spec    : image_augmentation
+Rollout : v2_s43_rollout_local  (eval/cutlery_arrangement_eval.py, seed 43)
+Runs    : 50 finished, 49 succeeded
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K, 3x3 cells, >= 5 episodes each
+  covered: 50/50 runs (100%)
+  success: 49/50 covered vs 0/0 not covered
+
+In distribution (covered on every axis: image_augmentation): 50/50 runs (100%)
+  success 49/50 in distribution vs 0/0 outside
+
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+Store   : stores/Cutlery_Arrangement_v2
+Spec    : object_property
+Rollout : v2_s43_rollout_local  (eval/cutlery_arrangement_eval.py, seed 43)
+Runs    : 50 finished, 49 succeeded
+
+[fork] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "fork" (name)                  144 / 20   seen    29/29
+  "pink object" (color)          128 / 20   seen    20/21
+  (unrecognized)                            -       0/0
+  covered: 50/50 runs (100%)
+  success: 49/50 seen vs 0/0 unseen or unrecognized references
+
+[knife] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "knife" (name)                 144 / 20   seen    29/29
+  "orange object" (color)        128 / 20   seen    20/21
+  (unrecognized)                            -       0/0
+  covered: 50/50 runs (100%)
+  success: 49/50 seen vs 0/0 unseen or unrecognized references
+
+In distribution (covered on every axis: object_property): 50/50 runs (100%)
+  success 49/50 in distribution vs 0/0 outside
+
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+COMBINED (all spec files together)
+Rollout : v2_s43_rollout_local
+Specs   : object_pose, image_augmentation, object_property
+
+In distribution on every axis (object_pose, image_augmentation, object_property): 50/50 runs (100%)
+  success 49/50 in distribution vs 0/0 outside
+
+RESULT: the dataset covers every rollout run on every axis
+
+Findings written to stores/Cutlery_Arrangement_v2/findings/
+Figures written to stores/Cutlery_Arrangement_v2/figures/compare/ (3):
+  stores/Cutlery_Arrangement_v2/figures/compare/object_pose__v2_s43_rollout_local__fork.png
+  stores/Cutlery_Arrangement_v2/figures/compare/object_pose__v2_s43_rollout_local__knife.png
+  stores/Cutlery_Arrangement_v2/figures/compare/image_augmentation__v2_s43_rollout_local__rect_light.png
