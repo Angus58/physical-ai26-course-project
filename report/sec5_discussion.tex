@@ -98,10 +98,12 @@ Each step answers a limitation or a failure reported above.
 \begin{itemize}
   \item \textbf{Repeat the training.} We would train v1 and v2 with several seeds and evaluate every policy on the same starts. This
     would show whether the gain of v2 is larger than the variation between training runs, which one run per dataset cannot show.
-  \item \textbf{Improve the demonstrations of close starts.} Two of the three failures of v2 over both evaluation seeds have the shortest distance
-    between the utensils in their set (8.25 and 8.53\,cm), and 7 of the 11 v2 demonstrations that start less than 9\,cm apart contain
-    a defect. More demonstrations of the same kind would repeat these defects, so the state machine should first be
-    improved until it handles such starts cleanly.
+  \item \textbf{Cover close starts, and cover them cleanly.} Two of the three failures of v2 over both evaluation seeds have the shortest
+    distance between the utensils in their set (8.25 and 8.53\,cm), and 7 of the 11 v2 demonstrations that start less than 9\,cm
+    apart contain a defect. Yet v2 meets every cell of our spec, which counts the start positions of each utensil separately. A
+    requirement on the distance between the utensils would let the verification report such starts directly. The state
+    machine should then be improved until it handles them cleanly, because more demonstrations of the same kind would repeat the
+    defects.
   \item \textbf{Judge the finished table.} The success criterion should also check the height and orientation of both utensils and that the gripper
     has released them. Both policies would then have to be evaluated again, because an episode now ends as soon as the horizontal positions are
     correct, with the fork still in the gripper.
