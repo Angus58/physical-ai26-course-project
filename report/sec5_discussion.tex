@@ -19,7 +19,12 @@ effect from that of the larger dataset.
   \item \textbf{Data verification.} The specs exposed two gaps: v0 had no start in the evaluation area, and v1 missed 3 of 16 pose cells per utensil by 1--2 episodes each (Section~\ref{sec:data-quality}).
     Coverage did not decide success: v1 succeeds in 27/35 covered and 10/15 uncovered graded starts (Fisher $p=0.49$), and in 27/33 and 15/17 on the new starts.
     Failures follow the relative start positions of the two utensils, which a per-object position grid cannot express; the frame-level check located the co-lift behind them.
-  \item \textbf{Policy training.} \TODO{D: what the loss did and did not say about the success rate; which hyperparameter mattered}
+  \item \textbf{Policy training.} The loss converged equally well for both datasets and ended slightly
+    \emph{higher} for v2 (0.037 against 0.035, Figure~\ref{fig:loss}), so it showed that training had finished, not which policy would
+    succeed more often. Of the settings we varied, the number of training steps mattered most: v1 succeeds in 8 of 50 episodes after
+    20\,000 steps, but in 42 after 60\,000 and 37 after 100\,000 (Table~\ref{tab:extra}). Beyond 60\,000 steps the difference is not
+    significant, and neither is that between action horizons of 50 and 100. Saving a checkpoint every 20\,000 steps made these
+    comparisons possible without training again.
   \item \textbf{Evaluation.} The log of v1 gives 13 failures without a cause. The videos show that 7 of them are interference
     between the fork and the knife, and only 4 are empty grasps (Table~\ref{tab:failures}). They also show that 7 of the 37
     successes end without a visible knife. Neither can be seen in the success rate. Of the two failures left
@@ -30,8 +35,9 @@ effect from that of the larger dataset.
 \subsection{Challenges and lessons learned}
 
 \begin{itemize}
-  \item \textbf{Collection and evaluation must agree.} The default collection settings do not overlap the evaluation ranges; we found this by comparing the two configuration files and corrected the ranges before collecting v1. v0 was recorded with the defaults on purpose as a baseline, and verification against specs set to the evaluation ranges confirms the gap: all 32 starts lie outside the evaluation area, 31 share one of nine lighting cells, and no task text names a colour.
-    A subtler mismatch survived the correction: the state machine's success check was aligned with the evaluation, but it still released the utensils 10\,cm from the plate while the success squares are centred at 12\,cm, leaving margins down to 0.4\,cm and producing configuration A. The frame-level check and the failure videos exposed it, and fixing it took a full recollection (v2).
+  \item \textbf{Collection and evaluation must agree.} Verifying v0 against specs set to the evaluation ranges, before formal training, exposed the mismatch: all 32 starts lay outside the evaluation area, 31 shared one of nine lighting cells, and no task text named a colour.
+    v0 could only test the pipeline, which cost one collection round.
+    A subtler mismatch survived into v1: the state machine released the utensils 10\,cm from the plate while the success squares are centred at 12\,cm, leaving margins down to 0.4\,cm and producing configuration A; v2 releases at 12\,cm.
     \TODO{B: how the mismatch was found on the collection side (e.g.\ the lift bug, commit 9faa878), and its cost}
   \item \textbf{A success rate does not explain itself.} The rollout log records that an episode failed, not why. We therefore
     recorded the images that the policy receives in every episode, and judged failures offline instead of repeating
@@ -39,7 +45,11 @@ effect from that of the larger dataset.
     released onto or against the fork, which points to the place where the demonstrations release the knife.
     This supported the proposal to release the knife 12\,cm instead of 10\,cm from the plate centre. The second data
     collection does so, and v2 succeeds in all three episodes.
-  \item \textbf{Shared resources.} \TODO{A: machines, schedule and hand-over; D: training time}
+  \item \textbf{Shared resources.} \TODO{A: machines, schedule and hand-over} Training ran on a separate lab GPU
+    (Quadro RTX 8000, 48\,GB), so it never competed with simulation for the GlowsAI instance. Each 100\,000-step run took about
+    6\,h (v1: 5\,h\,54\,min, v2: 5\,h\,57\,min) and was started overnight; datasets and checkpoints moved between the machines only
+    through the Hugging Face Hub, each upload recorded with its commit hash.
+
 \end{itemize}
 
 \subsection{Limitations}
@@ -54,7 +64,8 @@ effect from that of the larger dataset.
     training runs. The result also depends on the checkpoint: v1 reached 42 of 50 at 60\,000 steps on the graded starts, and compared with that checkpoint the gain of
     v2 is not significant (8 fixed, 2 broken, $p=0.109$). Finally, v2 differs from v1 in both the amount and the placement of
     data, so we cannot separate these two effects.
-    \TODO{D: confirm that each version was trained once}
+    Each version was trained exactly once, with the same settings and seed (Section~\ref{sec:training}); no run was
+    repeated or selected.
   \item \textbf{A lenient success criterion.} Only horizontal positions are checked. A utensil that is still in the gripper or
     rotated can count as correctly placed, and so can a knife that has sunk into the table. With both policies, every
     success ends with the fork still in the gripper. The knife is no longer visible at the end of 7 of the 37 graded successes of v1 and, on
