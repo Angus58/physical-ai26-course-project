@@ -20,6 +20,7 @@ export HF_USER=AIphysicalteam4
 | Policy ACT v1, 100 000 steps | — | `AIphysicalteam4/act_cutlery_v1_100k`, `main` | `0e656a6` |
 | Policy ACT v1, 60 000 / 20 000 steps | — | same repository, branches `step60k` / `step20k` | `f174a84` / `f76caa6` |
 | Policy ACT v2, 100 000 steps (best) | — | `AIphysicalteam4/act_cutlery_v2_100k`, `main` | `72d2e90` |
+| Evaluation code (all seven runs) | `f54b589` | — | — |
 | Data-quality specs | `my_specs/*.ttl` | — | — |
 
 Always download with `--revision <branch or commit>`: the branches are the versions, and the commit fixes them.
@@ -112,6 +113,10 @@ uv run python scripts/summarize_eval.py outputs/eval/act_v1_100k outputs/eval/ac
 
 All reported rollouts ran on one RTX 3090 with driver 550.144.03, older than the 570 the course asks for. GPU
 physics differs between GPUs and drivers, so results on other hardware may differ by a few episodes.
+
+The logs and settings of all seven evaluations, and the failure labels of the two graded runs, are in
+[eval_results/](../eval_results/README.md), so the success rates and paired comparisons can be recomputed without
+running the simulator.
 
 ## 6. Report
 
