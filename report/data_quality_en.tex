@@ -4,10 +4,10 @@
 \label{sec:data-quality}
 
 Policy failures track the relative start positions of the two utensils; runs starting in cells short of the spec by 1--2 episodes succeed as often as covered runs.
-Recollecting with a corrected placement offset and targeted close-start demonstrations (v2) raises the success rate from 37/50 to 48/50 on the public evaluation and from 42/50 to 49/50 on 50 unseen starts.
+Recollecting with a corrected placement offset and targeted close-start demonstrations (v2) raises the success rate from 37/50 to 48/50 on the course evaluation and from 42/50 to 49/50 on 50 unseen starts.
 
 \paragraph{Spec Design}
-We verify all three STAR-Gen~\cite{gao2025stargen} axes over the public evaluation's randomization ranges, with one spec for all dataset versions.
+We verify all three STAR-Gen~\cite{gao2025stargen} axes over the evaluation's randomization ranges, with one spec for all dataset versions.
 \emph{Object Poses} splits each utensil's start area (fork $x\,7.00$--$7.10$, $y\,3.00$--$3.10$\,m; knife $x\,6.90$--$7.00$, $y\,3.10$--$3.20$\,m) into $4\times4$ cells of \SI{2.5}{cm}, the shift at which a thin utensil needs a different grasp point.
 \emph{Image Augmentations} splits intensity 2500--8000 and \SIrange{3000}{6500}{K} into $3\times3$ cells, each step a visibly different brightness and colour cast.
 Every cell requires 5 episodes, below the 6.3--9.7 a 186-episode collection is expected to place in a pose cell under the reset's \SI{8}{cm} spacing rule and the ${\sim}15$ per lighting cell (52 of v1's 186 episodes fall outside the lighting range), so only clearly under-sampled cells fail.
@@ -21,7 +21,7 @@ v2 meets every cell (Fig.~\ref{fig:dq-coverage}); the six cells v1 missed hold 1
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/dq/coverage_v1_v2.png}
-\caption{Spec coverage of v1 (top) and v2 (bottom): episodes per cell (pink: below 5) with each policy's 50 public-evaluation starts. v0 has no start in the evaluation area and fills 1/9 lighting cells.}
+\caption{Spec coverage of v1 (top) and v2 (bottom): episodes per cell (pink: below 5), as counted by \texttt{store.py verify}; we redrew the tool's figures to add each policy's 50 graded starts. v0 has no start in the evaluation area and fills 1/9 lighting cells.}
 \label{fig:dq-coverage}
 \end{figure}
 
@@ -34,7 +34,7 @@ v2 centres the placement (near misses $7\to2$) and reduces co-lift to 24; its kn
 
 \begin{table}[!htbp]
 \centering\small
-\caption{Spec verification, frame-level defects and public-evaluation success (seed 42, same 50 starts, Wilson 95\,\% intervals). Bold marks an axis that meets the spec.}
+\caption{Spec verification, frame-level defects and evaluation success (seed 42, same 50 starts, Wilson 95\,\% intervals). Bold marks an axis that meets the spec.}
 \label{tab:dq-verify}
 \begin{tabular}{lccc}
 \toprule
@@ -59,7 +59,7 @@ Success, all runs & -- & 37/50 (60--84\,\%) & 48/50 (87--99\,\%) \\
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.62\linewidth]{figures/dv/dv_rollout_v1_v2.png}
+\includegraphics[width=\linewidth]{figures/dv/dv_rollout_v1_v2.png}
 \caption{The same 50 starts under the v1 and v2 policies; grey dots are training demonstrations, red crosses failures. A: $2/6\to6/6$; B: $0/3\to3/3$; elsewhere: $35/41\to39/41$.}
 \label{fig:dq-geometry}
 \end{figure}
@@ -72,7 +72,7 @@ Start geometry does (Fig.~\ref{fig:dq-geometry}): v1 succeeds in 2/6 runs in A, 
 
 \paragraph{Data Sufficiency and the v2 Iteration}
 v1's coverage of the evaluation range is sufficient; its demonstrations are not.
-v2 raises \texttt{\_PLACE\_OFFSET} from 0.10 to 0.12, placing the knife \SI{2}{cm} beyond the farthest fork start and removing configuration A, and adds 23 configuration-B episodes and 7--10 episodes per under-filled cell; hyperparameters are unchanged.
+v2 raises \texttt{\_PLACE\_OFFSET} from 0.10 to 0.12, placing the knife \SI{2}{cm} beyond the farthest fork start of the evaluation and removing configuration A, and adds 23 configuration-B episodes and 7--10 episodes per under-filled cell; hyperparameters are unchanged.
 All 50 starts lie inside v2's coverage, and v2 succeeds in 48/50 (McNemar $p=0.0034$): 6/6 in A, 3/3 in B, 39/41 elsewhere.
 The median distance to the nearest demonstration falls only from 1.7 to \SI{1.6}{cm}, so denser coverage explains little of the gain.
 On 50 unseen starts (seed 43) v1 succeeds in 42/50 (71--92\,\%) and v2 in 49/50 (90--100\,\%), McNemar $p=0.016$.

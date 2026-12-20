@@ -11,6 +11,7 @@ v1 aligns the collection with the course evaluation.
 v2 recollects everything with a corrected placement target and targeted start ranges; it is the dataset of the final policy.
 Each episode has 1445 frames (\SI{24}{s} at \SI{60}{fps}) from the front and wrist cameras ($640\times480$, AV1).
 The state machine saves only attempts that pass its own success check, so the episode count is below the number of attempts.
+In total, the three versions contain 490 episodes, saved from 552 attempts.
 
 \begin{table}[!htbp]
 \centering\small
@@ -80,7 +81,7 @@ The first, \texttt{CUTLERY\_POSE\_PRESET}, picks a named set of start ranges.
 The second, \texttt{CUTLERY\_PLACE\_OFFSET}, sets the $x$ distance from the plate centre at which the state machine puts each utensil down (\texttt{\_PLACE\_OFFSET}).
 Both default to the v1 values and are printed to the log at start.
 \begin{itemize}\setlength\itemsep{0pt}
-\item \emph{Placement offset 0.10 $\to$ \SI{0.12}{m}.} At 0.10 the knife, placed first, lands at $x\approx7.10$, the far edge of the fork's start range, and the fork grasp lifts the placed knife when the fork starts within \SI{2}{cm} of it (configuration A). At 0.12, the centre of the success square, the knife lands \SI{2}{cm} beyond the farthest fork start. On the same 10 configuration-A starts (seed 7), the state machine succeeds in 4/10 attempts at 0.10, lifting the knife in 3 of the 4, and in 9/10 at 0.12 without lifting it; all 13 successes end inside the success squares.
+\item \emph{Placement offset 0.10 $\to$ \SI{0.12}{m}.} At 0.10 the knife, placed first, lands at $x\approx7.10$, the far edge of the fork's evaluation area, and the fork grasp lifts the placed knife when the fork starts within \SI{2}{cm} of it (configuration A). At 0.12, the centre of the success square, the knife lands \SI{2}{cm} beyond the farthest fork start of the evaluation. On the same 10 configuration-A starts (seed 7), the state machine succeeds in 4/10 attempts at 0.10, lifting the knife in 3 of the 4, and in 9/10 at 0.12 without lifting it; all 13 successes end inside the success squares.
 \item \emph{Configuration B} (fork and knife less than \SI{4}{cm} apart in $x$): preset \texttt{t1} restricts the knife to $x$ 6.98--7.00 and the fork to $x$ 7.00--7.02; 23 of 30 attempts were saved.
 \item \emph{Under-filled pose cells}: six presets each restrict one utensil to one of the six v1 cells with fewer than 5 episodes ($\SI{2.5}{cm}\times\SI{2.5}{cm}$), with the other utensil in its v1 range; 10 attempts each saved 7--10 episodes.
 \end{itemize}
@@ -96,10 +97,11 @@ Fig.~\ref{fig:dc-starts} shows the start positions of all three versions against
 
 \begin{figure}[!htbp]
 \centering
-% Crops of figures/dc/visualizer_v2_ep0.png (full screenshot of HF main = v2, episode 0).
+% Views: crop of figures/dc/visualizer_v2_ep0.png (full screenshot of HF main = v2, episode 0).
+% Curves: captured again from the same visualizer, episode 0 at 2.55 s, in a narrow window at 2.5x so that the axis labels are readable.
 \includegraphics[width=0.72\linewidth]{figures/dc/visualizer_v2_ep0_views.png}\\[2pt]
-\includegraphics[width=\linewidth]{figures/dc/visualizer_v2_ep0_curves.png}
-\caption{Episode 0 of v2 in the LeRobot dataset visualizer. Top: wrist and front camera views before the first grasp and the task text in its colour form. Bottom: action and joint-state curves over the \SI{24}{s} episode; the cursor marks the displayed frame.}
+\includegraphics[width=0.85\linewidth]{figures/dc/visualizer_v2_ep0_curves.png}
+\caption{Episode 0 of v2 in the LeRobot dataset visualizer. Top: wrist and front camera views before the first grasp and the task text in its colour form. Bottom: the first two curve panels over the \SI{24}{s} episode, with joint targets 1--6 (left) and joint target 7, gripper command (both orange) and measured joints 1--4 (blue) (right); the cursor marks the displayed frame.}
 \label{fig:dc-visualizer}
 \end{figure}
 
