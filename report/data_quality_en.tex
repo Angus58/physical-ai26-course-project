@@ -3,82 +3,77 @@
 \subsection{Data Quality Analysis}
 \label{sec:data-quality}
 
-v0, collected with the default settings, lies entirely outside the evaluation distribution.
-v1 meets the spec on lighting and references but misses 6 of the 32 pose cells, and its policy fails mainly where the fork starts close to the knife or to its release place.
-v2 recollects with a corrected placement offset and targeted demonstrations, meets the spec on all three axes, and its policy succeeds in 48/50 runs against v1's 37/50.
-All three versions use one spec, so their results compare directly.
+Policy failures track the relative start positions of the two utensils; runs inside and outside the dataset's coverage succeed at statistically indistinguishable rates.
+Recollecting with a corrected placement offset and targeted close-start demonstrations (v2) raises the success rate from 37/50 to 48/50 on the public evaluation and from 42/50 to 49/50 on 50 unseen starts.
 
-\paragraph{Spec and Coverage}
-We check the three STAR-Gen~\cite{gao2025stargen} axes over the public evaluation's randomization ranges.
-Object Poses uses a $4\times4$ grid of \SI{2.5}{cm} cells per utensil (fork $x\,7.00$--$7.10$, $y\,3.00$--$3.10$\,m; knife $x\,6.90$--$7.00$, $y\,3.10$--$3.20$\,m), because a thin utensil shifted this far needs a different grasp point.
-Image Augmentations uses a $3\times3$ grid over intensity 2500--8000 and \SIrange{3000}{6500}{K}, a step the front camera shows as distinct brightness and colour casts.
-Each cell needs at least 5 episodes. ACT does not read the task text, so Object Properties only checks that each name/colour reference appears in at least 20 episodes.
-v0 fails all three axes (Table~\ref{tab:dq-verify}): every start lies outside the evaluation area and the lighting falls in one cell. Its \SI{27}{cm} mean lift height comes from a runaway lift in the state machine, fixed before v1; v0 served only to test the training and rollout pipeline.
-Each of v1's six missing cells is short by 1--2 episodes. The two emptiest border the meeting point of the fork and knife areas, where the reset's \SI{8}{cm} spacing rule lowers the expected count to 6.3 (9.7 elsewhere), so the shortfall is sampling variation.
-v2 fills these cells with 18--32 episodes each.
+\paragraph{Spec Design}
+We verify all three STAR-Gen~\cite{gao2025stargen} axes over the public evaluation's randomization ranges, with one spec for all dataset versions.
+\emph{Object Poses} splits each utensil's start area (fork $x\,7.00$--$7.10$, $y\,3.00$--$3.10$\,m; knife $x\,6.90$--$7.00$, $y\,3.10$--$3.20$\,m) into $4\times4$ cells of \SI{2.5}{cm}, the shift at which a thin utensil needs a different grasp point.
+\emph{Image Augmentations} splits intensity 2500--8000 and \SIrange{3000}{6500}{K} into $3\times3$ cells, each step a visibly different brightness and colour cast.
+Every cell requires 5 episodes, below the 6.3--9.7 a 186-episode collection is expected to place in a pose cell under the reset's \SI{8}{cm} spacing rule and the ${\sim}15$ per lighting cell (52 of v1's 186 episodes fall outside the lighting range), so only clearly under-sampled cells fail.
+\emph{Object Properties} requires each reference (``fork'', ``pink object'', ``knife'', ``orange object'') in 20 episodes, a tenth of a collection that draws each phrasing with probability 0.5; ACT ignores the task text, so this axis only confirms that both phrasings occur.
+
+\paragraph{Verification Results}
+v0, collected with default settings, fails all three axes (Table~\ref{tab:dq-verify}): no start lies in the evaluation area.
+v1 meets the lighting and reference requirements but misses 3 of 16 pose cells per utensil, each by 1--2 episodes; the two emptiest border the junction of the fork and knife areas, where the spacing rule lowers the expected count to 6.3.
+v2 meets every cell (Fig.~\ref{fig:dq-coverage}); the six cells v1 missed hold 18--32 episodes.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/dq/coverage_v1_v2.png}
+\caption{Spec coverage of v1 (top) and v2 (bottom): episodes per cell (pink: below 5) with each policy's 50 public-evaluation starts. v0 has no start in the evaluation area and fills 1/9 lighting cells.}
+\label{fig:dq-coverage}
+\end{figure}
 
 \paragraph{Demonstration Quality}
-Coverage looks only at the first frame, so we also check every episode frame by frame: the gripper path comes from the joint states through forward kinematics, and the plate is tracked by segmenting the front-camera image (noise $<\SI{1.5}{cm}$).
-v1 has three problems.
-\emph{Co-lift}: when the fork starts near the placed knife, the knife rises with the fork in 26/34 episodes with an $x$ gap below \SI{2}{cm}, 9/39 at 2--\SI{4}{cm} and 0/113 above \SI{4}{cm}.
-\emph{Detours and knocks} affect 11 episodes: the arm leaves the straight path by 12--\SI{38}{cm} after grasping the knife, or knocks the other utensil away before a grasp.
-\emph{Placement bias} affects every demonstration: the state machine places the utensils \SI{0.10}{m} from the plate while the success squares are centred at \SI{0.12}{m}, leaving as little as \SI{0.4}{cm} of margin.
-v1 episode 43 and v2 episode 195 push the plate \SI{10.3}{cm} and \SI{8.7}{cm} while grasping the knife; the state machine and the evaluation both use the plate's current position, so both succeed and we keep them.
-v2 removes the placement bias (median last-frame $x$ offset from the square centre: fork $+1.1 \to -\SI{0.7}{cm}$, knife $-1.6 \to +\SI{0.5}{cm}$) and cuts knife co-lift during the fork grasp from 35 to 19 episodes.
-All stacking, knocks and detours occur in configuration B (fork and knife start less than \SI{4}{cm} apart in $x$), where clean demonstrations rise from 4/16 to 17/40.
+Coverage inspects only the first frame, so we audit every frame through forward kinematics and front-camera plate tracking.
+Defects concentrate in two start configurations: (A) the fork starts within \SI{2}{cm} in $x$ of where v1 places the knife ($x=7.10$); (B) the utensils start less than \SI{4}{cm} apart in $x$.
+In v1, grasping the fork lifts the placed knife in 26/34 episodes whose fork starts within \SI{2}{cm} in $x$ of the placed knife, 9/39 at 2--\SI{4}{cm} and 0/113 farther; these 35 and 3 fork lifts during the knife grasp, one episode having both, make the 37 co-lift episodes in Table~\ref{tab:dq-verify}.
+The state machine also places utensils \SI{0.10}{m} from the plate while the success squares are centred at \SI{0.12}{m}, leaving margins as small as \SI{0.4}{cm}.
+v2 centres the placement (near misses $7\to2$) and reduces co-lift to 24; its knocks and detours all lie in configuration B, where demonstrations free of stacking, co-lift, knocks and detours rise from 4/16 to 17/40.
 
-\begin{table}[!tbp]
+\begin{table}[!htbp]
 \centering\small
-\caption{Coverage and frame-level quality of the three datasets; bold marks an axis that meets the spec. The last frame is judged against the plate's current position, as in the evaluation.}
+\caption{Spec verification, frame-level defects and public-evaluation success (seed 42, same 50 starts, Wilson 95\,\% intervals). Bold marks an axis that meets the spec.}
 \label{tab:dq-verify}
 \begin{tabular}{lccc}
 \toprule
  & v0 & v1 & v2 \\
 \midrule
 Episodes & 32 & 186 & 272 \\
-Fork / knife start in eval area & 0 / 0 & 146 / 148 & 225 / 225 \\
-Fork / knife pose cells met & 0/16 / 0/16 & 13/16 / 13/16 & \textbf{16/16 / 16/16} \\
-Lighting cells met & 1/9 & \textbf{9/9} & \textbf{9/9} \\
-References seen & 2/4 & \textbf{4/4} & \textbf{4/4} \\
-Last frame meets eval success rule & 32/32 & 186/186 & 272/272 \\
+Fork / knife pose cells met & 0 / 0 & 13 / 13 & \textbf{16 / 16} \\
+Lighting cells met (of 9) & 1 & \textbf{9} & \textbf{9} \\
+References seen (of 4) & 2 & \textbf{4} & \textbf{4} \\
 \midrule
-Plate pushed ($>\SI{2.5}{cm}$) & -- & 1 & 4 \\
-Stacked at spawn ($>\SI{0.8}{cm}$ above table) & 0 & 6 & 12 \\
 Co-lift (other utensil rises $>\SI{1}{cm}$) & 1 & 37 & 24 \\
 Carry detour (gripper $>\SI{5}{cm}$ off path) & 0 & 7 & 14 \\
 Knocked (resting utensil moves $>\SI{2}{cm}$) & 0 & 9 & 17 \\
 Near miss ($<\SI{1}{cm}$ margin) & 0 & 7 & 2 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Rollout and Failure Analysis}
-\texttt{compare} places each rollout start in the grid of every axis; a run is in distribution when every axis covers it.
-For v1, 35/50 runs are in distribution and succeed at 77\,\%, against 67\,\% outside, with heavily overlapping confidence intervals (Table~\ref{tab:dq-rollout}); the distance to the nearest demonstration and the lighting do not separate outcomes either.
-The start geometry does (Fig.~\ref{fig:dq-geometry}). In configuration A (fork starts within \SI{2}{cm} of the placed knife) v1 succeeds 2/6 and hits the knife while grasping the fork; in configuration B it succeeds 0/3 and lifts the fork while grasping the knife; elsewhere it succeeds 35/41. Episodes 44, 46 and 47 also miss the fork grasp, which the data does not explain.
-v2 targets both configurations. \texttt{\_PLACE\_OFFSET} goes from 0.10 to 0.12, placing the knife at $x=7.12$, \SI{2}{cm} beyond the farthest fork start in the evaluation area, so configuration A no longer occurs; a test before the full collection raised fork-near-knife starts from 4/10 to 9/10. We also added 23 configuration-B episodes and 7--10 episodes in each under-filled cell, and trained with v1's hyperparameters.
-On the same 50 starts v2 succeeds 48/50 (McNemar $p=0.0034$): A 6/6, B 3/3, the rest 39/41, and 7 of the 12 fixed runs start in A or B. The median distance to the nearest demonstration only falls from \SI{1.7}{cm} to \SI{1.6}{cm}, so denser coverage explains little of the gain.
-Of the two remaining failures, episode 15 pushes the plate as v1 episode 13 did, and episode 45, the closest fork--knife start (\SI{8.25}{cm}), presses on the fork and grasps nothing in both versions.
-Configuration B succeeds 3/3 (4/5 on the new starts, where only the closest pair, \SI{8.53}{cm} apart, fails), so we keep its defective demonstrations. Of the 11 v2 demonstrations whose utensils start less than \SI{9}{cm} apart, 7 are defective, which leaves close starts as the weak point.
-v2 changes the placement offset, the start distribution and the dataset size together, so their contributions cannot be separated. The v2 collection was designed from failures on these same 50 starts, but the gain also holds on 50 new starts: 42/50 against 49/50 (McNemar $p=0.016$, Table~\ref{tab:newstarts}).
-
-\begin{table}[!tbp]
-\centering\small
-\caption{Public evaluation (seed 42, 50 runs, same starts and lighting for both policies) with Wilson 95\,\% confidence intervals, grouped by v1 coverage.}
-\label{tab:dq-rollout}
-\begin{tabular}{lccc}
-\toprule
-Policy & Overall & In v1 distribution (35) & Out of v1 distribution (15) \\
 \midrule
-v1 & 37/50, 74\,\% (60--84) & 27/35, 77\,\% (61--88) & 10/15, 67\,\% (42--85) \\
-v2 & 48/50, 96\,\% (87--99) & 33/35, 94\,\% (81--98) & 15/15, 100\,\% (80--100) \\
+Success, all runs & -- & 37/50 (60--84\,\%) & 48/50 (87--99\,\%) \\
+\quad in v1 distribution & -- & 27/35 (61--88\,\%) & 33/35 (81--98\,\%) \\
+\quad outside v1 distribution & -- & 10/15 (42--85\,\%) & 15/15 (80--100\,\%) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure}[!tbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/dv/dv_rollout_v1_v2.png}
-\caption{The same 50 rollout starts under the v1 and v2 policies. Grey dots are each policy's training demonstrations; red labels mark failures. A: fork within \SI{2}{cm} of the knife as placed in v1, 2/6 $\to$ 6/6. B: fork and knife less than \SI{4}{cm} apart in $x$, 0/3 $\to$ 3/3. Other starts: 35/41 $\to$ 39/41.}
+\includegraphics[width=0.66\linewidth]{figures/dv/dv_rollout_v1_v2.png}
+\caption{The same 50 starts under the v1 and v2 policies; grey dots are training demonstrations, red crosses failures. A: $2/6\to6/6$; B: $0/3\to3/3$; elsewhere: $35/41\to39/41$.}
 \label{fig:dq-geometry}
 \end{figure}
+
+\paragraph{Success Within and Beyond Coverage}
+A run is in distribution when its start lies in a covered cell on every axis.
+Only pose coverage excludes runs. The v1 policy succeeds in 27/35 runs in distribution and 10/15 outside (Fisher $p=0.49$, Table~\ref{tab:dq-verify}); lighting and distance to the nearest demonstration do not separate outcomes either.
+Start geometry does (Fig.~\ref{fig:dq-geometry}): v1 succeeds in 2/6 runs in A, where the fork grasp lifts the placed knife, 0/3 in B, where the knife grasp lifts the fork, and 35/41 elsewhere.
+
+\paragraph{Data Sufficiency and the v2 Iteration}
+v1's coverage is sufficient; its demonstrations are not.
+v2 raises \texttt{\_PLACE\_OFFSET} from 0.10 to 0.12, placing the knife \SI{2}{cm} beyond the farthest fork start and removing configuration A, and adds 23 configuration-B episodes and 7--10 episodes per under-filled cell; hyperparameters are unchanged.
+All 50 starts lie inside v2's coverage, and v2 succeeds in 48/50 (McNemar $p=0.0034$): 6/6 in A, 3/3 in B, 39/41 elsewhere.
+The median distance to the nearest demonstration falls only from 1.7 to \SI{1.6}{cm}, so denser coverage explains little of the gain.
+On 50 unseen starts (seed 43) v1 succeeds in 42/50 (71--92\,\%) and v2 in 49/50 (90--100\,\%), McNemar $p=0.016$.
+The offset, start distribution and dataset size change together, so their contributions remain unseparated.
+Close starts remain the weak point: the closest fork--knife start (\SI{8.25}{cm}) fails under both policies, and 7 of the 11 v2 demonstrations starting less than \SI{9}{cm} apart are defective; the next iteration should add clean demonstrations there.
