@@ -1,13 +1,13 @@
-% Section 2 (Data Collection). Draft by role B.
+% Section 2 (Data Collection).
 % Needs booktabs, graphicx, siunitx, amsmath; figure paths are relative to report/.
-% Sources: docs/experiment_log_role_b.md (local), git 3856bda, 9faa878, 991a679.
+% Sources: the data collection log, git 3856bda, 9faa878, 991a679.
 \section{Data Collection}
 \label{sec:data-collection}
 
 All demonstrations come from the scripted state machine that the repository provides, run headless with \texttt{scripts/datagen/generate.py} on one L40S; we used no keyboard teleoperation and no collector of our own (Table~\ref{tab:dc-versions}).
 We modified the state machine and the task configuration, and collected three dataset versions.
 v0 keeps the default configuration and serves only as the before-fix baseline for verification.
-v1 aligns the collection with the public evaluation.
+v1 aligns the collection with the course evaluation.
 v2 recollects everything with a corrected placement target and targeted start ranges; it is the dataset of the final policy.
 Each episode has 1445 frames (\SI{24}{s} at \SI{60}{fps}) from the front and wrist cameras ($640\times480$, AV1).
 The state machine saves only attempts that pass its own success check, so the episode count is below the number of attempts.
@@ -43,7 +43,7 @@ The lighting ranges likewise extend the evaluation ranges by 500 in intensity an
 
 \begin{table}[!htbp]
 \centering\small
-\caption{Start and lighting ranges of the default collection, the public evaluation and v1 (env-local coordinates in m; plate fixed at $(7.00, 2.90)$; minimum fork--knife distance \SI{0.08}{m} in all three).}
+\caption{Start and lighting ranges of the default collection, the evaluation and v1 (env-local coordinates in m; plate fixed at $(7.00, 2.90)$; minimum fork--knife distance \SI{0.08}{m} in all three).}
 \label{tab:dc-ranges}
 \begin{tabular}{lccc}
 \toprule
@@ -106,6 +106,6 @@ Fig.~\ref{fig:dc-starts} shows the start positions of all three versions against
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.85\linewidth]{figures/dq/initial_positions_v0_v1_v2.png}
-\caption{Initial fork (circles) and knife (triangles) positions of v0 (red), v1 (blue) and v2 (green); dashed squares are the public evaluation areas. v0 lies entirely outside them; v1 and v2 cover them with a margin of about \SI{1}{cm}.}
+\caption{Initial fork (circles) and knife (triangles) positions of v0 (red), v1 (blue) and v2 (green); dashed squares are the evaluation areas. v0 lies entirely outside them; v1 and v2 cover them with a margin of about \SI{1}{cm}.}
 \label{fig:dc-starts}
 \end{figure}
