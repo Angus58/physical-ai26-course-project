@@ -22,6 +22,11 @@
 \author{Group 4\\[4pt]\small
   {\cjk 陳勁言} (M11507304)\quad {\cjk 郭博偉} (B11215052)\quad {\cjk 陳泓銘} (M11407333)\quad {\cjk 陳彥顥} (M11507313)}
 \date{Physical AI, Fall 2026}
+% Slightly tighter space around floats (defaults: 20pt, 12pt, 12pt, 10pt).
+\setlength{\textfloatsep}{13pt plus 2pt minus 3pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{6pt}
 
 \begin{document}
 \maketitle
@@ -53,13 +58,13 @@ One member left the group during the project, so the work was shared by the four
 \toprule
 Member & Responsibilities & Contribution \\
 \midrule
-{\cjk 陳勁言} (M11507304) & coordination and team handbook; data collection & 25\,\% \\
+{\cjk 陳勁言} (M11507304) & coordination and team handbook; data collection & 25\% \\
  & (state machine, configuration, datasets v0--v2) & \\
-{\cjk 郭博偉} (B11215052) & data verification (specs, coverage, frame-level checks) & 25\,\% \\
-{\cjk 陳泓銘} (M11407333) & policy training (ACT v1, v2) & 25\,\% \\
-{\cjk 陳彥顥} (M11507313) & rollout evaluation and failure analysis & 25\,\% \\
+{\cjk 郭博偉} (B11215052) & data verification (specs, coverage, frame-level checks) & 25\% \\
+{\cjk 陳泓銘} (M11407333) & policy training (ACT v1, v2) & 25\% \\
+{\cjk 陳彥顥} (M11507313) & rollout evaluation and failure analysis & 25\% \\
 \midrule
-Total & & 100\,\% \\
+Total & & 100\% \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -74,7 +79,8 @@ Total & & 100\,\% \\
   \url{https://huggingface.co/AIphysicalteam4/act_cutlery_v2_100k}.
 \item ACT v1 at 100\,000, 60\,000 and 20\,000 steps (commits \texttt{0e656a6}, \texttt{f174a84}, \texttt{f76caa6}):\\
   \url{https://huggingface.co/AIphysicalteam4/act_cutlery_v1_100k}.
-\item Code: \url{https://github.com/Angus58/physical-ai26-course-project}.
+\item Code: \url{https://github.com/Angus58/physical-ai26-course-project}. All evaluations ran at commit \texttt{f54b589}. The specs are in
+  \texttt{my\_specs/}, the steps to reproduce every result in \texttt{docs/reproduce.md}, and the rollout logs and failure labels in \texttt{eval\_results/}.
 \end{itemize}
 
 \small

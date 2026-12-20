@@ -6,40 +6,39 @@
 
 \subsection{Insights}
 
-The second data collection raised the success rate from 37 to 48 of 50 episodes on the same starts (exact McNemar $p=0.003$,
-Tables~\ref{tab:success} and~\ref{tab:paired}). On 50 new starts v2 is better as well, with 49 successes compared with 42
-($p=0.016$, Table~\ref{tab:newstarts}). On the graded starts, the gain is largest where the v1 rollouts had pointed to a cause: the nine starts
-with the utensils close together or with the fork near the release place of the knife go from 2 to 9 successes, the other 41 from 35 to 39. This
-suggests that it was worthwhile to look at the failures before collecting new data, although our experiment cannot separate this
-effect from that of the larger dataset.
+The second data collection raised the success rate from 37/50 to 48/50 on the graded starts ($p=0.003$, Table~\ref{tab:paired}) and from
+42/50 to 49/50 on the new ones ($p=0.016$, Table~\ref{tab:newstarts}). On the graded starts, the gain is largest where the v1 rollouts had pointed to a cause: the nine starts
+with the utensils close together or with the fork near the release place of the knife go from 2 to 9 successes, the other 41 from 35 to 39. We chose
+these groups from the failures of v1, so the new starts are the fairer check. There, v2 improves where the fork starts near the former release
+place (from 4 to 10 of 10), but not where the utensils start close together (4 of 5 for both). Looking at the failures before
+collecting new data was thus worthwhile for one of the two groups, although our experiment cannot separate this effect from that of the larger dataset.
 
-\begin{itemize}
+\begin{itemize}\setlength\itemsep{0pt}
   \item \textbf{Data collection.} Where the demonstrations start mattered before how many there were: none of the 32 default
     starts lay in the evaluation area, while v1, aligned with the evaluation's ranges and success rule, covered 13 of its 16 position
     cells per utensil (Section~\ref{sec:data-quality}). Scripted demonstrations, however, repeat every habit of the state machine
     in every episode. Its lift bug failed all knives starting at $y\ge3.15$ (12/32 successes before the fix, 24/32 after), it still
     fails every knife beyond $y=3.20$, and its release place of \SI{0.10}{m} made the fork grasp lift the placed knife,
     which the v1 policy imitated. Changing that one constant to \SI{0.12}{m} reduced this from 3 of 4 to 0 of 9 successful
-    demonstrations from the same close starts, and co-lift over the whole dataset fell from 37 of 186 demonstrations to 24 of 272.
+    demonstrations from the same close starts.
   \item \textbf{Data verification.} The specs exposed two gaps: v0 had no start in the evaluation area, and v1 missed 3 of 16 pose cells per utensil by 1--2 episodes each (Section~\ref{sec:data-quality}).
-    Thin coverage did not decide success: v1 succeeds in 27/35 covered graded starts and 10/15 in cells short by 1--2 episodes (Fisher $p=0.49$), and in 27/33 and 15/17 on the new starts.
-    Failures follow the relative start positions of the two utensils, which a per-object position grid cannot express; the frame-level check located the co-lift behind them.
-  \item \textbf{Policy training.} The loss converged equally well for both datasets and ended slightly
-    \emph{higher} for v2 (0.037 against 0.035, Figure~\ref{fig:loss}), so it showed that training had finished, not which policy would
-    succeed more often. Of the settings we varied, the number of training steps mattered most: v1 succeeds in 8 of 50 episodes after
+    We found no sign that this thin coverage decided success: over both seeds v1 succeeds in 54 of 68 covered starts and in 25 of 32 starts in cells short by 1--2 episodes.
+    On both seeds v1 was weakest where the fork starts near the place where its demonstrations release the knife (2 of 6 and 4 of 10). Three of the four fork cells there meet the spec, so a count per cell does not flag the problem; the frame-level check, which follows the whole episode, showed the co-lift there.
+  \item \textbf{Policy training.} The loss fell equally fast for both datasets and ended slightly
+    \emph{higher} for v2 (0.037 against 0.035, Figure~\ref{fig:loss}), still decreasing slowly. The two values come from different data and we have
+    no validation loss, so they do not show which policy would succeed more often. Of the settings we varied, the number of training steps mattered most: v1 succeeds in 8 of 50 episodes after
     20\,000 steps, but in 42 after 60\,000 and 37 after 100\,000 (Table~\ref{tab:extra}). Beyond 60\,000 steps the difference is not
     significant, and neither is that between action horizons of 50 and 100. Saving a checkpoint every 20\,000 steps made these
     comparisons possible without training again.
   \item \textbf{Evaluation.} The log of v1 gives 13 failures without a cause. The videos show that 7 of them are interference
     between the fork and the knife, and only 4 are empty grasps (Table~\ref{tab:failures}). They also show that 7 of the 37
     successes end without a visible knife. Neither can be seen in the success rate. Of the two failures left
-    in v2, one is interference and one is a pushed plate. The new starts then supported only part of our explanation: a fork near the former
-    release place was again difficult for v1 (4 of 10 succeed), but utensils close together in $x$ were not (4 of 5).
+    in v2, one is interference and one is a pushed plate.
 \end{itemize}
 
 \subsection{Challenges and lessons learned}
 
-\begin{itemize}
+\begin{itemize}\setlength\itemsep{0pt}
   \item \textbf{Collection and evaluation must agree.} The task configuration for collection and the evaluation file are
     separate, and they disagreed in three places. Reading both files before the first collection showed that the start areas did not
     overlap and that the default lighting covered only a small part of the evaluation's range; a four-episode smoke test (all four
@@ -60,32 +59,30 @@ effect from that of the larger dataset.
     collection does so, and v2 succeeds in all three episodes.
   \item \textbf{Shared resources.} Collection, training and evaluation ran on three different machines, and datasets and
     checkpoints moved between them only through Hugging Face, each version on its own branch with its commit hash recorded,
-    so every stage used exactly the files the previous one had published. Collection was the slow step: encoding the
-    camera videos one episode at a time took about 2.9 minutes per saved v1 episode (186 in 9 hours), and running three
-    collection processes on the same GPU made v2 about five times faster. A recording cannot be read until its process
+    so every stage used exactly the files the previous one had published. Collection was the slow step: each process
+    encodes its camera videos one episode at a time, and a saved v1 episode took about 2.9 minutes in total (186 in 9 hours). With three
+    parallel processes on the same GPU, v2 was about five times faster. A recording cannot be read until its process
     closes the dataset, so the hand-over had to wait for each collection to finish.
-    Training ran on a separate lab GPU and so never competed with simulation for the collection GPU; each 100\,000-step run
-    took about 6\,h (v1 overnight, v2 in the afternoon).
+    Training ran on a separate lab GPU and so never competed with simulation for the collection GPU.
 \end{itemize}
 
 \subsection{Limitations}
 
-\begin{itemize}
-  \item \textbf{Few trials.} Fifty episodes leave wide intervals: the 95\% Wilson interval is 60\% to 84\% for the 37 successes of
-    v1 and 87\% to 99\% for the 48 of v2. Small differences cannot be detected.
+\begin{itemize}\setlength\itemsep{0pt}
+  \item \textbf{Few trials.} Fifty episodes leave wide intervals (Table~\ref{tab:success}), so small differences cannot be detected. We also did not
+    repeat any of the seven evaluations with the same checkpoint and seed, so we do not know how many outcomes would change by themselves.
   \item \textbf{The same starts guided and measured the improvement.} The v1 rollout informed the second data collection, and v2
     is graded on the same 50 starts. The 50 new starts address this, and the improvement also holds there, but it is smaller (from 42 to 49
     instead of from 37 to 48). They are drawn from the same ranges, so we know nothing about starts outside them.
   \item \textbf{One training run per dataset.} The paired test covers variation between episodes, not between
     training runs. The result also depends on the checkpoint: v1 reached 42 of 50 at 60\,000 steps on the graded starts, and compared with that checkpoint the gain of
-    v2 is not significant (8 fixed, 2 broken, $p=0.109$). Finally, v2 differs from v1 in both the amount and the placement of
-    data, so we cannot separate these two effects.
+    v2 is not significant (8 fixed, 2 broken, $p=0.109$).
     Each version was trained exactly once, with the same settings and seed (Section~\ref{sec:training}); no run was
     repeated or selected.
   \item \textbf{A lenient success criterion.} Only horizontal positions are checked. A utensil that is still in the gripper or
-    rotated can count as correctly placed, and so can a knife that has sunk into the table. With both policies, every
-    success ends with the fork still in the gripper. The knife is no longer visible at the end of 7 of the 37 graded successes of v1 and, on
-    the new starts, of 5 of 42 for v1 and 2 of 49 for v2; in the graded episode 24 of v2 it lies crosswise. The success rate is therefore not the rate of well-laid tables.
+    rotated can count as correctly placed, and so can a knife that has sunk into the table. In the graded runs, every
+    success of both policies ends with the fork still in the gripper. In some successes the knife is no longer visible at the end
+    (Table~\ref{tab:newstarts}), and in the graded episode 24 of v2 it lies crosswise. The success rate is therefore not the rate of well-laid tables.
   \item \textbf{Manual labels.} One person assigned the failure types; another might draw the line between them differently.
   \item \textbf{Simulation only, on one GPU.} No experiment was carried out on a real robot. The GPU driver of the
     evaluation machine (550.144.03) is older than the course requires (570 or newer), so results on the reference setup may differ. We did
@@ -94,9 +91,7 @@ effect from that of the larger dataset.
 
 \subsection{Future work}
 
-Each step answers a limitation or a failure reported above.
-
-\begin{itemize}
+\begin{itemize}\setlength\itemsep{0pt}
   \item \textbf{Repeat the training.} We would train v1 and v2 with several seeds and evaluate every policy on the same starts. This
     would show whether the gain of v2 is larger than the variation between training runs, which one run per dataset cannot show.
   \item \textbf{Cover close starts, and cover them cleanly.} Two of the three v2 failures over both seeds start at the shortest
