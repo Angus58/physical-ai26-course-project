@@ -1,0 +1,66 @@
+% Section 5 (main author: member E; every member fills in the TODO with their letter).
+% Target: at most one page. Each member: 2-4 sentences, with a number or a figure from Sections 2-4 as evidence.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Insights}
+
+The second data collection raised the success rate from 37 to 48 of 50 episodes on the same starts (exact McNemar $p=0.003$,
+Tables~\ref{tab:success} and~\ref{tab:paired}). On 50 new starts v2 is better as well, with 49 successes compared with 42
+($p=0.016$, Table~\ref{tab:newstarts}). On the graded starts, the gain is largest where the v1 rollouts had pointed to a cause: the nine starts
+with the utensils close together or with the fork near the release place of the knife go from 2 to 9 successes, the other 41 from 35 to 39. This
+suggests that it was worthwhile to look at the failures before collecting new data, although our experiment cannot separate this
+effect from that of the larger dataset.
+
+\begin{itemize}
+  \item \textbf{Data collection.} \TODO{B: e.g.\ what matching the evaluation ranges and success rule changed, and what limits the state machine}
+  % B: the default collection ranges missed the evaluation ranges (docs/team.md, 0.1); for the fixed lift see commit 9faa878.
+  \item \textbf{Data verification.} \TODO{C: which gap the specs revealed, and whether success differed inside and outside the coverage}
+  \item \textbf{Policy training.} \TODO{D: what the loss did and did not say about the success rate; which hyperparameter mattered}
+  \item \textbf{Evaluation.} The log of v1 gives 13 failures without a cause. The videos show that 7 of them are interference
+    between the fork and the knife, and only 4 are empty grasps (Table~\ref{tab:failures}). They also show that 7 of the 37
+    successes end without a visible knife. Neither can be seen in the success rate. Of the two failures left
+    in v2, one is interference and one is a pushed plate. The new starts then supported only part of our explanation: a fork near the former
+    release place was again difficult for v1 (4 of 10 succeed), but utensils close together in $x$ were not (4 of 5).
+\end{itemize}
+
+\subsection{Challenges and lessons learned}
+
+\begin{itemize}
+  \item \textbf{Collection and evaluation must agree.} \TODO{B, C: how the mismatch was found, and its cost}
+  \item \textbf{A success rate does not explain itself.} The rollout log records that an episode failed, not why. We therefore
+    recorded the images that the policy receives in every episode, and judged failures offline instead of repeating
+    them on the shared machine. For example, the log shows only that episodes 14, 20, and 49 failed. In the videos the knife is
+    released onto or against the fork, which points to the place where the demonstrations release the knife.
+    This supported the proposal to release the knife 12\,cm instead of 10\,cm from the plate centre. The second data
+    collection does so, and v2 succeeds in all three episodes.
+  \item \textbf{Shared resources.} \TODO{A: machines, schedule and hand-over; D: training time}
+\end{itemize}
+
+\subsection{Limitations}
+
+\begin{itemize}
+  \item \textbf{Few trials.} Fifty episodes leave wide intervals: the 95\% Wilson interval is 60\% to 84\% for the 37 successes of
+    v1 and 87\% to 99\% for the 48 of v2. Small differences cannot be detected.
+  \item \textbf{The same starts guided and measured the improvement.} The v1 rollout informed the second data collection, and v2
+    is graded on the same 50 starts. The 50 new starts address this, and the improvement also holds there, but it is smaller (from 42 to 49
+    instead of from 37 to 48). They are drawn from the same ranges, so we know nothing about starts outside them.
+  \item \textbf{One training run per dataset.} The paired test covers variation between episodes, not between
+    training runs. The result also depends on the checkpoint: v1 reached 42 of 50 at 60\,000 steps on the graded starts, and compared with that checkpoint the gain of
+    v2 is not significant (8 fixed, 2 broken, $p=0.109$). Finally, v2 differs from v1 in both the amount and the placement of
+    data, so we cannot separate these two effects.
+    \TODO{D: confirm that each version was trained once}
+  \item \textbf{A lenient success criterion.} Only horizontal positions are checked. A utensil that is still in the gripper or
+    rotated can count as correctly placed, and so can a knife that has sunk into the table. With both policies, every
+    success ends with the fork still in the gripper. The knife is no longer visible at the end of 7 of the 37 graded successes of v1 and, on
+    the new starts, of 5 of 42 for v1 and 2 of 49 for v2; in the graded episode 24 of v2 it lies crosswise. The success rate is therefore not the rate of well-laid tables.
+  \item \textbf{Manual labels.} One person assigned the failure types; another might draw the line between them differently.
+  \item \textbf{Simulation only, on one GPU.} No experiment was carried out on a real robot. The GPU driver of the
+    evaluation machine (550.144.03) is older than the course requires (570 or newer), so results on the reference setup may differ. We did
+    not test whether the driver is related to the knife disappearing at the table, which also occurs in the demonstrations.
+\end{itemize}
+
+\subsection{Future work}
+
+\TODO{All: at most three items, each answering a limitation or a failure type above. Keep only what the results support}
