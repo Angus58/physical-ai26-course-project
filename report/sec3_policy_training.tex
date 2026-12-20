@@ -4,54 +4,43 @@
 \section{Policy Training}
 \label{sec:training}
 
-We trained an Action Chunking Transformer (ACT)~\cite{zhao2023act} with LeRobot's \texttt{lerobot-train} (\texttt{lerobot} 0.4.4)
-in the general environment of the course repository. Both datasets were trained the same way, once each, so that the two
-policies differ only in their data.
+We trained an Action Chunking Transformer (ACT)~\cite{zhao2023act} with LeRobot's \texttt{lerobot-train} (\texttt{lerobot} 0.4.4).
+Both datasets were trained with the same settings, once each, so that the comparison between v1 and v2 is not confounded by
+training choices.
 
 \paragraph{Architecture.}
-At every step the policy receives the 9-dimensional robot state and the two camera images, front and wrist
-($640\times480$ each). Each image passes through a ResNet-18 backbone pretrained on ImageNet; its feature map and the
-state become the tokens of a transformer encoder (4 layers, 8 heads, width 512), and a decoder (1 layer) turns them into a
-chunk of 100 future actions of 8 dimensions each (arm and gripper). During training, a conditional VAE encoder (4 layers)
-also reads the demonstrated action chunk and compresses it into a 32-dimensional latent style variable; at inference the latent
-is set to zero. The loss is the L1 distance between the predicted and the demonstrated chunk plus 10 times the KL
-divergence of the latent. The model has 51.6\,M trainable parameters. State, actions, and images are normalised with the
-mean and standard deviation of the training set.
-
-\paragraph{Hyperparameters.}
-Table~\ref{tab:hparams} lists the settings. We kept the LeRobot defaults for ACT except for the number of steps and the
-checkpoint interval, and used the same values for v1 and v2.
+At every step the policy receives the 9-dimensional robot state and the front and wrist images ($640\times480$). Each image
+passes through a ResNet-18 backbone pretrained on ImageNet; the image features and the state form the tokens of a transformer
+encoder (4 layers, 8 heads, width 512), and a 1-layer decoder outputs a chunk of 100 future 8-dimensional actions (arm and
+gripper). During training, a conditional VAE encoder also reads the demonstrated chunk and compresses it into a 32-dimensional
+latent; at inference the latent is zero. The loss is the L1 error of the predicted chunk plus 10 times the KL divergence of the
+latent. The model has 51.6\,M parameters, and all inputs and actions are normalised with the dataset mean and standard deviation.
 
 \begin{table}[htbp]
   \centering
-  \caption{Training settings, identical for v1 and v2.}
+  \caption{Training settings, identical for v1 and v2. All are LeRobot defaults for ACT except the number of steps and the
+    checkpoint interval.}
   \label{tab:hparams}
   \small
-  \begin{tabular}{@{}p{0.30\linewidth}p{0.27\linewidth}p{0.37\linewidth}@{}}
+  \begin{tabular}{@{}p{0.30\linewidth}p{0.30\linewidth}p{0.34\linewidth}@{}}
     \toprule
     Setting & Value & Reason \\
     \midrule
-    Chunk size / actions per inference & 100 / 100 & course default; 100 steps are 1.7\,s at 60\,fps \\
-    Training steps & 100\,000 & fits in one night on our GPU (about 6\,h) \\
-    Batch size & 8 & LeRobot default; fits easily in 48\,GB \\
-    Optimiser & AdamW, lr $10^{-5}$, decay $10^{-4}$ & LeRobot default for ACT \\
-    Learning-rate schedule & constant & LeRobot default for ACT \\
-    Gradient clipping & norm 10 & LeRobot default \\
-    KL weight / latent size & 10 / 32 & LeRobot default \\
-    Dropout & 0.1 & LeRobot default \\
-    Image augmentation & off & LeRobot default; the demonstrations already vary the lighting \\
-    Seed & 1000 & LeRobot default, the same for both runs \\
-    Checkpoint interval & 20\,000 steps & lets us evaluate intermediate checkpoints \\
+    Chunk size / actions per inference & 100 / 100 & 1.7\,s at 60\,fps; course default \\
+    Training steps & 100\,000 & about 6\,h on our GPU \\
+    Batch size, seed & 8, 1000 & default; same seed for both runs \\
+    Optimiser & AdamW, lr $10^{-5}$ (constant), decay $10^{-4}$, grad.\ clip 10 & default \\
+    KL weight, latent size, dropout & 10, 32, 0.1 & default \\
+    Image augmentation & off & default; demonstrations already vary the lighting \\
+    Checkpoint interval & 20\,000 steps & to evaluate intermediate checkpoints \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \paragraph{Procedure.}
-Before the real runs we trained for 1\,000 steps on the first 10 episodes of the default-range dataset (v0) to check the whole
-chain: loading the videos, logging to Weights \& Biases, writing a checkpoint, and loading it in a rollout. The loss fell from
-10.4 to 1.8, and the run measured the training speed that set the number of steps. For v1 (186 episodes, 268\,770 frames)
-and v2 (272 episodes, 393\,040 frames) we downloaded the tagged dataset version from the Hugging Face Hub and trained for
-100\,000 steps. With a batch of 8 this is 800\,000 samples: about 3.0 epochs of v1 and 2.0 of v2. Training ran on one
-NVIDIA Quadro RTX 8000 (48\,GB) at 4.7 steps per second; v1 took 5\,h\,54\,min and v2 5\,h\,57\,min. The final checkpoint
-was pushed to the Hub automatically, and the checkpoints at 20\,000, 40\,000, 60\,000, and 80\,000 steps were uploaded as
-separate revisions so that they could be evaluated as well (Table~\ref{tab:extra}).
+A 1\,000-step run on 10 episodes of the default-range dataset (v0) first checked the chain from video loading to a rollout and
+measured the training speed, which set the number of steps. We then trained on the tagged versions v1 (186 episodes,
+268\,770 frames) and v2 (272 episodes, 393\,040 frames) from the Hugging Face Hub. With a batch of 8, 100\,000 steps are
+800\,000 samples, about 3.0 epochs of v1 and 2.0 of v2. Training ran on one NVIDIA Quadro RTX 8000 (48\,GB) at 4.7 steps per
+second (v1: 5\,h\,54\,min, v2: 5\,h\,57\,min). Besides the final checkpoint, those at 20\,000--80\,000 steps were uploaded as
+separate revisions (Table~\ref{tab:extra}).
