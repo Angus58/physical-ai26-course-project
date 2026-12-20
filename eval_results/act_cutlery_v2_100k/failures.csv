@@ -1,0 +1,3 @@
+﻿episode,video,label,object,note,start_positions
+15,videos/episode_015_failed.mp4,other,fork,盤子被推動：刀子和叉子的夾取都正確，但叉子尾端一開始就跌在盤子上，移動叉子時連帶把盤子推走,"knife (6.905, 3.190); fork (7.038, 3.007)"
+45,videos/episode_045_failed.mp4,other,knife,刀叉互相帶起：刀叉起點太近，夾爪下降時右邊壓到叉子，可能因此夾空刀子；之後都是空夾,"knife (6.998, 3.130); fork (7.061, 3.077)"
