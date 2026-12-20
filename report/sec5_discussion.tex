@@ -47,7 +47,7 @@ effect from that of the larger dataset.
     collection does so, and v2 succeeds in all three episodes.
   \item \textbf{Shared resources.} \TODO{A: machines, schedule and hand-over} Training ran on a separate lab GPU
     (Quadro RTX 8000, 48\,GB), so it never competed with simulation for the GlowsAI instance. Each 100\,000-step run took about
-    6\,h (v1: 5\,h\,54\,min, v2: 5\,h\,57\,min) and was started overnight; datasets and checkpoints moved between the machines only
+    6\,h (v1: 5\,h\,54\,min, started overnight; v2: 5\,h\,57\,min, started in the afternoon); datasets and checkpoints moved between the machines only
     through the Hugging Face Hub, each upload recorded with its commit hash.
 
 \end{itemize}
