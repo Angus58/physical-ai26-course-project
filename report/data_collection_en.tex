@@ -1,0 +1,111 @@
+% Section 2 (Data Collection). Draft by role B.
+% Needs booktabs, graphicx, siunitx, amsmath; figure paths are relative to report/.
+% Sources: docs/experiment_log_role_b.md (local), git 3856bda, 9faa878, 991a679.
+\section{Data Collection}
+\label{sec:data-collection}
+
+All demonstrations come from the scripted state machine that the repository provides, run headless with \texttt{scripts/datagen/generate.py} on one L40S; we used no keyboard teleoperation and no collector of our own (Table~\ref{tab:dc-versions}).
+We modified the state machine and the task configuration, and collected three dataset versions.
+v0 keeps the default configuration and serves only as the before-fix baseline for verification.
+v1 aligns the collection with the public evaluation.
+v2 recollects everything with a corrected placement target and targeted start ranges; it is the dataset of the final policy.
+Each episode has 1445 frames (\SI{24}{s} at \SI{60}{fps}) from the front and wrist cameras ($640\times480$, AV1).
+The state machine saves only attempts that pass its own success check, so the episode count is below the number of attempts.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Collected dataset versions. All episodes come from the state machine (100\,\%); teleoperation and self-implemented methods contribute 0\,\%. Code and data revisions identify each version (git commit in our fork; branch and commit of \texttt{AIphysicalteam4/Cutlery\_Arrangement} on Hugging Face).}
+\label{tab:dc-versions}
+\begin{tabular}{lccc}
+\toprule
+ & v0 & v1 & v2 \\
+\midrule
+Configuration & default & eval-aligned & offset 0.12, targeted \\
+Attempts / saved & 32 / 32 & 220 / 186 (85\,\%) & 300 / 272 (91\,\%) \\
+Frames & 46\,240 & 268\,770 & 393\,040 \\
+Seeds & 42 & 42 & 42, 142, 43--49 \\
+Collection time & \SI{1.3}{h} & \SI{9}{h} & \SI{2.5}{h}, 3 processes \\
+Git commit & \texttt{1f257d5} & \texttt{9faa878} & \texttt{991a679} \\
+HF branch & \texttt{v0-default} & \texttt{v1} & \texttt{v2} \\
+HF commit & \texttt{fb39018} & \texttt{a49f448} & \texttt{dfb8f9d} \\
+Used for & verification only & v1 policy & final policy \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Aligning the Collection with the Evaluation (v1)}
+The default collection configuration and the evaluation file \texttt{eval/cutlery\_arrangement\_eval.py} barely overlap (Table~\ref{tab:dc-ranges}): no v0 start lies in the evaluation area, and its lighting covers 1 of the 9 lighting cells of our spec (Section~\ref{sec:data-quality}).
+v1 centres each utensil's start range on the evaluation's initial position and widens it by about \SI{1}{cm} on each side, so that the policy also sees starts at the edge of the evaluation area and slightly beyond, which the private test may contain.
+Two edges are not widened.
+The knife's far $y$ edge stays at 3.20, because the state machine failed every knife start beyond it in a 32-episode test: the Franka base stands at $y=2.40$, close to the arm's reach.
+The fork's near $y$ edge stays at 3.00, because the plate is at $y=2.90$.
+The lighting ranges likewise extend the evaluation ranges by 500 in intensity and 200--\SI{300}{K} in colour temperature, and the task text names the utensils by colour in half of the episodes, as in the evaluation; ACT ignores the text, so this setting only affects the Object Properties check.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Start and lighting ranges of the default collection, the public evaluation and v1 (env-local coordinates in m; plate fixed at $(7.00, 2.90)$; minimum fork--knife distance \SI{0.08}{m} in all three).}
+\label{tab:dc-ranges}
+\begin{tabular}{lccc}
+\toprule
+ & Default (v0) & Evaluation & v1 and v2 \\
+\midrule
+Knife $x$ & 6.75--6.85 & 6.90--7.00 & 6.89--7.01 \\
+Knife $y$ & 3.00--3.10 & 3.10--3.20 & 3.09--3.20 \\
+Fork $x$ & 7.12--7.15 & 7.00--7.10 & 6.99--7.11 \\
+Fork $y$ & 3.02--3.05 & 3.00--3.10 & 3.00--3.11 \\
+Light intensity & 4500--5500 & 2500--8000 & 2000--8500 \\
+Colour temperature (K) & 5300--5900 & 3000--6500 & 2800--6800 \\
+Colour references & 1\,\% & 50\,\% & 50\,\% \\
+Success check & within \SI{15}{cm} & squares at $\pm$\SI{0.12}{m} & as evaluation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The default success check accepts both utensils anywhere within \SI{15}{cm} of the plate centre on the correct sides, so it would keep demonstrations that the evaluation scores as failures.
+We replaced it with the evaluation's rule: each utensil inside a $10\times10$\,cm square centred \SI{0.12}{m} from the plate centre, measured from the plate's current position.
+Rollout always loads the files in \texttt{eval/}, so these changes affect only the recorded data.
+
+\paragraph{State Machine Fix}
+The first v1 collection saved only 3 of 8 attempts.
+A diagnostic run without recording (32 starts, seed 7) showed that every knife starting at $y\ge3.15$ failed (0/15), a region the default ranges never reached.
+The lift phase targeted the \emph{current} object position plus a fixed height; the grasped object rises with the hand, so the target kept rising until the elbow straightened (\texttt{panda\_joint4} at its limit), the gripper tilted by 52--\ang{96} during transport and the knife slipped out.
+We latch the object position at the start of the lift and keep the target fixed from then on.
+On the same 32 starts the fix raises the state machine's success from 12/32 to 24/32, and every remaining failure has the knife beyond $y=3.20$, which set the knife's range edge above.
+v1 was then collected with the fixed state machine.
+
+\paragraph{Targeted Recollection (v2)}
+The data-quality analysis of v1 and its rollout (Section~\ref{sec:data-quality}) asked for three changes, which v2 implements.
+To avoid editing the configuration for every run, two environment variables select them.
+The first, \texttt{CUTLERY\_POSE\_PRESET}, picks a named set of start ranges.
+The second, \texttt{CUTLERY\_PLACE\_OFFSET}, sets the $x$ distance from the plate centre at which the state machine puts each utensil down (\texttt{\_PLACE\_OFFSET}).
+Both default to the v1 values and are printed to the log at start.
+\begin{itemize}\setlength\itemsep{0pt}
+\item \emph{Placement offset 0.10 $\to$ \SI{0.12}{m}.} At 0.10 the knife, placed first, lands at $x\approx7.10$, the far edge of the fork's start range, and the fork grasp lifts the placed knife when the fork starts within \SI{2}{cm} of it (configuration A). At 0.12, the centre of the success square, the knife lands \SI{2}{cm} beyond the farthest fork start. On the same 10 configuration-A starts (seed 7), the state machine succeeds in 4/10 attempts at 0.10, lifting the knife in 3 of the 4, and in 9/10 at 0.12 without lifting it; all 13 successes end inside the success squares.
+\item \emph{Configuration B} (fork and knife less than \SI{4}{cm} apart in $x$): preset \texttt{t1} restricts the knife to $x$ 6.98--7.00 and the fork to $x$ 7.00--7.02; 23 of 30 attempts were saved.
+\item \emph{Under-filled pose cells}: six presets each restrict one utensil to one of the six v1 cells with fewer than 5 episodes ($\SI{2.5}{cm}\times\SI{2.5}{cm}$), with the other utensil in its v1 range; 10 attempts each saved 7--10 episodes.
+\end{itemize}
+A dataset must use a single placement offset, or the policy would learn two placement targets, so v2 is a full recollection rather than an extension of v1: 194 episodes over the v1 ranges (two parts, seeds 42 and 142), 23 from \texttt{t1} and 55 from the six cell presets, all at offset 0.12.
+Three \texttt{generate.py} processes ran in parallel on the one GPU, each writing its own dataset and HDF5 file, which made collection about five times faster than v1.
+The nine parts were merged with LeRobot's \texttt{merge\_datasets}; the merged dataset has the summed episode and frame counts, keeps the parts' order and start positions, and its decoded frames match the parts pixel for pixel.
+v2 also ends with the knife closer to the centre of its success square (mean $x$ 7.127 against 7.105 in v1, centre 7.12).
+
+\paragraph{Visualization}
+We inspected the episodes with the LeRobot dataset visualizer (Fig.~\ref{fig:dc-visualizer}) and checked the first and last frames: the first frame shows the reset scene, and the last shows both utensils placed.
+The last frame of 185/186 v1 and 271/272 v2 episodes lies inside the success squares measured from the plate's original position; in the remaining episode of each (v1 ep~43, v2 ep~195) a utensil pushed the plate, and the state machine judged success against the plate's moved position, as the evaluation does, so we kept both.
+Fig.~\ref{fig:dc-starts} shows the start positions of all three versions against the evaluation area.
+
+\begin{figure}[!htbp]
+\centering
+% Crops of figures/dc/visualizer_v2_ep0.png (full screenshot of HF main = v2, episode 0).
+\includegraphics[width=0.72\linewidth]{figures/dc/visualizer_v2_ep0_views.png}\\[2pt]
+\includegraphics[width=\linewidth]{figures/dc/visualizer_v2_ep0_curves.png}
+\caption{Episode 0 of v2 in the LeRobot dataset visualizer. Top: wrist and front camera views before the first grasp and the task text in its colour form. Bottom: action and joint-state curves over the \SI{24}{s} episode; the cursor marks the displayed frame.}
+\label{fig:dc-visualizer}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/dq/initial_positions_v0_v1_v2.png}
+\caption{Initial fork (circles) and knife (triangles) positions of v0 (red), v1 (blue) and v2 (green); dashed squares are the public evaluation areas. v0 lies entirely outside them; v1 and v2 cover them with a margin of about \SI{1}{cm}.}
+\label{fig:dc-starts}
+\end{figure}
