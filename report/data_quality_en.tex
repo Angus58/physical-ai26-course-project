@@ -16,7 +16,7 @@ Every cell requires 5 episodes, below the 6.3--9.7 a 186-episode collection is e
 \paragraph{Verification Results}
 v0, collected with default settings, fails all three axes (Table~\ref{tab:dq-verify}): no start lies in the evaluation area.
 v1 meets the lighting and reference requirements but misses 3 of 16 pose cells per utensil, each by 1--2 episodes; the two emptiest border the junction of the fork and knife areas, where the spacing rule lowers the expected count to 6.3.
-v2 meets every cell (Fig.~\ref{fig:dq-coverage}); the six cells v1 missed hold 18--32 episodes.
+v2 meets every cell (Figure~\ref{fig:dq-coverage}); the six cells v1 missed hold 18--32 episodes.
 
 \begin{figure}[!htbp]
 \centering
@@ -28,7 +28,7 @@ v2 meets every cell (Fig.~\ref{fig:dq-coverage}); the six cells v1 missed hold 1
 \paragraph{Demonstration Quality}
 Coverage inspects only the first frame, so we audit every frame through forward kinematics and front-camera plate tracking.
 Defects concentrate in two start configurations: (A) the fork starts within \SI{2}{cm} in $x$ of where v1 places the knife ($x=7.10$); (B) the utensils start less than \SI{4}{cm} apart in $x$.
-In v1, grasping the fork lifts the placed knife in 26/34 episodes whose fork starts within \SI{2}{cm} in $x$ of the placed knife, 9/39 at 2--\SI{4}{cm} and 0/113 farther; these 35 and 3 fork lifts during the knife grasp, one episode having both, make the 37 co-lift episodes in Table~\ref{tab:dq-verify}.
+In v1, grasping the fork lifts the placed knife in 26/34 episodes whose fork starts within \SI{2}{cm} in $x$ of the placed knife, 9/39 at 2--\SI{4}{cm} and 0/113 farther; these 35 knife lifts during the fork grasp and 3 fork lifts during the knife grasp, one episode having both, make the 37 co-lift episodes in Table~\ref{tab:dq-verify}.
 The state machine also places utensils \SI{0.10}{m} from the plate while the success squares are centred at \SI{0.12}{m}, leaving margins as small as \SI{0.4}{cm}.
 v2 centres the placement (near misses $7\to2$) and reduces co-lift to 24; its knocks and detours all lie in configuration B, where demonstrations free of stacking, co-lift, knocks and detours rise from 4/16 to 17/40.
 
@@ -68,7 +68,7 @@ Success, all runs & -- & 37/50 (60--84\,\%) & 48/50 (87--99\,\%) \\
 A run is in distribution when its start lies in a covered cell on every axis.
 The v1 policy succeeds in 27/35 runs in distribution and 10/15 outside (Fisher $p=0.49$, Table~\ref{tab:dq-verify}); lighting and distance to the nearest demonstration do not separate outcomes either.
 Outside runs start in pose cells holding 3--4 episodes, inside the collected range, so this tests thin coverage, not extrapolation.
-Start geometry does (Fig.~\ref{fig:dq-geometry}): v1 succeeds in 2/6 runs in A, where the fork grasp lifts the placed knife, 0/3 in B, where the knife grasp lifts the fork, and 35/41 elsewhere.
+Start geometry does (Figure~\ref{fig:dq-geometry}): v1 succeeds in 2/6 runs in A, where the fork grasp lifts the placed knife, 0/3 in B, where the knife grasp lifts the fork, and 35/41 elsewhere.
 
 \paragraph{Data Sufficiency and the v2 Iteration}
 v1's coverage of the evaluation range is sufficient; its demonstrations are not.

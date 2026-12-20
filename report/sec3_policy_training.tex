@@ -25,7 +25,7 @@ latent. The model has 51.6\,M parameters, and all inputs and actions are normali
     \toprule
     Setting & Value & Reason \\
     \midrule
-    Chunk size / actions per inference & 100 / 100 & 1.7\,s at 60\,fps; course default \\
+    Chunk size / actions per inference & 100 / 100 & default; 1.7\,s at 60\,fps \\
     Training steps & 100\,000 & default; about 6\,h on our GPU \\
     Batch size, seed & 8, 1000 & default; same seed for both runs \\
     Optimiser & AdamW, lr $10^{-5}$ (constant), decay $10^{-4}$, grad.\ clip 10 & default \\
