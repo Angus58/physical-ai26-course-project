@@ -16,7 +16,7 @@ effect from that of the larger dataset.
 \begin{itemize}
   \item \textbf{Data collection.} Where the demonstrations start mattered before how many there were: none of the 32 default
     starts lay in the evaluation area, while v1, aligned with the evaluation's ranges and success rule, covered 13 of its 16 position
-    cells per utensil (Section~\ref{sec:data-collection}). Scripted demonstrations, however, repeat every habit of the state machine
+    cells per utensil (Section~\ref{sec:data-quality}). Scripted demonstrations, however, repeat every habit of the state machine
     in every episode. Its lift bug failed all knives starting at $y\ge3.15$ (12/32 successes before the fix, 24/32 after), it still
     fails every knife beyond $y=3.20$, and its release place of \SI{0.10}{m} made the fork grasp lift the placed knife,
     which the v1 policy imitated. Changing that one constant to \SI{0.12}{m} reduced this from 3 of 4 to 0 of 9 successful

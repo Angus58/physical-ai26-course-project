@@ -35,7 +35,7 @@ Used for & verification only & v1 policy & final policy \\
 
 \paragraph{Aligning the Collection with the Evaluation (v1)}
 The default collection configuration and the evaluation file \texttt{eval/cutlery\_arrangement\_eval.py} barely overlap (Table~\ref{tab:dc-ranges}): no v0 start lies in the evaluation area, and its lighting covers 1 of the 9 lighting cells of our spec (Section~\ref{sec:data-quality}).
-v1 centres each utensil's start range on the evaluation's initial position and widens it by about \SI{1}{cm} on each side, so that the policy also sees starts at the edge of the evaluation area and slightly beyond, which the private test may contain.
+v1 centres each utensil's start range on the evaluation's initial position and widens it by about \SI{1}{cm} on each side, so that the policy also sees starts at the edge of the evaluation area and slightly beyond.
 Two edges are not widened.
 The knife's far $y$ edge stays at 3.20, because the state machine failed every knife start beyond it in a 32-episode test: the Franka base stands at $y=2.40$, close to the arm's reach.
 The fork's near $y$ edge stays at 3.00, because the plate is at $y=2.90$.
