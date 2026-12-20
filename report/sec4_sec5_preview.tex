@@ -1,0 +1,19 @@
+% Standalone preview of sections 4.1 (data_quality_en), 4.2 (sec4_rollout) and 5 (sec5_discussion); not part of the report.
+% Build: tectonic report/sec4_sec5_preview.tex. The citation of section 4.1 stays undefined here: its entry is in data_quality_en_preview.tex.
+\documentclass[10pt]{article}
+\usepackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage{amsmath,booktabs,graphicx,siunitx,flafter,xcolor}
+\usepackage[small,bf]{caption}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\input{macros}
+\begin{document}
+\setcounter{section}{3}
+\section{Experimental Results}
+\input{data_quality_en}
+\input{sec4_rollout}
+\input{sec5_discussion}
+\bibliographystyle{plain}
+\bibliography{refs_E}
+\end{document}
