@@ -10,14 +10,14 @@
 \paragraph{Training.}
 Figure~\ref{fig:loss} shows the training loss of both runs. They converge at almost the same rate: the loss falls below 0.15
 within 10\,000 steps and flattens after about 40\,000. From 30\,000 steps on, v2 stays slightly above v1 and ends at 0.037
-against 0.035, which fits its larger and more varied data, each episode of which is seen fewer times. The loss therefore does not
-rank the policies: v2 has the higher loss but succeeds more often (Table~\ref{tab:success}).
+against 0.035, which fits its larger and more varied data, each episode of which is seen fewer times. The two values come from
+different data, so they do not rank the policies: v2 has the higher loss but succeeds more often (Table~\ref{tab:success}).
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.85\linewidth,trim=0 60bp 0 55bp,clip]{figures/loss_v1_v2.png}
+  \includegraphics[width=0.78\linewidth,trim=0 60bp 0 55bp,clip]{figures/loss_v1_v2.png}
   \caption{Training loss (L1 action loss plus 10 times the KL divergence, log scale) of v1 (186 episodes) and v2
-    (272 episodes) over 100\,000 steps with identical settings. Exported from Weights \& Biases.}
+    (272 episodes) over 100\,000 steps with identical settings; final values 0.035 (v1) and 0.037 (v2). Exported from Weights \& Biases.}
   \label{fig:loss}
 \end{figure}
 
@@ -30,7 +30,7 @@ at $x\in[7.00,7.10]$, $y\in[3.00,3.10]$ (metres, at least 8\,cm apart), a light 
 temperature of 3000--6500\,K. The plate always starts at $(7.00, 2.90)$. The seed and the episode number alone determine
 the start, so episode $k$ poses the same problem to every checkpoint.
 Our wrapper \texttt{scripts/run\_eval.py} fixes these settings and stores the code version, the checkpoint's SHA-256, the GPU
-and driver, the command, and a video of every episode with each result. Recording only reads the camera images that the
+and driver, the command, and a video of every episode with each result. Recording (\texttt{scripts/\allowbreak record\_\allowbreak rollout.py}, which runs \texttt{rollout.py} unchanged) only reads the camera images that the
 policy receives; with and without it, the same episodes start identically.
 
 \paragraph{Success criterion.}
@@ -114,8 +114,9 @@ recorded rollout videos, which have 30 images per second (the update rate of the
 gone one or two images after it was last seen whole, and in episodes 25, 42, and 34 (the last one a failure) one image shows it
 partly below the surface. The demonstrations, which record the object positions, show the same effect: in 4 of the 186
 for v1 and 10 of the 272 for v2, the knife sinks about 2\,cm into the table right after its release and stays there. We therefore regard it
-as an error of the simulation and not of a policy. The horizontal position can stay inside the square, so the episode still
-counts. No knife disappears in the graded v2 run, but two do on the new starts below, so v2 is not free of this effect.
+as an error of the simulation. How often it occurs may still depend on the policy: it affects 7 of the 37 graded successes of v1 and none
+of the 48 of v2 (Fisher $p=0.002$), but on the new starts below the difference is not significant (5 of 42 and 2 of 49, $p=0.24$).
+The horizontal position can stay inside the square, so the episode still counts.
 In the graded runs, the number of successful episodes that also end with the knife visible on the table is 30 of 50 for v1 and 48 of 50 for v2. We report the result of the unmodified course
 criterion (Table~\ref{tab:success}) as the success rate and give this second count only for comparison.
 
@@ -160,8 +161,7 @@ in $x$ fail (11, 21, 36; configuration~B in Section~\ref{sec:data-quality}). Of 
 v1 demonstrations release the knife ($x=7.10$, configuration~A), four fail: 14, 20, and 49 by interference and 0 by an empty grasp. Of the other
 41 episodes, 35 succeed; the remaining case of interference, episode 45, has the shortest distance between the two utensils of
 all 50 starts (8.25\,cm). We chose these groups after seeing the results, and they are small, so they suggest a cause but do
-not prove it; the new starts below test them again. The demonstrations show the same interference: in 37 of the 186 v1 episodes, lifting one utensil also lifts the
-other (Section~\ref{sec:data-quality}).
+not prove it; the new starts below test them again. The demonstrations of v1 show the same interference (co-lift, Section~\ref{sec:data-quality}).
 
 The two failures of v2 repeat errors already seen in v1. In episode 15 both grasps are correct, but the end of the fork's handle lies
 on the plate from the start, as in episode 13 of v1. Moving the fork therefore pushes the plate, and the target squares, which
@@ -176,10 +176,9 @@ Policy v2 solves both groups of difficult starts, which we had fixed before its 
 utensils close together in $x$ (v1: none) and all six in which the fork starts near the former release place (v1: two). Of the other 41
 episodes it solves 39 (v1: 35). This agrees with the changes in the data. The demonstrations of v2 release each utensil 12\,cm
 instead of 10\,cm from the plate centre, which is the centre of the success square and leaves more room between the released knife and the fork.
-Lifting one utensil also lifts the other in 24 of the 272 episodes (9\%), compared with 37 of 186 (20\%) in v1. The
-demonstrations that start less than 4\,cm apart in $x$ increase from 16 to 40, and each of the six position cells that had
-fewer than five demonstrations now has at least 18. All of this changed at once, together with the size of the dataset, so
-the results do not show how much each change contributed.
+Co-lift becomes rarer, and there are more demonstrations in configuration~B and in the six under-filled cells
+(Section~\ref{sec:data-quality}). All of this changed at once, together with the size of the dataset, so the results do not show how much
+each change contributed.
 
 % ---- New starts. Source: eval_results/v1_v2_comparison_s43.md and the rollout.jsonl of the two _s43 runs. Rules written down
 % before the results (12-20, 02:17): seed 42 stays the graded result, one new seed only, reported in any case, no failure labels,
@@ -187,7 +186,9 @@ the results do not show how much each change contributed.
 \paragraph{Check on new starts.}
 The failures of v1 guided the second data collection, and both policies were then compared on the same 50 starts, so the gain might be
 specific to these starts. We therefore evaluated both policies once more with seed 43, which draws 50 new starts from the
-same ranges; all other settings are unchanged. Before the results were known, we had decided to report them whatever they
+same ranges; all other settings are unchanged. Parts of v2 were also collected with seeds 42 and 43, but collection draws other starts:
+for the new starts the nearest demonstration is 0.5\,cm away or more (median 1.9\,cm, over $x$ and $y$ of both utensils), no closer than
+in v1 (0.4 and 1.9\,cm). Before the results were known, we had decided to report them whatever they
 showed and to keep seed 42 as the graded result.
 
 \begin{table}[htbp]
@@ -218,18 +219,16 @@ graded starts, 14 instead of 22 percentage points, because v1 does better here. 
 chance: the two intervals of v1 overlap widely.
 
 The explanation by start positions holds only in part. The fork starts near the former release place (A) in 10 of the new starts, and
-6 of the 8 failures of v1 are among them, while v2 solves all 10. Starting less than 4\,cm apart in $x$ (B), in contrast, is not
+6 of the 8 failures of v1 are among them, while v2 solves all 10 (6 fixed, none broken). Starting less than 4\,cm apart in $x$ (B), in contrast, is not
 enough to make v1 fail: it succeeds in 4 of 5 such episodes. The only failure of v2, episode 11, is also a failure of v1. Its
 utensils start 8.53\,cm apart, the shortest distance of the 50 new starts, just as episode 45 has the shortest distance of the graded
 starts. Two of the three failures of v2 over both seeds thus occur at the shortest distance of their set, although episode 37 of the
-graded starts succeeds at almost the same distance. The demonstrations are weak at such distances: of the 11 in v2 whose utensils
-start less than 9\,cm apart, 7 contain a defect (Section~\ref{sec:data-quality}). We did not label the failures of these two runs. The knife disappears at
-the table in 5 of the 42 successes of v1 and in 2 of the 49 of v2 (episodes 25 and 36).
+graded starts succeeds at almost the same distance. We did not label the failures of these two runs.
 
 % ---- Screenshots. Source: python scripts/video_frames.py <video> --strip 5 (or --at <seconds> for single full-size images).
 \paragraph{Rollout examples.}
 Figure~\ref{fig:rollouts} shows the same start with both policies. The front camera faces the robot, so left and right
-are mirrored: the fork's goal, on the robot's left, is on the right side of the image.
+are mirrored: the fork's goal, on the robot's left, is on the right.
 
 % Cut from the recorded videos of episode 49: v1 at 1, 11, 16, 19 s and end; v2 at 1, 11.3, 17.2, 19 s and end.
 \begin{figure}[!htb]
@@ -278,4 +277,5 @@ checkpoint, which we had chosen before the evaluation: picking the best of sever
 overestimate its success rate. The starts discussed above behave differently. The four failures in which
 the fork starts close to where the knife is released (0, 14, 20, 49) occur at both 60\,000 and 100\,000 steps, so the last 40\,000 steps did not
 solve them, although three of them succeed with horizon 50. The three starts with both utensils close together (11, 21, 36)
-all succeed at 60\,000 steps.
+all succeed at 60\,000 steps. Most of these failures can thus also be avoided with the v1 data, by another checkpoint or a shorter
+horizon, so the defects in the demonstrations are not their only possible cause.
