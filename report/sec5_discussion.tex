@@ -21,8 +21,15 @@ effect from that of the larger dataset.
     fails every knife beyond $y=3.20$, and its release place of \SI{0.10}{m} made the fork grasp lift the placed knife,
     which the v1 policy imitated. Changing that one constant to \SI{0.12}{m} reduced this from 3 of 4 to 0 of 9 successful
     demonstrations from the same close starts, and co-lift over the whole dataset fell from 37 of 186 demonstrations to 24 of 272.
-  \item \textbf{Data verification.} \TODO{C: which gap the specs revealed, and whether success differed inside and outside the coverage}
-  \item \textbf{Policy training.} \TODO{D: what the loss did and did not say about the success rate; which hyperparameter mattered}
+  \item \textbf{Data verification.} The specs exposed two gaps: v0 had no start in the evaluation area, and v1 missed 3 of 16 pose cells per utensil by 1--2 episodes each (Section~\ref{sec:data-quality}).
+    Thin coverage did not decide success: v1 succeeds in 27/35 covered graded starts and 10/15 in cells short by 1--2 episodes (Fisher $p=0.49$), and in 27/33 and 15/17 on the new starts.
+    Failures follow the relative start positions of the two utensils, which a per-object position grid cannot express; the frame-level check located the co-lift behind them.
+  \item \textbf{Policy training.} The loss converged equally well for both datasets and ended slightly
+    \emph{higher} for v2 (0.037 against 0.035, Figure~\ref{fig:loss}), so it showed that training had finished, not which policy would
+    succeed more often. Of the settings we varied, the number of training steps mattered most: v1 succeeds in 8 of 50 episodes after
+    20\,000 steps, but in 42 after 60\,000 and 37 after 100\,000 (Table~\ref{tab:extra}). Beyond 60\,000 steps the difference is not
+    significant, and neither is that between action horizons of 50 and 100. Saving a checkpoint every 20\,000 steps made these
+    comparisons possible without training again.
   \item \textbf{Evaluation.} The log of v1 gives 13 failures without a cause. The videos show that 7 of them are interference
     between the fork and the knife, and only 4 are empty grasps (Table~\ref{tab:failures}). They also show that 7 of the 37
     successes end without a visible knife. Neither can be seen in the success rate. Of the two failures left
@@ -34,15 +41,16 @@ effect from that of the larger dataset.
 
 \begin{itemize}
   \item \textbf{Collection and evaluation must agree.} The task configuration for collection and the evaluation file are
-    separate, and they disagreed three times. Reading both files before the first collection showed that the start and
-    lighting ranges did not overlap; a four-episode smoke test (all four starts outside the evaluation area) and verification of
-    the 32 default episodes (no pose cell and 1 of 9 lighting cells covered) confirmed it, at the cost of a small dataset
-    used only as a baseline. The success rule of the state machine (both utensils within \SI{15}{cm} of the plate) was looser
+    separate, and they disagreed three times. Reading both files before the first collection showed that the start areas did not
+    overlap and that the default lighting covered only a small part of the evaluation's range; a four-episode smoke test (all four
+    starts outside the evaluation area) and verification of the 32 default episodes (no pose cell and 1 of 9 lighting cells covered,
+    no task text naming a colour) confirmed it. We kept these episodes (v0) only as a baseline and corrected the ranges before
+    collecting v1. The success rule of the state machine (both utensils within \SI{15}{cm} of the plate) was looser
     than the evaluation's squares, so we replaced it before v1. The third mismatch, a release place \SI{2}{cm} short of the
-    square centre, was invisible to coverage checks; only the frame-level checks of the demonstrations and the failure videos
+    square centre, left margins down to \SI{0.4}{cm} and produced configuration~A. It was invisible to coverage checks; only the
+    frame-level checks of the demonstrations and the failure videos
     revealed it, after v1 had been collected and evaluated. It cost a complete recollection rather than an extension of v1,
     since one dataset must not mix two release places (300 attempts, Table~\ref{tab:dc-versions}).
-    \TODO{C: add or correct the verification side if needed}
   \item \textbf{A success rate does not explain itself.} The rollout log records that an episode failed, not why. We therefore
     recorded the images that the policy receives in every episode, and judged failures offline instead of repeating
     them on the shared machine. For example, the log shows only that episodes 14, 20, and 49 failed. In the videos the knife is
@@ -55,7 +63,8 @@ effect from that of the larger dataset.
     camera videos one episode at a time took about 2.9 minutes per saved v1 episode (186 in 9 hours), and running three
     collection processes on the same GPU made v2 about five times faster. A recording cannot be read until its process
     closes the dataset, so the hand-over had to wait for each collection to finish.
-    \TODO{D: training time}
+    Training ran on a separate lab GPU and so never competed with simulation for the collection GPU; each 100\,000-step run
+    took about 6\,h (v1 overnight, v2 in the afternoon).
 \end{itemize}
 
 \subsection{Limitations}
@@ -70,7 +79,8 @@ effect from that of the larger dataset.
     training runs. The result also depends on the checkpoint: v1 reached 42 of 50 at 60\,000 steps on the graded starts, and compared with that checkpoint the gain of
     v2 is not significant (8 fixed, 2 broken, $p=0.109$). Finally, v2 differs from v1 in both the amount and the placement of
     data, so we cannot separate these two effects.
-    \TODO{D: confirm that each version was trained once}
+    Each version was trained exactly once, with the same settings and seed (Section~\ref{sec:training}); no run was
+    repeated or selected.
   \item \textbf{A lenient success criterion.} Only horizontal positions are checked. A utensil that is still in the gripper or
     rotated can count as correctly placed, and so can a knife that has sunk into the table. With both policies, every
     success ends with the fork still in the gripper. The knife is no longer visible at the end of 7 of the 37 graded successes of v1 and, on
