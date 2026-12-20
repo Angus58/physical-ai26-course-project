@@ -16,7 +16,9 @@ effect from that of the larger dataset.
 \begin{itemize}
   \item \textbf{Data collection.} \TODO{B: e.g.\ what matching the evaluation ranges and success rule changed, and what limits the state machine}
   % B: the default collection ranges missed the evaluation ranges (docs/team.md, 0.1); for the fixed lift see commit 9faa878.
-  \item \textbf{Data verification.} \TODO{C: which gap the specs revealed, and whether success differed inside and outside the coverage}
+  \item \textbf{Data verification.} The specs exposed two gaps: v0 had no start in the evaluation area, and v1 missed 3 of 16 pose cells per utensil by 1--2 episodes each (Section~\ref{sec:data-quality}).
+    Coverage did not decide success: v1 succeeds in 27/35 covered and 10/15 uncovered graded starts (Fisher $p=0.49$), and in 27/33 and 15/17 on the new starts.
+    Failures follow the relative start positions of the two utensils, which a per-object position grid cannot express; the frame-level check located the co-lift behind them.
   \item \textbf{Policy training.} \TODO{D: what the loss did and did not say about the success rate; which hyperparameter mattered}
   \item \textbf{Evaluation.} The log of v1 gives 13 failures without a cause. The videos show that 7 of them are interference
     between the fork and the knife, and only 4 are empty grasps (Table~\ref{tab:failures}). They also show that 7 of the 37
@@ -28,7 +30,10 @@ effect from that of the larger dataset.
 \subsection{Challenges and lessons learned}
 
 \begin{itemize}
-  \item \textbf{Collection and evaluation must agree.} \TODO{B, C: how the mismatch was found, and its cost}
+  \item \textbf{Collection and evaluation must agree.} Verifying v0 against specs set to the evaluation ranges, before formal training, exposed the mismatch: all 32 starts lay outside the evaluation area, 31 shared one of nine lighting cells, and no task text named a colour.
+    v0 could only test the pipeline, which cost one collection round.
+    A subtler mismatch survived into v1: the state machine released the utensils 10\,cm from the plate while the success squares are centred at 12\,cm, leaving margins down to 0.4\,cm and producing configuration A; v2 releases at 12\,cm.
+    \TODO{B: how the mismatch was found on the collection side (e.g.\ the lift bug, commit 9faa878), and its cost}
   \item \textbf{A success rate does not explain itself.} The rollout log records that an episode failed, not why. We therefore
     recorded the images that the policy receives in every episode, and judged failures offline instead of repeating
     them on the shared machine. For example, the log shows only that episodes 14, 20, and 49 failed. In the videos the knife is
