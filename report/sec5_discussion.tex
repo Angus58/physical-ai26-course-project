@@ -41,16 +41,17 @@ effect from that of the larger dataset.
 
 \begin{itemize}
   \item \textbf{Collection and evaluation must agree.} The task configuration for collection and the evaluation file are
-    separate, and they disagreed three times. Reading both files before the first collection showed that the start areas did not
+    separate, and they disagreed in three places. Reading both files before the first collection showed that the start areas did not
     overlap and that the default lighting covered only a small part of the evaluation's range; a four-episode smoke test (all four
     starts outside the evaluation area) and verification of the 32 default episodes (no pose cell and 1 of 9 lighting cells covered,
-    no task text naming a colour) confirmed it. We kept these episodes (v0) only as a baseline and corrected the ranges before
-    collecting v1. The success rule of the state machine (both utensils within \SI{15}{cm} of the plate) was looser
-    than the evaluation's squares, so we replaced it before v1. The third mismatch, a release place \SI{2}{cm} short of the
-    square centre, left margins down to \SI{0.4}{cm} and produced configuration~A. It was invisible to coverage checks; only the
-    frame-level checks of the demonstrations and the failure videos
-    revealed it, after v1 had been collected and evaluated. It cost a complete recollection rather than an extension of v1,
-    since one dataset must not mix two release places (300 attempts, Table~\ref{tab:dc-versions}).
+    no task text naming a colour) confirmed it. We collected these episodes (v0) on purpose as the baseline and
+    corrected the ranges before collecting v1. The success rule of the state machine (both utensils within
+    \SI{15}{cm} of the plate) was looser than the evaluation's squares, so we replaced it before v1. The third mismatch, a release
+    place \SI{2}{cm} short of the square centre, left margins down to \SI{0.4}{cm} and produced configuration~A. It was invisible
+    to coverage checks; only the frame-level checks of the demonstrations and the failure videos revealed it, after v1 had been
+    collected and evaluated. It cost a complete recollection of 300 attempts (Table~\ref{tab:dc-versions}) rather than an
+    extension of v1, since one dataset must not mix two release places. Every setting must therefore be checked against the
+    evaluation, including where the demonstrations place the objects.
   \item \textbf{A success rate does not explain itself.} The rollout log records that an episode failed, not why. We therefore
     recorded the images that the policy receives in every episode, and judged failures offline instead of repeating
     them on the shared machine. For example, the log shows only that episodes 14, 20, and 49 failed. In the videos the knife is
@@ -98,12 +99,11 @@ Each step answers a limitation or a failure reported above.
 \begin{itemize}
   \item \textbf{Repeat the training.} We would train v1 and v2 with several seeds and evaluate every policy on the same starts. This
     would show whether the gain of v2 is larger than the variation between training runs, which one run per dataset cannot show.
-  \item \textbf{Cover close starts, and cover them cleanly.} Two of the three failures of v2 over both evaluation seeds have the shortest
-    distance between the utensils in their set (8.25 and 8.53\,cm), and 7 of the 11 v2 demonstrations that start less than 9\,cm
-    apart contain a defect. Yet v2 meets every cell of our spec, which counts the start positions of each utensil separately. A
-    requirement on the distance between the utensils would let the verification report such starts directly. The state
-    machine should then be improved until it handles them cleanly, because more demonstrations of the same kind would repeat the
-    defects.
+  \item \textbf{Cover close starts, and cover them cleanly.} Two of the three v2 failures over both seeds start at the shortest
+    centre-to-centre distance of their set (8.25 and 8.53\,cm; graded episode 37 succeeds at a similar one), and 7 of the 11 v2
+    demonstrations under 9\,cm are defective. Neither configuration~B ($x$ only) nor our per-utensil spec flags such starts; a
+    distance axis would. More of the same demonstrations would repeat the defects, so the state machine should handle these
+    starts differently, or the frame-level checks should reject defective attempts (simpler, but about three times the attempts).
   \item \textbf{Judge the finished table.} The success criterion should also check the height and orientation of both utensils and that the gripper
     has released them. Both policies would then have to be evaluated again, because an episode now ends as soon as the horizontal positions are
     correct, with the fork still in the gripper.
