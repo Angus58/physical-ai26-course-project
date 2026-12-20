@@ -2,7 +2,7 @@
 
 > **Group 4 fork (Cutlery Arrangement, ACT).** How to reproduce our datasets, policies and evaluation, with the
 > git and Hugging Face revision of every result: [docs/reproduce.md](docs/reproduce.md). The v2 collection
-> scripts are in [scripts/collection_v2/](scripts/collection_v2/). Report sources: [report/](report/).
+> scripts are in [scripts/collection_v2/](scripts/collection_v2/). Report: [report/report.pdf](report/report.pdf) (sources in [report/](report/)).
 
 This repository provides a simulation-based learning framework for robot manipulation, covering three pick-and-place tasks. It includes tools for recording demonstrations in Isaac Lab using a provided state machine or keyboard teleoperation, verifying collected datasets, training imitation-learning policies with LeRobot, and evaluating trained policies using a provided rollout script.
 

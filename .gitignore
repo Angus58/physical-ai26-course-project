@@ -43,5 +43,6 @@ stores/*
 private_tasks/*
 !private_tasks/.gitkeep
 
-# Report preview builds
+# Report preview builds; report/report.pdf is the submitted version and is tracked
 report/*.pdf
+!report/report.pdf
